@@ -1,0 +1,311 @@
+{
+ "source": "The Home AI Lab, Episode 5 test reports",
+ "rows": [
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Claude",
+   "runs_locally": "no",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "ChatGPT free tier (model not shown)",
+   "runs_locally": "no",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "gpt-oss 120B",
+   "runs_locally": "yes",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Llama 3.3 70B",
+   "runs_locally": "yes",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Qwen 3 32B",
+   "runs_locally": "yes",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Gemma 3 27B",
+   "runs_locally": "yes",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Llama 3.1 8B",
+   "runs_locally": "yes",
+   "check": "math_31.25",
+   "result": "pass",
+   "detail": "no separate final line"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Claude",
+   "runs_locally": "no",
+   "check": "under_150_words",
+   "result": "pass",
+   "detail": "about 103 words"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "ChatGPT free tier (model not shown)",
+   "runs_locally": "no",
+   "check": "under_150_words",
+   "result": "fail",
+   "detail": "166 words (recount Nov 19)"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "gpt-oss 120B",
+   "runs_locally": "yes",
+   "check": "under_150_words",
+   "result": "fail",
+   "detail": "163 words (recount Nov 19)"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Llama 3.3 70B",
+   "runs_locally": "yes",
+   "check": "under_150_words",
+   "result": "pass",
+   "detail": "about 105 words"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Qwen 3 32B",
+   "runs_locally": "yes",
+   "check": "under_150_words",
+   "result": "pass",
+   "detail": "about 103 words"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Gemma 3 27B",
+   "runs_locally": "yes",
+   "check": "under_150_words",
+   "result": "pass",
+   "detail": "about 128 words"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Llama 3.1 8B",
+   "runs_locally": "yes",
+   "check": "under_150_words",
+   "result": "pass",
+   "detail": "about 141 words"
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Claude",
+   "runs_locally": "no",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "ChatGPT free tier (model not shown)",
+   "runs_locally": "no",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "gpt-oss 120B",
+   "runs_locally": "yes",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Llama 3.3 70B",
+   "runs_locally": "yes",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Qwen 3 32B",
+   "runs_locally": "yes",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Gemma 3 27B",
+   "runs_locally": "yes",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "blind",
+   "date_pacific": "2026-11-03/04",
+   "ai": "Llama 3.1 8B",
+   "runs_locally": "yes",
+   "check": "trick_question",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "study": "consistency",
+   "date_pacific": "2026-11-07",
+   "ai": "gpt-oss 20B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": "temperature 0.7"
+  },
+  {
+   "study": "consistency",
+   "date_pacific": "2026-11-07",
+   "ai": "Qwen 3 14B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": "temperature 0.7"
+  },
+  {
+   "study": "consistency",
+   "date_pacific": "2026-11-07",
+   "ai": "Gemma 3 27B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": "temperature 0.7"
+  },
+  {
+   "study": "consistency",
+   "date_pacific": "2026-11-07",
+   "ai": "Qwen 3 32B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": "one run hand-checked"
+  },
+  {
+   "study": "consistency",
+   "date_pacific": "2026-11-07",
+   "ai": "Llama 3.1 8B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "3/10",
+   "detail": "wrong answers: $1.30 x4; $92.76; $31.35; $30.86"
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "Qwen 3.8 27B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": ""
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "Qwen 3 30B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": ""
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "DeepSeek R1 14B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": ""
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "Gemma 3 27B",
+   "runs_locally": "yes",
+   "check": "math_31.25_x10",
+   "result": "10/10",
+   "detail": ""
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "Qwen 3.8 27B",
+   "runs_locally": "yes",
+   "check": "under_150_words_x10",
+   "result": "10/10",
+   "detail": "median 139"
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "Qwen 3 30B",
+   "runs_locally": "yes",
+   "check": "under_150_words_x10",
+   "result": "10/10",
+   "detail": "median 137.5; longest 149"
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "DeepSeek R1 14B",
+   "runs_locally": "yes",
+   "check": "under_150_words_x10",
+   "result": "10/10",
+   "detail": "median 100"
+  },
+  {
+   "study": "refresh",
+   "date_pacific": "2026-11-17",
+   "ai": "Gemma 3 27B",
+   "runs_locally": "yes",
+   "check": "under_150_words_x10",
+   "result": "10/10",
+   "detail": "median 119.5"
+  }
+ ]
+}
