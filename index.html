@@ -112,13 +112,14 @@ legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.
 .lab{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .lab figure{margin:0}
 .lab img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;filter:saturate(.75) contrast(1.05);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
+.lab .wide{margin-top:2rem}.lab .wide img{aspect-ratio:16/9;object-position:50% 50%}
 .lab figcaption{font-size:.85rem;color:var(--color-muted);font-weight:500;margin-top:.6rem}
 .rows{border-top:1px solid var(--color-rule);margin-top:1.5rem}
 .rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.5rem;padding-block:1.2rem;border-bottom:1px solid var(--color-rule)}
 .rows dt{font-weight:300;font-stretch:125%;font-size:1.4rem}
 .rows dd{margin:0;grid-column:1/-1;color:var(--color-muted)}
 .rows .gb{font-weight:300;font-stretch:125%;font-size:1.4rem;color:var(--color-ink-2)}
-@media (max-width:820px){.lab{grid-template-columns:1fr}.lab figure{max-width:280px}}
+@media (max-width:820px){.lab{grid-template-columns:1fr}.lab > figure{max-width:280px}}
 
 .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding-block:clamp(3rem,7vw,5rem);border-top:1px solid var(--color-rule)}
 .ask h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
@@ -226,6 +227,10 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
       <div><dt>Dell Precision 5820</dt><span class="gb fig">24 GB</span><dd>Two RTX 3060 12 GB cards, 128 GB system memory.</dd></div>
       <div><dt>Dell PowerEdge R640</dt><span class="gb fig">16 GB</span><dd>One Tesla T4, a data center card capped at 70 W, 256 GB system memory.</dd></div>
     </dl>
+    <figure class="wide">
+      <img src="assets/r640-inside.webp" width="1200" height="675" alt="Inside the Dell PowerEdge R640: the Tesla T4 seated in riser 2, next to the second CPU heatsink" loading="lazy">
+      <figcaption>Inside the server: the Tesla T4 in riser 2.</figcaption>
+    </figure>
   </div>
 </section>
 
