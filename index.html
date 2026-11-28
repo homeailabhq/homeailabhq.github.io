@@ -111,7 +111,7 @@ legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.
 
 .lab{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .lab figure{margin:0}
-.lab img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:url(#moon);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
+.lab img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;filter:saturate(.75) contrast(1.05);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
 .lab figcaption{font-size:.85rem;color:var(--color-muted);font-weight:500;margin-top:.6rem}
 .rows{border-top:1px solid var(--color-rule);margin-top:1.5rem}
 .rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.5rem;padding-block:1.2rem;border-bottom:1px solid var(--color-rule)}
@@ -217,8 +217,8 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
 
 <section class="w sec lab" id="lab">
   <figure>
-    <img src="assets/w5820.webp" width="720" height="1363" alt="Front of the Dell Precision 5820 workstation that holds both RTX 3060s" loading="lazy">
-    <figcaption>The workstation, where most tests run.</figcaption>
+    <img src="assets/5820-inside.webp" width="900" height="1200" alt="Inside the Dell Precision 5820: a PNY RTX 3060 above a ZOTAC RTX 3060, with two Noctua fans on the rear vent" loading="lazy">
+    <figcaption>Inside the workstation: a PNY and a ZOTAC RTX 3060, stacked.</figcaption>
   </figure>
   <div>
     <h2 style="font-size:clamp(2rem,4.2vw,3.2rem)">Two machines run every test.</h2>
