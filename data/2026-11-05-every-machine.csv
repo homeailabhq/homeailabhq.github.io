@@ -1,0 +1,6 @@
+test_id,experiment_date,episode_slug,machine,device,runtime,model_id,answer_tokens,temperature,runs_total,statistic,generation_tok_s,notes
+2026-11-05-every-machine,2026-11-05,gpu-vs-cpu,Dell Precision 5820,"RTX 3060 12 GB (one card, power cap 130 W)",ollama,llama3.1:8b,300,0,3,median,63.6,
+2026-11-05-every-machine,2026-11-05,gpu-vs-cpu,Dell PowerEdge R640,Tesla T4 16 GB,ollama,llama3.1:8b,300,0,3,median,36.3,
+2026-11-05-every-machine,2026-11-05,gpu-vs-cpu,M1 MacBook Pro,"M1 GPU, 16 GB",ollama,llama3.1:8b,300,0,3,median,12.6,"From the Oct 27, 2026 run, same model and Ollama"
+2026-11-05-every-machine,2026-11-05,gpu-vs-cpu,Dell PowerEdge R640,"CPU only, 2x Xeon Silver 4214",ollama,llama3.1:8b,300,0,3,median,12.1,
+2026-11-05-every-machine,2026-11-05,gpu-vs-cpu,Dell Precision 5820,"CPU only, Xeon W-2123 (4 cores)",ollama,llama3.1:8b,300,0,3,median,7.1,

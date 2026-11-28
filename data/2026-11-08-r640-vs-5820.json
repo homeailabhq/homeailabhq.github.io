@@ -1,0 +1,76 @@
+[
+ {
+  "test_id": "2026-11-08-r640-vs-5820",
+  "model_id": "llama3.1:8b",
+  "runtime": "ollama",
+  "rtx3060x2_tok_s": "64.7",
+  "rtx3060x2_date": "2026-11-03/04 (before 130 W cap)",
+  "t4_tok_s": "37-38",
+  "t4_date": "2026-11-07/08",
+  "t4_share_in_gpu_memory_pct": 100,
+  "null_reasons": {},
+  "notes": "Ranges are as measured across runs"
+ },
+ {
+  "test_id": "2026-11-08-r640-vs-5820",
+  "model_id": "qwen3:30b",
+  "runtime": "ollama",
+  "rtx3060x2_tok_s": "112.1",
+  "rtx3060x2_date": "2026-11-03/04 (before 130 W cap)",
+  "t4_tok_s": "42-45",
+  "t4_date": "2026-11-07/08",
+  "t4_share_in_gpu_memory_pct": 99,
+  "null_reasons": {},
+  "notes": "Ranges are as measured across runs"
+ },
+ {
+  "test_id": "2026-11-08-r640-vs-5820",
+  "model_id": "gemma3:27b",
+  "runtime": "ollama",
+  "rtx3060x2_tok_s": "18.9",
+  "rtx3060x2_date": "2026-11-03/04 (before 130 W cap)",
+  "t4_tok_s": "4.8",
+  "t4_date": "2026-11-07/08",
+  "t4_share_in_gpu_memory_pct": 76,
+  "null_reasons": {},
+  "notes": "Ranges are as measured across runs"
+ },
+ {
+  "test_id": "2026-11-08-r640-vs-5820",
+  "model_id": "qwen3:32b",
+  "runtime": "ollama",
+  "rtx3060x2_tok_s": "16.1",
+  "rtx3060x2_date": "2026-11-03/04 (before 130 W cap)",
+  "t4_tok_s": "4.0",
+  "t4_date": "2026-11-07/08",
+  "t4_share_in_gpu_memory_pct": 67,
+  "null_reasons": {},
+  "notes": "Ranges are as measured across runs"
+ },
+ {
+  "test_id": "2026-11-08-r640-vs-5820",
+  "model_id": "gpt-oss:120b",
+  "runtime": "ollama",
+  "rtx3060x2_tok_s": "13.3",
+  "rtx3060x2_date": "2026-11-03/04 (before 130 W cap)",
+  "t4_tok_s": "11.4",
+  "t4_date": "2026-11-07/08",
+  "t4_share_in_gpu_memory_pct": null,
+  "null_reasons": {
+   "t4_share_in_gpu_memory_pct": "Ollama's size figure is wrong for this mixture-of-experts model, so it is not reported"
+  },
+  "notes": "Ranges are as measured across runs"
+ },
+ {
+  "test_id": "2026-11-08-r640-vs-5820",
+  "model_id": "llama3.3:70b",
+  "runtime": "ollama",
+  "rtx3060x2_tok_s": "1.5",
+  "rtx3060x2_date": "2026-11-03/04 (before 130 W cap)",
+  "t4_tok_s": "1.4",
+  "t4_date": "2026-11-07/08",
+  "t4_share_in_gpu_memory_pct": 32,
+  "null_reasons": {},
+  "notes": "Ranges are as measured across runs"
+ }
+]

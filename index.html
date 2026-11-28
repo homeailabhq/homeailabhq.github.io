@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Home AI Lab: AI tested overnight on graphics cards you can buy</title>
+<link rel="canonical" href="https://homeailabhq.github.io/">
+<meta property="og:title" content="The Home AI Lab">
+<meta property="og:description" content="AI tested overnight, on graphics cards you can buy.">
+<meta name="description" content="Independent tests of local AI on RTX 3060s and a Tesla T4. Every number comes from our own overnight runs, with the method and data attached.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+<style>
+/* Hallmark v2.0.0 · theme: midnight (dealt 3/3, seed independent-home-lab-real-cb9d·906e045c·2026-11-27·r0, run on the 5820) · idea: "the lab works the night shift: every result carries the hour it ran" · signature: the fit checker, Benji live, answer in the display cut */
+/* critique: one family at two widths, square surfaces in lightness steps, one cool signal under 5%; Benji's own chest light is the only warm colour and it lives on the model, not the page */
+/* answered: accent moved from azure 230 to Benji teal-cyan 195 so the mascot and the page share one signal; still cool, per theme */
+:root{
+  --color-paper: oklch(14% 0.048 264); --color-paper-2: oklch(18.5% 0.052 264); --color-paper-3: oklch(23% 0.055 264);
+  --color-ink: oklch(95% 0.016 250); --color-ink-2: oklch(88% 0.05 245); --color-muted: oklch(73% 0.04 256);
+  --color-rule: oklch(29% 0.058 264); --color-rule-2: oklch(40% 0.06 262);
+  --color-accent: oklch(82% 0.11 195); --color-accent-2: oklch(60% 0.1 200); --color-accent-ink: oklch(16% 0.05 264); --color-focus: oklch(86% 0.12 195);
+  --font: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 24px 48px -24px oklch(6% 0.04 264 / 0.7);
+  --text-display: clamp(2.6rem, 5.6vw, 4.6rem);
+  --gut: clamp(1rem, 3vw, 2.5rem); --max: 78rem;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--color-paper)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 1.0625rem/1.6 var(--font);font-stretch:100%;font-variant-numeric:tabular-nums}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-color:var(--color-rule-2)}
+a:hover{text-decoration-color:var(--color-accent)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+h1,h2{font-weight:300;font-stretch:125%;line-height:1.04;letter-spacing:-0.015em;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h3{font-weight:500;margin:0;line-height:1.25}
+p{margin:0;max-width:62ch}
+.w{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.fig{font-weight:300;font-stretch:125%;letter-spacing:-0.03em;line-height:.9}
+.muted{color:var(--color-muted)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--color-ink);color:var(--color-paper);padding:.5rem 1rem;z-index:9}
+
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;padding-block:1.1rem}
+.mark{font-weight:500;font-stretch:125%;text-decoration:none;white-space:nowrap;letter-spacing:-0.01em}
+.nav ul{display:flex;flex-wrap:wrap;gap:0 1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--color-muted);display:inline-block;padding-block:.65rem}
+.nav ul a:hover{color:var(--color-ink)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.3rem;font-weight:500;text-decoration:none;border:1px solid var(--color-rule-2);color:var(--color-ink);background:none;transition:background-color .15s ease-out}
+.btn:hover{background:var(--color-paper-2)}
+.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn.primary:hover{background:var(--color-focus)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(2.5rem,8vw,6.5rem) clamp(3rem,8vw,6rem)}
+.hero h1{font-size:var(--text-display);max-width:13ch;animation:settle .9s ease-out both}
+.hero .lede{margin-top:1.4rem;font-size:1.2rem;color:var(--color-ink-2);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+@keyframes settle{from{opacity:.6}}
+.log{background:var(--color-paper-2);box-shadow:var(--shadow-card);padding:clamp(1.1rem,2.5vw,1.6rem)}
+.log-head{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;color:var(--color-muted);font-weight:500;padding-bottom:.9rem;border-bottom:1px solid var(--color-rule)}
+.log-head b{color:var(--color-ink);font-weight:500}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1rem;padding-block:.8rem;border-bottom:1px solid var(--color-rule)}
+.lrow h3{font-size:.98rem}
+.lrow small{display:block;color:var(--color-muted);font-size:.85rem;font-weight:400}
+.lrow .v{font-size:1.5rem;text-align:right;align-self:center}
+.lrow .v span{font-size:.8rem;font-stretch:100%;font-weight:400;color:var(--color-ink-2);letter-spacing:0;margin-left:.25rem}
+.meter{grid-column:1/-1;height:2px;background:var(--color-rule-2)}
+.meter>span{display:block;height:100%;background:var(--color-ink-2)}
+.meter>span.top{background:var(--color-accent)}
+.log-foot{font-size:.85rem;color:var(--color-muted);padding-top:.9rem}
+@media (max-width:880px){.hero{grid-template-columns:1fr}}
+
+.statement{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:end;padding-block:clamp(3rem,8vw,6rem);border-top:1px solid var(--color-rule)}
+.statement .fig{font-size:clamp(7rem,22vw,15rem)}
+.statement h2{font-size:clamp(1.7rem,3.4vw,2.6rem);max-width:18ch}
+.statement p{margin-top:1rem;color:var(--color-muted)}
+@media (max-width:700px){.statement{grid-template-columns:1fr}}
+
+.band{background:var(--color-paper-2)}
+.checker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(3rem,8vw,6rem)}
+.checker h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+.checker .intro{margin:1rem 0 1.75rem;color:var(--color-muted)}
+fieldset{border:0;margin:0 0 1.3rem;padding:0;min-width:0}
+legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.55rem;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg button{font:inherit;font-size:.96rem;min-height:44px;padding:.5rem .95rem;border:1px solid var(--color-rule-2);background:transparent;color:var(--color-ink);cursor:pointer;border-radius:0;transition:background-color .15s ease-out}
+.seg button:hover{background:var(--color-paper-3)}
+.seg button[aria-pressed="true"]{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
+.ck-stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem;align-items:center;background:var(--color-paper-3);box-shadow:var(--shadow-card);padding:clamp(1rem,3vw,2rem)}
+.ck-benji{aspect-ratio:3/4;position:relative}
+.ck-benji img,.ck-benji canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
+.ck-state{font-weight:500;color:var(--color-ink-2)}
+.ck-speed{margin-top:.6rem}
+.ck-speed b{display:block;font-size:clamp(3.2rem,8vw,5.4rem)}
+.ck-speed span{color:var(--color-ink-2);font-size:.95rem}
+.ck-note{margin-top:1rem;color:var(--color-muted);font-size:.95rem}
+.sw{display:none}
+@media (max-width:880px){.checker{grid-template-columns:1fr}}
+@media (max-width:460px){.ck-stage{grid-template-columns:40% minmax(0,1fr)}}
+
+.sec{padding-block:clamp(3rem,8vw,6rem)}
+.sec>h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:2rem}
+.nightlog{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-rule)}
+.nightlog li{display:grid;grid-template-columns:12rem minmax(0,1fr) minmax(0,.9fr);gap:.5rem 2rem;padding-block:1.4rem;border-bottom:1px solid var(--color-rule)}
+.nightlog .when{color:var(--color-muted);font-weight:500;font-size:.95rem}
+.nightlog h3{font-weight:300;font-stretch:125%;font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.15;letter-spacing:-0.01em}
+.nightlog h3 a{text-decoration:none}.nightlog h3 a:hover{text-decoration:underline;text-decoration-color:var(--color-accent)}
+.nightlog p{color:var(--color-muted)}
+@media (max-width:820px){.nightlog li{grid-template-columns:1fr}}
+
+.lab{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.lab figure{margin:0}
+.lab img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:url(#moon);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
+.lab figcaption{font-size:.85rem;color:var(--color-muted);font-weight:500;margin-top:.6rem}
+.rows{border-top:1px solid var(--color-rule);margin-top:1.5rem}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.5rem;padding-block:1.2rem;border-bottom:1px solid var(--color-rule)}
+.rows dt{font-weight:300;font-stretch:125%;font-size:1.4rem}
+.rows dd{margin:0;grid-column:1/-1;color:var(--color-muted)}
+.rows .gb{font-weight:300;font-stretch:125%;font-size:1.4rem;color:var(--color-ink-2)}
+@media (max-width:820px){.lab{grid-template-columns:1fr}.lab figure{max-width:280px}}
+
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding-block:clamp(3rem,7vw,5rem);border-top:1px solid var(--color-rule)}
+.ask h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.ask p{margin-top:.8rem;color:var(--color-muted)}
+@media (max-width:700px){.ask{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(--color-muted);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 1.4rem;list-style:none;margin:0;padding:0}
+.foot a{display:inline-block;padding-block:.55rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="moon" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.25 0.5 0.1 0 0.02  0.27 0.52 0.11 0 0.03  0.33 0.6 0.14 0 0.09  0 0 0 1 0"/></filter></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="w nav">
+  <a class="mark" href="./">The Home AI Lab</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#tests">Experiments</a></li>
+    <li><a href="#fit">Benchmarks</a></li>
+        <li><a href="#lab">The lab</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<section class="w hero">
+  <div>
+    <h1>AI tested overnight, on cards you can buy.</h1>
+    <p class="lede">Every number here comes from our own RTX 3060s and Tesla T4.</p>
+    <div class="acts">
+      <a class="btn primary" href="#fit">Check what fits</a>
+      <a class="btn" href="gpu-vs-cpu.html">Read the latest test</a>
+    </div>
+  </div>
+  <div class="log" aria-label="Latest test log">
+    <div class="log-head"><b>Nov 5, 12:55 AM</b><span>llama3.1 8B, five machines</span></div>
+    <div class="lrow"><h3>RTX 3060 12 GB<small>Precision 5820</small></h3><span class="v fig">63.6<span>tok/s</span></span><div class="meter"><span class="top" style="width:100%"></span></div></div>
+    <div class="lrow"><h3>Tesla T4 16 GB<small>PowerEdge R640</small></h3><span class="v fig">36.3<span>tok/s</span></span><div class="meter"><span style="width:57.1%"></span></div></div>
+    <div class="lrow"><h3>M1 MacBook Pro<small>Oct 27 run</small></h3><span class="v fig">12.6<span>tok/s</span></span><div class="meter"><span style="width:19.8%"></span></div></div>
+    <div class="lrow"><h3>Two Xeon Silver 4214<small>Processor only</small></h3><span class="v fig">12.1<span>tok/s</span></span><div class="meter"><span style="width:19%"></span></div></div>
+    <div class="lrow"><h3>Xeon W-2123<small>Processor only, 4 cores</small></h3><span class="v fig">7.1<span>tok/s</span></span><div class="meter"><span style="width:11.2%"></span></div></div>
+    <p class="log-foot">Median of 3 runs, 300 tokens, temperature 0. <a href="gpu-vs-cpu.html">Full report</a></p>
+  </div>
+</section>
+
+<section class="w statement">
+  <span class="fig" aria-hidden="true">4×</span>
+  <div>
+    <h2>Faster when the model fits in 24 GB instead of 16.</h2>
+    <p>Two RTX 3060s against one Tesla T4, on 27 and 32 billion parameter models: 18.9 vs 4.8 and 16.1 vs 4.0 tokens a second. Measured the night of Nov 7 to 8. <a href="data/2026-11-08-r640-vs-5820.csv">Download the data</a>.</p>
+  </div>
+</section>
+
+<div class="band" id="fit">
+<section class="w checker">
+  <div>
+    <h2>Will the model fit on your card?</h2>
+    <p class="intro">That one question decides how fast AI runs at home. Pick a card and a model to see what we measured, and how Benji took it.</p>
+    <fieldset>
+      <legend>Graphics card</legend>
+      <div class="seg" id="ck-card">
+        <button type="button" data-card="t4" aria-pressed="true">Tesla T4, 16 GB</button>
+        <button type="button" data-card="3060" aria-pressed="false">Two RTX 3060s, 24 GB</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Model</legend>
+      <div class="seg" id="ck-model">
+        <button type="button" data-model="l8" aria-pressed="false">llama3.1 8B</button>
+        <button type="button" data-model="q30" aria-pressed="false">qwen3 30B</button>
+        <button type="button" data-model="g27" aria-pressed="false">gemma3 27B</button>
+        <button type="button" data-model="q32" aria-pressed="true">qwen3 32B</button>
+        <button type="button" data-model="l70" aria-pressed="false">llama3.3 70B</button>
+      </div>
+    </fieldset>
+  </div>
+  <div class="ck-stage">
+    <div class="ck-benji" id="ck-benji"><img id="ck-still" src="assets/benji-idle.webp" width="520" height="900" alt=""></div>
+    <div aria-live="polite">
+      <p class="ck-state" id="ck-state"><i class="sw"></i><span>Part of it spills to system memory</span></p>
+      <p class="ck-speed"><b class="fig" id="ck-speed">4.0</b><span>tokens a second</span></p>
+      <p class="ck-note" id="ck-note">67% of the model fit on the T4. The rest ran from system memory.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="w sec" id="tests">
+  <h2>From the night log</h2>
+  <ol class="nightlog">
+    <li><span class="when">Tested Nov 5, 12:55 AM</span><h3><a href="gpu-vs-cpu.html">Do you need a graphics card to run AI at home?</a></h3><p>Episode 4. The same model on five machines, 7.1 to 63.6 tokens a second.</p></li>
+    <li><span class="when">Tested Nov 3 to 4</span><h3>One vs two RTX 3060s</h3><p>Episode 3. What 24 GB of graphics memory lets you run.</p></li>
+    <li><span class="when">Tested Oct 30, 5:22 PM</span><h3>Two used RTX 3060s, health tested</h3><p>Episode 2. Ten minutes of stress testing: 0 errors, 77 °C peak.</p></li>
+  </ol>
+</section>
+
+<section class="w sec lab" id="lab">
+  <figure>
+    <img src="assets/w5820.webp" width="720" height="1363" alt="Front of the Dell Precision 5820 workstation that holds both RTX 3060s" loading="lazy">
+    <figcaption>The workstation, where most tests run.</figcaption>
+  </figure>
+  <div>
+    <h2 style="font-size:clamp(2rem,4.2vw,3.2rem)">Two machines run every test.</h2>
+    <dl class="rows">
+      <div><dt>Dell Precision 5820</dt><span class="gb fig">24 GB</span><dd>Two RTX 3060 12 GB cards, 128 GB system memory.</dd></div>
+      <div><dt>Dell PowerEdge R640</dt><span class="gb fig">16 GB</span><dd>One Tesla T4, a data center card capped at 70 W, 256 GB system memory.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="w ask">
+  <div><h2>What should we test tonight?</h2><p>Viewer questions become experiments. Leave yours under the latest video, and we'll credit you when the result is in.</p></div>
+  <a class="btn" href="https://www.youtube.com/@homeailabhq">Suggest a test on YouTube</a>
+</section>
+</main>
+
+<footer class="w">
+  <div class="foot">
+    <span>The Home AI Lab. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span>
+    <ul><li><a href="gpu-vs-cpu.html#data">How we test</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://www.youtube.com/@homeailabhq">YouTube</a></li></ul>
+  </div>
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+// Measured results only: benchmarks/2026-11-08-r640-vs-5820/results.md. fit: 'fit' | 'spill' | 'crawl'
+window.LAB={
+  t4:{l8:{v:'37–38',fit:'fit',note:'All of the model fit on the T4.'},q30:{v:'42–45',fit:'fit',note:'99% of the model fit on the T4.'},g27:{v:'4.8',fit:'spill',note:'76% of the model fit on the T4. The rest ran from system memory.'},q32:{v:'4.0',fit:'spill',note:'67% of the model fit on the T4. The rest ran from system memory.'},l70:{v:'1.4',fit:'crawl',note:'Only 32% fit on the T4. Most of it ran from system memory.'}},
+  '3060':{l8:{v:'64.7',fit:'fit',note:'Fits easily in 24 GB.'},q30:{v:'112.1',fit:'fit',note:'Fits in 24 GB. A mixture of experts model only uses part of itself per word, so it runs fast.'},g27:{v:'18.9',fit:'fit',note:'Fits in 24 GB, about 4 times faster than on the T4.'},q32:{v:'16.1',fit:'fit',note:'Fits in 24 GB, 4 times faster than on the T4.'},l70:{v:'1.5',fit:'crawl',note:'Too big for 24 GB. Both machines crawl at about the same speed.'}}
+};
+(function(){
+  const lab=window.LAB;let card='t4',model='q32';
+  const label={fit:'Fits in graphics memory',spill:'Part of it spills to system memory',crawl:'Mostly runs from system memory'};
+  const still={fit:'assets/benji-thumbs.webp',spill:'assets/benji-idle.webp',crawl:'assets/benji-no.webp'};
+  function render(){const r=lab[card][model];
+    document.getElementById('ck-speed').textContent=r.v;
+    document.getElementById('ck-note').textContent=r.note;
+    const st=document.getElementById('ck-state');st.querySelector('i').className='sw '+r.fit;st.querySelector('span').textContent=label[r.fit];
+    const img=document.getElementById('ck-still');if(img)img.src=still[r.fit];
+    window.dispatchEvent(new CustomEvent('benji',{detail:r.fit}));}
+  function seg(id,key,set){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    for(const x of e.currentTarget.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b?'true':'false');set(b.dataset[key]);render();});}
+  seg('ck-card','card',v=>card=v);seg('ck-model','model',v=>model=v);render();
+})();
+</script>
+<script type="module">
+// Live 3D Benji. Falls back to the still image if WebGL or the model fails, and stays still for reduced motion.
+const host=document.getElementById('ck-benji');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const THREE=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {loadBenji}=await import('./assets/benji.js');
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+  const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+  sc.add(new THREE.HemisphereLight(0xdfeeea,0x202428,1.2));const k=new THREE.DirectionalLight(0xffffff,2.4);k.position.set(6,12,10);sc.add(k);const rim=new THREE.DirectionalLight(0x2FBF8F,2);rim.position.set(-8,6,-6);sc.add(rim);
+  const cam=new THREE.PerspectiveCamera(30,3/4,.1,200);
+  const b=await loadBenji(THREE,GLTFLoader,sc,{height:12,url:'assets/models/RobotExpressive.glb'});
+  const bb=new THREE.Box3().setFromObject(b.root);const c=bb.getCenter(new THREE.Vector3());
+  cam.position.set(c.x+4,c.y+2,c.z+27);cam.lookAt(c.x,c.y,c.z);
+  const map={fit:{clip:'ThumbsUp',status:1/6,mood:null},spill:{clip:'Idle',status:.5,mood:'Surprised'},crawl:{clip:'No',status:1,mood:'Sad'}};
+  let cur=map.spill,t0=performance.now();
+  addEventListener('benji',e=>{cur=map[e.detail];t0=performance.now();b.setStatus(cur.status);b.setMood(cur.mood,.7);if(still)draw(0.6);});
+  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);}
+  function draw(t){const clip=b.acts[cur.clip].getClip();b.pose({[cur.clip]:[1,(t%clip.duration)]});b.root.rotation.y=.35*Math.sin(t*.4)-.1;b.tick(t);r.render(sc,cam);}
+  size();addEventListener('resize',size);
+  host.querySelector('img')?.remove();host.appendChild(r.domElement);r.domElement.setAttribute('aria-hidden','true');
+  b.setStatus(cur.status);b.setMood(cur.mood,.7);
+  if(still)draw(0.6);else r.setAnimationLoop(()=>draw((performance.now()-t0)/1000));
+}catch(e){console.warn('Benji 3D fallback',e);}
+</script>
+</body></html>

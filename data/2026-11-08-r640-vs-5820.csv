@@ -1,0 +1,7 @@
+test_id,model_id,runtime,rtx3060x2_tok_s,rtx3060x2_date,t4_tok_s,t4_date,t4_share_in_gpu_memory_pct,null_reasons,notes
+2026-11-08-r640-vs-5820,llama3.1:8b,ollama,64.7,2026-11-03/04 (before 130 W cap),37-38,2026-11-07/08,100,{},Ranges are as measured across runs
+2026-11-08-r640-vs-5820,qwen3:30b,ollama,112.1,2026-11-03/04 (before 130 W cap),42-45,2026-11-07/08,99,{},Ranges are as measured across runs
+2026-11-08-r640-vs-5820,gemma3:27b,ollama,18.9,2026-11-03/04 (before 130 W cap),4.8,2026-11-07/08,76,{},Ranges are as measured across runs
+2026-11-08-r640-vs-5820,qwen3:32b,ollama,16.1,2026-11-03/04 (before 130 W cap),4.0,2026-11-07/08,67,{},Ranges are as measured across runs
+2026-11-08-r640-vs-5820,gpt-oss:120b,ollama,13.3,2026-11-03/04 (before 130 W cap),11.4,2026-11-07/08,,"{""t4_share_in_gpu_memory_pct"": ""Ollama's size figure is wrong for this mixture-of-experts model, so it is not reported""}",Ranges are as measured across runs
+2026-11-08-r640-vs-5820,llama3.3:70b,ollama,1.5,2026-11-03/04 (before 130 W cap),1.4,2026-11-07/08,32,{},Ranges are as measured across runs
