@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Free Local AI Do a Paid Assistant's Grunt Work? | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/grunt-work.html">
+<meta name="description" content="Three free models on a used Tesla T4 did 10 real lab jobs with answer keys written first. What they got right, and the number errors checks missed.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can Free Local AI Do a Paid Assistant&#x27;s Grunt Work?">
+<meta property="og:description" content="Three free models on a used Tesla T4 did 10 real lab jobs with answer keys written first. What they got right, and the number errors checks missed.">
+<meta property="og:url" content="https://homeailabhq.github.io/grunt-work.html">
+<meta property="og:image" content="https://i.ytimg.com/vi/rz3Sg4n8OKE/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,700;125,300;125,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/report.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can Free Local AI Do a Paid Assistant's Grunt Work?", "description": "Three free models on a used Tesla T4 did 10 real lab jobs with answer keys written first. What they got right, and the number errors checks missed.", "datePublished": "2026-11-05", "author": {"@type": "Organization", "name": "The Home AI Lab"}, "mainEntityOfPage": "https://homeailabhq.github.io/grunt-work.html", "video": {"@type": "VideoObject", "name": "I Made My Home Lab Do Claude's Grunt Work", "description": "Three free models on a used Tesla T4 did 10 real lab jobs with answer keys written first. What they got right, and the number errors checks missed.", "uploadDate": "2026-11-05", "thumbnailUrl": "https://i.ytimg.com/vi/rz3Sg4n8OKE/hqdefault.jpg", "embedUrl": "https://www.youtube.com/embed/rz3Sg4n8OKE", "contentUrl": "https://www.youtube.com/watch?v=rz3Sg4n8OKE"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./index.html">The Home AI Lab</a>
+  <nav aria-label="Main"><a href="./index.html#tests">Experiments</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">The lab</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="./index.html#tests">Experiments</a> / Episode 1, Nov 5, 2026</p>
+  <article class="lead">
+    <div>
+      <h1>Can free local AI do a paid assistant's grunt work?</h1>
+      <p class="dek">We gave three free models on a used server real lab jobs, with answer keys written before they ran. They handled most of the boring work, and made confident number mistakes.</p>
+      <div class="verdict" role="note"><i class="chip" aria-hidden="true"></i><p><strong>Bottom line:</strong> mostly yes, with checks. The fastest model passed 6 of 10 jobs and half-passed the other 4 in 2.3 minutes. But checker models missed an invented total that only a code recompute caught, so the numbers that matter get recomputed in code.</p></div>
+      <div class="btns"><a class="btn solid" href="https://www.youtube.com/watch?v=rz3Sg4n8OKE">Watch the episode</a><a class="btn" href="#data">Get the data</a></div>
+    </div>
+    <aside class="margin" aria-label="Benji explains">
+      <img src="assets/benji-idle.webp" width="520" height="900" alt="Benji, the lab's benchmark robot">
+      <div><h2>Benji's note: grunt work</h2><p>Grunt work is the reading and sorting before the real thinking: summarizing logs, pulling numbers out of tables, drafting notes. A free model can do it at home, so the paid assistant only reads what matters.</p></div>
+    </aside>
+  </article>
+  <nav class="toc" aria-label="On this page"><a href="#scorecard">Scorecard</a><a href="#mistakes">Mistakes</a><a href="#build">How it works</a><a href="#data">Method and limits</a></nav>
+  <section class="sect" id="numbers" aria-label="Key numbers"><div class="nums"><div><b>6 of 7</b><span>planted errors caught by the checker models</span></div><div><b>30 of 30</b><span>numbers right on the table task, all three models</span></div><div><b>3 of 5</b><span>fallback-agent runs that misreported a number</span></div><div><b>about 240,000</b><span>tokens of reading saved in about 31 hours (estimate)</span></div></div></section>
+
+  <section class="sect" id="scorecard">
+    <h2>Ten real jobs, three free models</h2>
+    <p class="sub">Each model got the same 10 lab tasks, with answer keys written before any model ran. Passes out of 10, and minutes for all ten.</p>
+    <div class="chart" role="table" aria-label="Passes out of 10">
+<div class="row" role="row"><span class="m" role="rowheader">Qwen 3 30B<small>6 pass, 4 partial, 0 fail, 2.3 min</small></span><span class="track"><i class="fill" style="width:60.0%;background:var(--fit)"></i></span><b role="cell">6</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Qwen 3 14B<small>7 pass, 3 partial, 0 fail, 14 min</small></span><span class="track"><i class="fill" style="width:70.0%;background:var(--fit)"></i></span><b role="cell">7</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">GPT-OSS 20B<small>6 pass, 3 partial, 1 fail, 7.1 min</small></span><span class="track"><i class="fill" style="width:60.0%;background:var(--spill)"></i></span><b role="cell">6</b></div>
+</div>
+    <p style="margin-top:1.25rem">Qwen 3 30B did the work about six times faster than the 14B, so it became the lab's default worker. GPT-OSS 20B's one fail was a job where it spent its whole 4,096-token budget thinking and never gave an answer. On the table-to-data task, all three models got 30 of 30 numbers right.</p>
+  </section>
+
+  <section class="sect" id="mistakes">
+    <h2>The mistakes the checks caught, and the one they didn't</h2>
+    <div class="story">
+      <p>Free models are fast at boring work, and they're confident when they're wrong. A note said "figure 7.18". A local model turned that into "Verified PPO deductible: 7,180". Three separate checks caught it, and it never left the lab.</p>
+      <p>To test the checkers, we planted 7 errors in a script. The live checker pair, GPT-OSS 20B and Qwen 3 30B, caught 6. The one they missed was an invented total of $10,128. No checker model caught it. Recomputing the total in code did.</p>
+      <p>A fallback coding agent running on local models misreported numbers in 3 of 5 runs. In one, it called a job's 119-second run time the length of a 57.4-second video. Qwen 3 14B's hand-off note got 19 of 19 facts right.</p>
+    </div>
+  </section>
+
+  <section class="sect" id="build">
+    <h2>How the lab hands off work</h2>
+    <ol class="steps">
+      <li><p>The paid assistant (Claude) sends a job to a small local "worker" instead of reading everything itself. The worker handles 7 job types: summarize, extract, draft, propose an edit, pre-check claims, diagnose a log and write a hand-off note.</p></li>
+      <li><p>A free model on the server's Tesla T4 does the job, one job at a time. Qwen 3 30B ran about 9 seconds for a typical task, peaking at 67 °C and averaging 56 W.</p></li>
+      <li><p>Built-in checks compare the answer to its source. Numbers that matter get recomputed in code, because checker models miss invented totals.</p></li>
+      <li><p>A job queue runs overnight with guard rails: it stops if the graphics card stays above 80 °C for 2 minutes, and it sends a heartbeat every 60 seconds. On its first real night it ran 101 jobs: 36 came back clean and 65 were flagged for a closer look, with 0 failures.</p></li>
+    </ol>
+  </section>
+
+  <section class="sect grid2" id="data">
+    <div>
+      <h3>What we tested</h3>
+      <ul><li>10 real lab tasks, answer keys written first, Oct 29, 2026</li><li>Qwen 3 30B, Qwen 3 14B and GPT-OSS 20B in Ollama</li><li>One Tesla T4 16 GB in a used Dell PowerEdge R640, one job at a time</li><li>Checker test: 7 errors planted in a script, Oct 30</li></ul>
+      <div class="dl"><a class="btn" href="data/2026-10-29-delegation-test.csv">Download CSV</a></div>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <ul><li>10 tasks and 3 models: a small sample, not a ranking of the models.</li><li>Tokens saved are an estimate, not a bill: it assumes the assistant would have read everything.</li><li>Checks can't catch a real number with the wrong label, or an invented total. A clean check isn't proof of a right answer.</li><li>Claude, the paid assistant in this episode, also checked the numbers in the script.</li></ul>
+      <h3 style="margin-top:1.5rem">Corrections</h3>
+      <p class="sub">None so far.</p>
+    </div>
+  </section>
+  <section class="next">
+    <div><h2 style="font-size:clamp(1.5rem,3vw,2rem)">Which job would you hand to a free model first?</h2><p>Tell us what you'd trust it with, and what you wouldn't.</p></div>
+    <a class="btn solid" href="https://www.youtube.com/watch?v=rz3Sg4n8OKE">Comment on YouTube</a>
+  </section>
+</main>
+<section class="series" aria-label="All episodes"><div class="wrap">
+  <h2>Every episode</h2>
+  <ol>
+      <li aria-current="page"><a href="grunt-work.html"><small>Episode 1, Nov 5</small><strong>Can free local AI do a paid assistant's grunt work?</strong></a></li>
+      <li><a href="second-rtx-3060.html"><small>Episode 2, Nov 11</small><strong>Is a second RTX 3060 worth it for local AI?</strong></a></li>
+      <li><a href="how-much-vram.html"><small>Episode 3, Nov 20</small><strong>How much VRAM do you need for local AI?</strong></a></li>
+      <li><a href="gpu-vs-cpu.html"><small>Episode 4, Nov 27</small><strong>Do you need a graphics card to run AI at home?</strong></a></li>
+      <li><a href="https://www.youtube.com/watch?v=DF8buIxanhg"><small>Start here</small><strong>The lab tour, on YouTube</strong></a></li>
+  </ol>
+</div></section>
+<footer><div class="wrap"><span>The Home AI Lab. Every number comes from the lab's own dated test reports. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span><nav aria-label="Footer"><a href="#data">How we test</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@homeailabhq">YouTube</a></nav></div></footer>
+</body>
+</html>

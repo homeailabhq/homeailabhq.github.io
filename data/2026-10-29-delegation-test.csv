@@ -1,0 +1,4 @@
+model,pass,partial,fail,minutes_for_10_tasks,date
+Qwen 3 30B,6,4,0,2.3,2026-10-29
+Qwen 3 14B,7,3,0,14,2026-10-29
+GPT-OSS 20B,6,3,1,7.1,2026-10-29
