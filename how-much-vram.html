@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much VRAM Do You Need for Local AI? 12, 16, 24 GB | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/how-much-vram.html">
+<meta name="description" content="One RTX 3060 (12 GB), two of them (24 GB) and a Tesla T4 (16 GB), plus a 70B model squeezed to fit. What each amount of graphics memory runs.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Much VRAM Do You Need for Local AI? 12, 16, 24 GB">
+<meta property="og:description" content="One RTX 3060 (12 GB), two of them (24 GB) and a Tesla T4 (16 GB), plus a 70B model squeezed to fit. What each amount of graphics memory runs.">
+<meta property="og:url" content="https://homeailabhq.github.io/how-much-vram.html">
+<meta property="og:image" content="https://i.ytimg.com/vi/_hBdvogsJWI/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,700;125,300;125,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/report.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Much VRAM Do You Need for Local AI? 12, 16, 24 GB", "description": "One RTX 3060 (12 GB), two of them (24 GB) and a Tesla T4 (16 GB), plus a 70B model squeezed to fit. What each amount of graphics memory runs.", "datePublished": "2026-11-20", "author": {"@type": "Organization", "name": "The Home AI Lab"}, "mainEntityOfPage": "https://homeailabhq.github.io/how-much-vram.html", "video": {"@type": "VideoObject", "name": "How Much VRAM Do You Need for Local AI? (12 GB vs 16 GB vs 24 GB Tested)", "description": "One RTX 3060 (12 GB), two of them (24 GB) and a Tesla T4 (16 GB), plus a 70B model squeezed to fit. What each amount of graphics memory runs.", "uploadDate": "2026-11-20", "thumbnailUrl": "https://i.ytimg.com/vi/_hBdvogsJWI/hqdefault.jpg", "embedUrl": "https://www.youtube.com/embed/_hBdvogsJWI", "contentUrl": "https://www.youtube.com/watch?v=_hBdvogsJWI"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./index.html">The Home AI Lab</a>
+  <nav aria-label="Main"><a href="./index.html#tests">Experiments</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">The lab</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="./index.html#tests">Experiments</a> / Episode 3, Nov 20, 2026</p>
+  <article class="lead">
+    <div>
+      <h1>How much VRAM do you need for local AI?</h1>
+      <p class="dek">We ran models on one RTX 3060 (12 GB), two of them (24 GB) and a Tesla T4 (16 GB), then squeezed a 70B model down to fit.</p>
+      <div class="verdict" role="note"><i class="chip" aria-hidden="true"></i><p><strong>Bottom line:</strong> 12 GB runs models up to about 14B at full speed. 24 GB opens up the 27B to 32B class, and with squeezing, even a 70B: 11 tokens a second instead of 1.5.</p></div>
+      <div class="btns"><a class="btn solid" href="https://www.youtube.com/watch?v=_hBdvogsJWI">Watch the episode</a><a class="btn" href="#data">Get the data</a></div>
+    </div>
+    <aside class="margin" aria-label="Benji explains">
+      <img src="assets/benji-idle.webp" width="520" height="900" alt="Benji, the lab's benchmark robot">
+      <div><h2>Benji's note: squeezing</h2><p>Squeezing, or quantization, stores a model's numbers with fewer bits so it takes less memory. A little accuracy goes, and a lot of size goes.</p></div>
+    </aside>
+  </article>
+  <nav class="toc" aria-label="On this page"><a href="#ladder">24 GB</a><a href="#twelve">12 and 16 GB</a><a href="#squeeze">Squeezing a 70B</a><a href="#long-chats">Long chats</a><a href="#related">Related tests</a><a href="#data">Method and limits</a></nav>
+  <section class="sect" id="numbers" aria-label="Key numbers"><div class="nums"><div><b>7x</b><span>faster for Llama 3.3 70B once squeezed to 19 GB</span></div><div><b>88 vs 85 and 90</b><span>right answers out of 100, full vs squeezed 70B</span></div><div><b>25x</b><span>slower when a long chat spills off the card</span></div><div><b>10.7 GB</b><span>usable of one RTX 3060's 12</span></div></div></section>
+
+  <section class="sect" id="ladder">
+    <h2>What 24 GB runs</h2>
+    <p class="sub">Two RTX 3060s (24 GB together), tokens per second, higher is better. Nov 3 to 4, 2026, two prompts per model.</p>
+    <div class="chart" role="table" aria-label="Tokens per second on 24 GB">
+<div class="row" role="row"><span class="m" role="rowheader">Qwen 3 30B<small>mixture of experts, both cards</small></span><span class="track"><i class="fill" style="width:100.0%;background:var(--fit)"></i></span><b role="cell">112.1</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Llama 3.1 8B<small>one card</small></span><span class="track"><i class="fill" style="width:57.7%;background:var(--fit)"></i></span><b role="cell">64.7</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Gemma 3 27B<small>both cards</small></span><span class="track"><i class="fill" style="width:16.9%;background:var(--fit)"></i></span><b role="cell">18.9</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Qwen 3 32B<small>both cards</small></span><span class="track"><i class="fill" style="width:14.4%;background:var(--fit)"></i></span><b role="cell">16.1</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">gpt-oss 120B<small>about 21 GB on the cards, the rest in RAM</small></span><span class="track"><i class="fill" style="width:11.9%;background:var(--spill)"></i></span><b role="cell">13.3</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Llama 3.3 70B<small>about half in RAM</small></span><span class="track"><i class="fill" style="width:1.3%;background:var(--crawl)"></i></span><b role="cell">1.5</b></div>
+</div>
+    <div class="key"><span><i style="background:var(--fit)"></i>fits in graphics memory</span><span><i style="background:var(--spill)"></i>partly spills to system memory</span><span><i style="background:var(--crawl)"></i>mostly crawls</span></div>
+  </section>
+
+  <section class="sect" id="twelve">
+    <h2>What 12 GB and 16 GB run</h2>
+    <div class="story">
+      <p>One RTX 3060 has about 10.7 GB usable of its 12. Small models fly: Gemma 3 4B ran at 94 tokens a second, Llama 3.1 8B at 63 and Qwen 3 14B at 34. gpt-oss 20B was about 90% on the card and ran at 43, down from 72 with room to spare.</p>
+      <p>The 27B to 32B class is where 12 GB runs out. Gemma 3 27B and Qwen 3 32B only fit about half on one card and crawled at 4 and 3 tokens a second. The 16 GB Tesla T4 fit more (Gemma 3 27B 76% on the card vs 58% on one 3060), but both stayed under 5 tokens a second. Two 3060s fit them completely.</p>
+    </div>
+  </section>
+
+  <section class="sect" id="squeeze">
+    <h2>Squeezing a 70B model into 24 GB</h2>
+    <p class="sub">Llama 3.3 70B, tokens per second, higher is better.</p>
+    <div class="chart" role="table" aria-label="Llama 3.3 70B speed">
+<div class="row" role="row"><span class="m" role="rowheader">Full size, 44 GB<small>51% on the cards</small></span><span class="track"><i class="fill" style="width:12.5%;background:var(--crawl)"></i></span><b role="cell">1.5</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Squeezed, 19 GB<small>100% on the cards</small></span><span class="track"><i class="fill" style="width:94.2%;background:var(--fit)"></i></span><b role="cell">11.3</b></div>
+</div>
+    <div class="story" style="margin-top:1.25rem">
+      <p>A model is billions of numbers. Squeezing (quantization) rounds them in small groups to fewer bits: about 5 normally, about 2 for this 70B, keeping the most important ones sharper. It's like a JPEG or an MP3 for AI.</p>
+      <p>On 100 multiple-choice questions (MMLU), the full model got 88 right and two squeezed versions got 85 and 90. Newer 14B to 32B models scored 90 to 93. Mistakes from squeezing usually show first in math, code and long reasoning, which this test didn't cover.</p>
+    </div>
+  </section>
+
+  <section class="sect" id="long-chats">
+    <h2>Why local AI slows down in long chats</h2>
+    <p class="sub">Llama 3.1 8B on one RTX 3060 as the chat gets longer, tokens per second.</p>
+    <div class="chart" role="table" aria-label="Speed by chat length">
+<div class="row" role="row"><span class="m" role="rowheader">Short chat<small>fits on the card</small></span><span class="track"><i class="fill" style="width:100.0%;background:var(--fit)"></i></span><b role="cell">61</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">32,768-token chat<small>still fits</small></span><span class="track"><i class="fill" style="width:67.2%;background:var(--fit)"></i></span><b role="cell">41</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">65,536-token chat<small>spills off the card</small></span><span class="track"><i class="fill" style="width:3.9%;background:var(--crawl)"></i></span><b role="cell">2.4</b></div>
+</div>
+    <p style="margin-top:1.25rem">The chat's memory grows with every message. Once it no longer fits on the card, the model spills into system memory and slows down about 25 times. With two cards, the same long chat kept going at 29 tokens a second.</p>
+  </section>
+
+  <section class="sect" id="related">
+    <h2>Related tests from the same week</h2>
+    <p class="sub">Not in the video. Two RTX 3060s, Nov 7, 2026.</p>
+    <ul>
+      <li>8 people asking Llama 3.1 8B at once get answered one at a time: the last person waited 38.2 seconds, while total speed stayed about 63 tokens a second.</li>
+      <li>Two different models, one per card, both ran fully on their own card at about 46.5 tokens a second each.</li>
+      <li>gpt-oss 20B read a 101,311-token prompt in about 39 seconds, then answered at 46.5 tokens a second.</li>
+    </ul>
+  </section>
+
+  <section class="sect grid2" id="data">
+    <div>
+      <h3>What we tested</h3>
+      <ul><li>Two RTX 3060 12 GB cards in a Dell Precision 5820, and a Tesla T4 16 GB in a PowerEdge R640</li><li>Ollama 0.40.10, other models unloaded first</li><li>Big-model ladder Nov 3 to 4, 2026; VRAM tests Nov 8 to 10</li><li>MMLU: 100 multiple-choice questions</li></ul>
+      <div class="dl"><a class="btn" href="data/2026-11-04-big-models.csv">Download CSV</a></div>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <ul><li>MMLU is multiple choice only. We didn't grade the squeezed 70B on writing, code or math.</li><li>The ladder used two prompts per model: useful for comparisons, not lab-grade averages.</li><li>The T4 was compared on how much fits, not on speed.</li><li>Squeezing to 4, 6 and 8 bits gets its own episode later.</li></ul>
+      <h3 style="margin-top:1.5rem">Corrections</h3>
+      <p class="sub">None so far.</p>
+    </div>
+  </section>
+  <section class="next">
+    <div><h2 style="font-size:clamp(1.5rem,3vw,2rem)">How much VRAM do you have?</h2><p>Tell us which model you'd like us to try on it.</p></div>
+    <a class="btn solid" href="https://www.youtube.com/watch?v=_hBdvogsJWI">Comment on YouTube</a>
+  </section>
+</main>
+<section class="series" aria-label="All episodes"><div class="wrap">
+  <h2>Every episode</h2>
+  <ol>
+      <li><a href="grunt-work.html"><small>Episode 1, Nov 5</small><strong>Can free local AI do a paid assistant's grunt work?</strong></a></li>
+      <li><a href="second-rtx-3060.html"><small>Episode 2, Nov 11</small><strong>Is a second RTX 3060 worth it for local AI?</strong></a></li>
+      <li aria-current="page"><a href="how-much-vram.html"><small>Episode 3, Nov 20</small><strong>How much VRAM do you need for local AI?</strong></a></li>
+      <li><a href="gpu-vs-cpu.html"><small>Episode 4, Nov 27</small><strong>Do you need a graphics card to run AI at home?</strong></a></li>
+      <li><a href="local-ai-vs-chatgpt.html"><small>Episode 5, Dec 4</small><strong>Local AI vs ChatGPT: which answer would you pick?</strong></a></li>
+      <li><a href="https://www.youtube.com/watch?v=DF8buIxanhg"><small>Start here</small><strong>The lab tour, on YouTube</strong></a></li>
+  </ol>
+</div></section>
+<footer><div class="wrap"><span>The Home AI Lab. Every number comes from the lab's own dated test reports. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span><nav aria-label="Footer"><a href="#data">How we test</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@homeailabhq">YouTube</a></nav></div></footer>
+</body>
+</html>

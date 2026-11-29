@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is a Second RTX 3060 Worth It for Local AI? Tested | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/second-rtx-3060.html">
+<meta name="description" content="Two RTX 3060 12 GB cards in one PC: a 10-minute burn test, a memory test, a power cap and the fan fix. When a second card helps, and when it doesn&#x27;t.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is a Second RTX 3060 Worth It for Local AI? Tested">
+<meta property="og:description" content="Two RTX 3060 12 GB cards in one PC: a 10-minute burn test, a memory test, a power cap and the fan fix. When a second card helps, and when it doesn&#x27;t.">
+<meta property="og:url" content="https://homeailabhq.github.io/second-rtx-3060.html">
+<meta property="og:image" content="https://i.ytimg.com/vi/zBdEL_obW2k/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,700;125,300;125,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/report.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is a Second RTX 3060 Worth It for Local AI? Tested", "description": "Two RTX 3060 12 GB cards in one PC: a 10-minute burn test, a memory test, a power cap and the fan fix. When a second card helps, and when it doesn't.", "datePublished": "2026-11-11", "author": {"@type": "Organization", "name": "The Home AI Lab"}, "mainEntityOfPage": "https://homeailabhq.github.io/second-rtx-3060.html", "video": {"@type": "VideoObject", "name": "Is a Second RTX 3060 Worth It for Local AI? (Tested)", "description": "Two RTX 3060 12 GB cards in one PC: a 10-minute burn test, a memory test, a power cap and the fan fix. When a second card helps, and when it doesn't.", "uploadDate": "2026-11-11", "thumbnailUrl": "https://i.ytimg.com/vi/zBdEL_obW2k/hqdefault.jpg", "embedUrl": "https://www.youtube.com/embed/zBdEL_obW2k", "contentUrl": "https://www.youtube.com/watch?v=zBdEL_obW2k"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./index.html">The Home AI Lab</a>
+  <nav aria-label="Main"><a href="./index.html#tests">Experiments</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">The lab</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="./index.html#tests">Experiments</a> / Episode 2, Nov 11, 2026</p>
+  <article class="lead">
+    <div>
+      <h1>Is a second RTX 3060 worth it for local AI?</h1>
+      <p class="dek">We put two RTX 3060 12 GB cards in one workstation, tested them before trusting them, and fixed the heat.</p>
+      <div class="verdict" role="note"><i class="chip" aria-hidden="true"></i><p><strong>Bottom line:</strong> only if your model doesn't fit in 12 GB. A second card adds room, not speed. Qwen 3 14B with a long context went from 8.6 to 34.8 tokens a second once it fit across both cards.</p></div>
+      <div class="btns"><a class="btn solid" href="https://www.youtube.com/watch?v=zBdEL_obW2k">Watch the episode</a><a class="btn" href="#data">Get the data</a></div>
+    </div>
+    <aside class="margin" aria-label="Benji explains">
+      <img src="assets/benji-idle.webp" width="520" height="900" alt="Benji, the lab's benchmark robot">
+      <div><h2>Benji's note: VRAM</h2><p>VRAM is the graphics card's own memory. A model runs fast when it fits there. When it doesn't, part of it spills into the computer's main memory and everything slows down.</p></div>
+    </aside>
+  </article>
+  <nav class="toc" aria-label="On this page"><a href="#health">Testing a used card</a><a href="#second-card">Second card</a><a href="#power">Power cap</a><a href="#heat">Heat fix</a><a href="#data">Method and limits</a></nav>
+  <section class="sect" id="numbers" aria-label="Key numbers"><div class="nums"><div><b>0 errors</b><span>in a 10-minute burn test, 77 °C peak</span></div><div><b>9,700</b><span>memory-test passes with no errors</span></div><div><b>98%</b><span>of the speed kept at a 130 W cap</span></div><div><b>$726.16</b><span>for both cards with tax and shipping</span></div></div></section>
+
+  <section class="sect" id="health">
+    <h2>How to test a used graphics card before you trust it</h2>
+    <p class="sub">What we ran on the first card, a used PNY RTX 3060 12 GB, the evening it was installed.</p>
+    <ol class="steps">
+      <li><p><strong>Check it shows up.</strong> Boot, then confirm the card appears in <code>nvidia-smi</code>.</p></li>
+      <li><p><strong>Burn test for 10 minutes</strong> with gpu-burn. Look for 0 errors and no Xid errors in the log. Ours: 0 errors at 100% load, 170 W, 77 °C peak.</p></li>
+      <li><p><strong>Test the graphics memory</strong> with memtest_vulkan for 10 minutes, and make sure it's testing the card, not the processor. Ours: about 9,700 passes with no errors.</p></li>
+      <li><p><strong>Check the slot speed</strong> with nvbandwidth. Ours ran at PCIe Gen3 x16: about 8.1 GB/s to the card and 8.8 GB/s back, with 0 replays.</p></li>
+      <li><p><strong>Watch it under a real AI job</strong>, not just the burn test. Run <code>ollama ps</code> to confirm the model is actually on the graphics card.</p></li>
+      <li><p><strong>If it runs hot, cap the power.</strong> At 130 W instead of 170 W, our card kept 98% of its speed.</p></li>
+    </ol>
+  </section>
+
+  <section class="sect" id="second-card">
+    <h2>Does a second card make AI faster?</h2>
+    <div class="story">
+      <p>Not by itself. Two 12 GB cards give you 24 GB of room, so they help when a model doesn't fit on one. Qwen 3 14B with a long 16k-token context didn't fit on one card and crawled at 8.6 tokens a second. Spread across both cards it fit, and ran at 34.8.</p>
+    </div>
+  </section>
+
+  <section class="sect" id="power">
+    <h2>Power cap vs speed</h2>
+    <p class="sub">Llama 3.1 8B on one RTX 3060 at four power limits, tokens per second, higher is better. Nov 4, 2026.</p>
+    <div class="chart" role="table" aria-label="Tokens per second by power cap">
+<div class="row" role="row"><span class="m" role="rowheader">170 W<small>the card's default</small></span><span class="track"><i class="fill" style="width:100.0%;background:var(--fit)"></i></span><b role="cell">64.3</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">150 W</span><span class="track"><i class="fill" style="width:99.5%;background:var(--fit)"></i></span><b role="cell">64.0</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">130 W<small>what we run now</small></span><span class="track"><i class="fill" style="width:98.1%;background:var(--fit)"></i></span><b role="cell">63.1</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">110 W</span><span class="track"><i class="fill" style="width:95.0%;background:var(--other)"></i></span><b role="cell">61.1</b></div>
+</div>
+    <p style="margin-top:1.25rem">Both cards now run capped at 130 W. Qwen 3 30B across both cards barely moved either: 112.4 tokens a second at 170 W and 112.1 at 130 W.</p>
+  </section>
+
+  <section class="sect" id="heat">
+    <h2>Two fans did nothing. One BIOS setting fixed it.</h2>
+    <p class="sub">Top card's peak temperature during the same Qwen 3 30B job at 130 W, lower is better.</p>
+    <div class="chart" role="table" aria-label="Peak temperature">
+<div class="row" role="row"><span class="m" role="rowheader">No rear fans<small>Nov 4, 55 s at 80 °C or above</small></span><span class="track"><i class="fill" style="width:92.2%;background:var(--crawl)"></i></span><b role="cell">83 °C</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Two Noctua rear fans<small>84 s at 80 °C or above</small></span><span class="track"><i class="fill" style="width:91.1%;background:var(--crawl)"></i></span><b role="cell">82 °C</b></div>
+<div class="row" role="row"><span class="m" role="rowheader">Fans plus BIOS fan floor<small>0 s at 80 °C or above</small></span><span class="track"><i class="fill" style="width:87.8%;background:var(--fit)"></i></span><b role="cell">79 °C</b></div>
+</div>
+    <p style="margin-top:1.25rem">Two Noctua NF-A9 fans on the rear vent changed almost nothing, because the workstation kept its case fans slow. Raising the case-fan floor to 40 with Dell's free Command | Configure tool did the job. Speed stayed the same throughout, about 112 tokens a second. The idle temperature of the top card fell from 51 °C to 36 °C.</p>
+  </section>
+
+  <section class="sect grid2" id="data">
+    <div>
+      <h3>What we tested</h3>
+      <ul><li>PNY RTX 3060 12 GB, bought used for $357.63, health tests Oct 30, 2026</li><li>ZOTAC RTX 3060 12 GB, listed as new, $368.53</li><li>Dell Precision 5820, 128 GB system memory, Linux, tests in containers</li><li>Power sweep Nov 4; rear fans and BIOS fan floor Nov 4 to 6</li></ul>
+      <div class="dl"><a class="btn" href="data/2026-11-04-power-and-fans.csv">Download CSV</a></div>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <ul><li>Health numbers are for the first card. The second card's results aren't on file with numbers, so they aren't shown here.</li><li>One run per test, one machine and one room. Your temperatures will differ.</li><li>A card that passes 10-minute tests can still fail later.</li><li>We measured graphics card power only, not the whole computer at the wall.</li></ul>
+      <h3 style="margin-top:1.5rem">Corrections</h3>
+      <p class="sub">None so far.</p>
+    </div>
+  </section>
+  <section class="next">
+    <div><h2 style="font-size:clamp(1.5rem,3vw,2rem)">Would you buy a used graphics card?</h2><p>Tell us what you'd test first.</p></div>
+    <a class="btn solid" href="https://www.youtube.com/watch?v=zBdEL_obW2k">Comment on YouTube</a>
+  </section>
+</main>
+<section class="series" aria-label="All episodes"><div class="wrap">
+  <h2>Every episode</h2>
+  <ol>
+      <li><a href="grunt-work.html"><small>Episode 1, Nov 5</small><strong>Can free local AI do a paid assistant's grunt work?</strong></a></li>
+      <li aria-current="page"><a href="second-rtx-3060.html"><small>Episode 2, Nov 11</small><strong>Is a second RTX 3060 worth it for local AI?</strong></a></li>
+      <li><a href="how-much-vram.html"><small>Episode 3, Nov 20</small><strong>How much VRAM do you need for local AI?</strong></a></li>
+      <li><a href="gpu-vs-cpu.html"><small>Episode 4, Nov 27</small><strong>Do you need a graphics card to run AI at home?</strong></a></li>
+      <li><a href="local-ai-vs-chatgpt.html"><small>Episode 5, Dec 4</small><strong>Local AI vs ChatGPT: which answer would you pick?</strong></a></li>
+      <li><a href="https://www.youtube.com/watch?v=DF8buIxanhg"><small>Start here</small><strong>The lab tour, on YouTube</strong></a></li>
+  </ol>
+</div></section>
+<footer><div class="wrap"><span>The Home AI Lab. Every number comes from the lab's own dated test reports. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span><nav aria-label="Footer"><a href="#data">How we test</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@homeailabhq">YouTube</a></nav></div></footer>
+</body>
+</html>

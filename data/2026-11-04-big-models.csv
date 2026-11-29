@@ -1,0 +1,7 @@
+model,tokens_per_s,where_it_ran,fits_in_24gb,date
+qwen3:30b,112.1,both cards,yes,2026-11-03/04
+llama3.1:8b,64.7,one card,yes,2026-11-03/04
+gemma3:27b,18.9,both cards,yes,2026-11-03/04
+qwen3:32b,16.1,both cards,yes,2026-11-03/04
+gpt-oss:120b,13.3,about 21 GB on cards plus system memory,partly,2026-11-03/04
+llama3.3:70b,1.5,about half in system memory,partly,2026-11-03/04

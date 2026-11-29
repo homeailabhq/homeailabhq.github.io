@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Portfolio: 3D scenes, charts and builds | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/portfolio.html">
+<meta name="description" content="What The Home AI Lab builds at home: Benji's 3D scenes, benchmark charts from dated results, and the RTX 3090's first test night, 8 models with 0 errors.">
+<meta property="og:title" content="Lab Portfolio | The Home AI Lab">
+<meta property="og:description" content="Benji's 3D scenes, benchmark charts and the RTX 3090 build, all made at home.">
+<meta property="og:image" content="https://homeailabhq.github.io/assets/portfolio/benji-hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+<style>
+/* Midnight (Hallmark, dealt on the 5820). Portfolio: numbered lab-log blocks, work on raised night panels, charts keep their white ground. */
+
+:root{
+  --color-paper: oklch(14% 0.048 264); --color-paper-2: oklch(18.5% 0.052 264); --color-paper-3: oklch(23% 0.055 264);
+  --color-ink: oklch(95% 0.016 250); --color-ink-2: oklch(88% 0.05 245); --color-muted: oklch(73% 0.04 256);
+  --color-rule: oklch(29% 0.058 264); --color-rule-2: oklch(40% 0.06 262);
+  --color-accent: oklch(82% 0.11 195); --color-accent-2: oklch(60% 0.1 200); --color-accent-ink: oklch(16% 0.05 264); --color-focus: oklch(86% 0.12 195);
+  --font: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 24px 48px -24px oklch(6% 0.04 264 / 0.7);
+  --text-display: clamp(2.6rem, 5.6vw, 4.6rem);
+  --gut: clamp(1rem, 3vw, 2.5rem); --max: 78rem;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--color-paper)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 1.0625rem/1.6 var(--font);font-stretch:100%;font-variant-numeric:tabular-nums}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-color:var(--color-rule-2)}
+a:hover{text-decoration-color:var(--color-accent)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+h1,h2{font-weight:300;font-stretch:125%;line-height:1.04;letter-spacing:-0.015em;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h3{font-weight:500;margin:0;line-height:1.25}
+p{margin:0;max-width:62ch}
+.w{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.fig{font-weight:300;font-stretch:125%;letter-spacing:-0.03em;line-height:.9}
+.muted{color:var(--color-muted)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--color-ink);color:var(--color-paper);padding:.5rem 1rem;z-index:9}
+
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;padding-block:1.1rem}
+.mark{font-weight:500;font-stretch:125%;text-decoration:none;white-space:nowrap;letter-spacing:-0.01em}
+.nav ul{display:flex;flex-wrap:wrap;gap:0 1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--color-muted);display:inline-block;padding-block:.65rem}
+.nav ul a:hover{color:var(--color-ink)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.3rem;font-weight:500;text-decoration:none;border:1px solid var(--color-rule-2);color:var(--color-ink);background:none;transition:background-color .15s ease-out}
+.btn:hover{background:var(--color-paper-2)}
+.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn.primary:hover{background:var(--color-focus)}
+
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding-block:2.5rem 3rem;border-top:1px solid var(--color-rule);color:var(--color-muted);font-size:.95rem}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 1.25rem;list-style:none;margin:0;padding:0}
+.foot a{display:inline-block;padding-block:.5rem}
+.intro{padding-block:clamp(2.5rem,7vw,5.5rem) clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4rem);align-items:end;border-bottom:1px solid var(--color-rule)}
+.intro h1{font-size:var(--text-display);max-width:12ch}
+.intro p{font-size:1.15rem;color:var(--color-ink-2);max-width:40ch}
+.intro .count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.intro .count b{display:block;font-size:2.4rem}
+.intro .count span{color:var(--color-muted);font-size:.9rem}
+@media (max-width:820px){.intro{grid-template-columns:1fr}}
+.block{padding-block:clamp(2.5rem,6vw,4.5rem);border-bottom:1px solid var(--color-rule)}
+.block-head{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:0 1.5rem;margin-bottom:2rem}
+.block-head .no{font-weight:300;font-stretch:125%;font-size:2rem;line-height:1;color:var(--color-accent)}
+.block-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.block-head p{margin-top:.8rem;color:var(--color-muted);grid-column:2}
+@media (max-width:600px){.block-head{grid-template-columns:1fr}.block-head p{grid-column:1}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(1rem,2.5vw,1.75rem)}
+.tile{margin:0;background:var(--color-paper-2);outline:1px solid var(--color-rule);outline-offset:-1px}
+.tile.wide{grid-column:1/-1}
+.tiles.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+.tile video,.tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--color-paper-3)}
+.tile.chart img{object-fit:contain;background:#fff;aspect-ratio:auto}
+.tile figcaption{padding:1rem 1.1rem 1.2rem}
+.tile figcaption strong{display:block;font-weight:500;font-size:1.05rem}
+.tile figcaption span{display:block;color:var(--color-muted);font-size:.93rem;margin-top:.3rem}
+.tile figcaption a{color:var(--color-accent)}
+.spec{width:100%;border-collapse:collapse;font-size:.97rem}
+.spec th,.spec td{text-align:left;padding:.7rem .8rem .7rem 0;border-bottom:1px solid var(--color-rule);white-space:nowrap}
+.spec thead th{color:var(--color-muted);font-weight:500;font-size:.88rem;border-bottom-color:var(--color-rule-2)}
+.spec td.n{font-weight:300;font-stretch:125%;font-size:1.25rem;color:var(--color-ink)}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.5rem,4vw,3.5rem)}
+.two ul{margin:0;padding-left:1.1rem;color:var(--color-ink-2)}
+.two li{margin-bottom:.55rem}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.soon div{border:1px dashed var(--color-rule-2);padding:1.1rem 1.2rem}
+.soon strong{font-weight:500}
+.soon span{display:block;color:var(--color-muted);font-size:.93rem;margin-top:.3rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="w nav">
+  <a class="mark" href="./">The Home AI Lab</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="./#tests">Experiments</a></li>
+    <li><a href="./#fit">Benchmarks</a></li>
+    <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+    <li><a href="./#lab">The lab</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="w intro">
+  <div>
+    <h1>What the lab makes.</h1>
+  </div>
+  <div>
+    <p>Everything here was built at home, on used hardware, for the channel: Benji and his 3D scenes, the charts behind every episode, and the machines that run the tests overnight.</p>
+    <div class="count"><div><b class="fig">3</b><span>3D scenes</span></div><div><b class="fig">4</b><span>benchmark charts</span></div><div><b class="fig">8</b><span>models on the RTX 3090</span></div></div>
+  </div>
+</section>
+
+<section class="w block" id="benji">
+  <div class="block-head"><span class="no">01</span><h2>Benji and the 3D scenes</h2><p>Benji is the lab's benchmark robot. Every scene is built in three.js and rendered to video on the lab's own machines, then used to explain an idea in an episode.</p></div>
+  <div class="tiles">
+    <figure class="tile wide"><img src="assets/portfolio/benji-hero.webp" width="1400" height="788" alt="Benji, a small teal and gunmetal robot, beside a 3D RTX 3060 12 GB graphics card" loading="lazy"><figcaption><strong>Benji, the benchmark bot</strong><span>His chest light is the verdict code: teal when a model fits in graphics memory, amber when part of it spills, red when it crawls.</span></figcaption></figure>
+    <figure class="tile"><video src="assets/portfolio/squeeze-70b.mp4" poster="assets/portfolio/squeeze-70b.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Squeezing a 70B model into 24 GB"></video><figcaption><strong>Squeezing a 70B model into 24 GB</strong><span>A hydraulic press shrinks Llama 3.3 70B from 44 GB to 19 GB, and the speed gauge jumps from 1.5 to 11 tokens a second. From <a href="how-much-vram.html#squeeze">Episode 3</a>.</span></figcaption></figure>
+    <figure class="tile"><video src="assets/portfolio/race-hook.mp4" poster="assets/portfolio/race-hook.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Graphics card vs processor"></video><figcaption><strong>Graphics card vs processor</strong><span>Two lanes race the same AI job, with the model already loaded on both. From <a href="gpu-vs-cpu.html#job">Episode 4</a>.</span></figcaption></figure>
+    <figure class="tile"><video src="assets/portfolio/benji-installs-3060.mp4" poster="assets/portfolio/benji-installs-3060.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Benji installs a graphics card"></video><figcaption><strong>Benji installs a graphics card</strong><span>Benji fits a 12 GB card, then an x-ray shows where the model lives in its memory. </span></figcaption></figure>
+  </div>
+</section>
+
+<section class="w block" id="charts">
+  <div class="block-head"><span class="no">02</span><h2>Benchmark charts</h2><p>Every chart is drawn from a dated results file, with a value on every bar. Tap through to the write-up for the method and the raw data.</p></div>
+  <div class="tiles charts">
+    <figure class="tile chart"><img src="assets/portfolio/chart-big-models.webp" width="1400" height="784" alt="Two used RTX 3060s vs big AI models" loading="lazy"><figcaption><strong>Two used RTX 3060s vs big AI models</strong><span>Tokens per second on 24 GB, from Qwen 3 30B at 112.1 down to Llama 3.3 70B at 1.5. Nov 3 to 4, 2026. <a href="how-much-vram.html#ladder">Episode 3 write-up</a></span></figcaption></figure>
+    <figure class="tile chart"><img src="assets/portfolio/chart-r640-vs-5820.webp" width="1400" height="713" alt="Workstation vs server" loading="lazy"><figcaption><strong>Workstation vs server</strong><span>Two RTX 3060s (24 GB) against a Tesla T4 (16 GB), model by model. <a href="gpu-vs-cpu.html#more">Episode 4 write-up</a></span></figcaption></figure>
+    <figure class="tile chart"><img src="assets/portfolio/chart-every-machine.webp" width="1400" height="728" alt="Same AI model, five machines" loading="lazy"><figcaption><strong>Same AI model, five machines</strong><span>Llama 3.1 8B from 63.6 tokens a second on an RTX 3060 to 7.1 on a 4-core processor. Nov 5, 2026. <a href="gpu-vs-cpu.html#more">Episode 4 write-up</a></span></figcaption></figure>
+    <figure class="tile chart"><img src="assets/portfolio/chart-consistency.webp" width="1400" height="700" alt="Same question, ten tries" loading="lazy"><figcaption><strong>Same question, ten tries</strong><span>Four models got the bill math right 10 times out of 10. Llama 3.1 8B got it right 3 times. Nov 7, 2026. <a href="local-ai-vs-chatgpt.html#repeat">Episode 5 write-up</a></span></figcaption></figure>
+  </div>
+</section>
+
+<section class="w block" id="rtx3090">
+  <div class="block-head"><span class="no">03</span><h2>The RTX 3090 build</h2><p>A refurbished Zotac RTX 3090 with 24 GB on one card, capped at 280 W. Its first full test night ran 8 models in about 19 minutes with 0 errors, Nov 28, 2026.</p></div>
+  <div class="two">
+    <div class="tw"><table class="spec">
+      <thead><tr><th scope="col">Model</th><th scope="col">1 user, tokens/s</th><th scope="col">8 users, total tokens/s</th></tr></thead>
+      <tbody><tr><th scope="row">Llama 3.1 8B</th><td class="n">138.1</td><td class="n">743.5</td></tr><tr><th scope="row">gpt-oss 20B</th><td class="n">156.1</td><td class="n">395.1</td></tr><tr><th scope="row">Qwen 3 30B (mixture of experts)</th><td class="n">195.8</td><td class="n">445.3</td></tr><tr><th scope="row">Qwen 3 14B</th><td class="n">72.2</td><td class="n">447.6</td></tr><tr><th scope="row">Qwen 2.5 14B</th><td class="n">73.3</td><td class="n">428.5</td></tr><tr><th scope="row">Qwen 3.8 27B</th><td class="n">38.9</td><td class="n">181.2</td></tr><tr><th scope="row">Gemma 3 27B</th><td class="n">37.7</td><td class="n">135.3</td></tr><tr><th scope="row">Qwen 3 32B</th><td class="n">32.1</td><td class="n">223.4</td></tr></tbody>
+    </table></div>
+    <ul>
+      <li>One user: llama-bench writing speed, 128 tokens. Eight users: the server's total speed, middle of 3 runs.</li>
+      <li>Hottest point all night: 72 °C and 282 W.</li>
+      <li>Arrival test: Qwen 3 32B ran for 2 hours, 212 runs at 31.7 tokens a second, 0 errors, 68 °C peak.</li>
+      <li>The same tests on the two RTX 3060s come next, so there's no head-to-head yet. That comparison gets its own episode.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="w">
+  <div class="foot">
+    <span>The Home AI Lab. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span>
+    <ul><li><a href="gpu-vs-cpu.html#data">How we test</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://www.youtube.com/@homeailabhq">YouTube</a></li></ul>
+  </div>
+</footer>
+<script>
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.tile video').forEach(v=>{
+  if(still){v.controls=true;return}
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.4}).observe(v);
+});})();
+</script>
+</body>
+</html>
