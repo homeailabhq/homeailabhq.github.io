@@ -89,7 +89,6 @@ def page(ep):
     </aside>
   </article>
   <nav class="toc" aria-label="On this page">{toc}</nav>
-  <section class="sect" id="numbers" aria-label="Key numbers"><div class="nums">{nums}</div></section>
 {body}
   <section class="sect grid2" id="data">
     <div>
