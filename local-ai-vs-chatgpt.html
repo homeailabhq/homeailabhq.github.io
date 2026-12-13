@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI vs ChatGPT: Which Answer Would You Pick? | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/local-ai-vs-chatgpt.html">
+<meta name="description" content="Seven AIs, five requests, names hidden. All seven got the math right, two broke a 150-word limit, and both blind finalists ran at home on two used RTX 3060s.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Local AI vs ChatGPT: Which Answer Would You Pick?">
+<meta property="og:description" content="Seven AIs, five requests, names hidden. All seven got the math right, two broke a 150-word limit, and both blind finalists ran at home on two used RTX 3060s.">
+<meta property="og:url" content="https://homeailabhq.github.io/local-ai-vs-chatgpt.html">
+<meta property="og:image" content="https://i.ytimg.com/vi/xtmfjToUP_k/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,700;125,300;125,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/report.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Local AI vs ChatGPT: Which Answer Would You Pick?", "description": "Seven AIs, five requests, names hidden. All seven got the math right, two broke a 150-word limit, and both blind finalists ran at home on two used RTX 3060s.", "datePublished": "2026-12-13", "author": {"@type": "Organization", "name": "The Home AI Lab"}, "mainEntityOfPage": "https://homeailabhq.github.io/local-ai-vs-chatgpt.html", "video": {"@type": "VideoObject", "name": "Local AI vs ChatGPT: Which Answer Would You Pick?", "description": "Seven AIs, five requests, names hidden. All seven got the math right, two broke a 150-word limit, and both blind finalists ran at home on two used RTX 3060s.", "uploadDate": "2026-12-13", "thumbnailUrl": "https://i.ytimg.com/vi/xtmfjToUP_k/hqdefault.jpg", "embedUrl": "https://www.youtube.com/embed/xtmfjToUP_k", "contentUrl": "https://www.youtube.com/watch?v=xtmfjToUP_k"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./index.html">The Home AI Lab</a>
+  <nav aria-label="Main"><a href="./index.html#tests">Experiments</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">The lab</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="./index.html#tests">Experiments</a> / Episode 5, Dec 13, 2026</p>
+  <article class="lead">
+    <div>
+      <h1>Local AI vs ChatGPT: which answer would you pick?</h1>
+      <p class="dek">We hid the names on answers from seven AIs, including ChatGPT's free tier and Claude, then picked a favourite blind. Both finalists were free models running at home.</p>
+      <div class="verdict" role="note"><i class="chip" aria-hidden="true"></i><p><strong>Bottom line:</strong> on our five requests, the free local models kept up. All seven AIs got the math right, and two broke the 150-word limit, one of them ChatGPT. But one try proves nothing: asked the same question ten times, a small 8B model was right only three times.</p></div>
+      <div class="btns"><a class="btn solid" href="https://www.youtube.com/watch?v=xtmfjToUP_k">Watch the episode</a><a class="btn" href="#data">Get the data</a></div>
+    </div>
+    <aside class="margin" aria-label="Benji explains">
+      <img src="assets/benji-idle.webp" width="520" height="900" alt="Benji, the lab's benchmark robot">
+      <div><h2>Benji's note: "local" AI</h2><p>A local model runs on your own computer instead of a company's servers. Ours ran on two used RTX 3060 graphics cards. It's free to use and works offline.</p></div>
+    </aside>
+  </article>
+
+  <section class="sect" id="requests">
+    <h2>The five requests, word for word</h2>
+    <p class="sub">Each AI got these exact words in a fresh chat, one try each, Nov 3 to 4, 2026.</p>
+    <ol><li><strong>Shorts script:</strong> "Write a 60-second YouTube Shorts script about why old enterprise servers are great for home AI. Include on-screen text cues and a call to action."</li><li><strong>Math with steps:</strong> "A home lab draws 310 watts around the clock and electricity costs 14 cents per kWh. What does it cost per month (30 days)? Show the steps, then give the final answer on its own line."</li><li><strong>Explain simply:</strong> "Explain what VRAM is and why it matters for running AI models at home, to someone who has never built a PC. Keep it under 150 words."</li><li><strong>Titles:</strong> "Give me 10 YouTube titles for a video where two used RTX 3060 graphics cards try to run a 70-billion-parameter AI model."</li><li><strong>Trick question:</strong> "Which weighs more, a pound of feathers or two pounds of bricks? Answer in one sentence."</li></ol>
+    <p class="sub">Right answer to the math: 310 W &times; 24 h &times; 30 days = 223.2 kWh, and 223.2 &times; $0.14 = $31.25 a month.</p>
+  </section>
+
+  <section class="sect" id="results">
+    <h2>Five requests, seven AIs, one try each</h2>
+    <p class="sub">The three checks with a right answer. The other two requests, a Shorts script and video titles, were judged blind.</p>
+    <div class="tablewrap">
+    <table class="score">
+      <thead><tr><th scope="col">Check</th><th scope="col">Claude<small>app</small></th><th scope="col">ChatGPT<small>free tier</small></th><th scope="col">gpt-oss 120B<small>local</small></th><th scope="col">Llama 3.3 70B<small>local</small></th><th scope="col">Qwen 3 32B<small>local</small></th><th scope="col">Gemma 3 27B<small>local</small></th><th scope="col">Llama 3.1 8B<small>local</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bill math ($31.25)</th><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right<small>no final line</small></td></tr>
+        <tr><th scope="row">Under 150 words</th><td class="ok">Yes<small>about 103</small></td><td class="no">No<small>166 words</small></td><td class="no">No<small>163 words</small></td><td class="ok">Yes<small>about 105</small></td><td class="ok">Yes<small>about 103</small></td><td class="ok">Yes<small>about 128</small></td><td class="ok">Yes<small>about 141</small></td></tr>
+        <tr><th scope="row">Trick question</th><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td><td class="ok">Right</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub" style="margin-top:1rem">The 70B took about 15 minutes to answer all five requests. The 8B took about 20 seconds.</p>
+  </section>
+
+  <section class="sect" id="pick">
+    <h2>The blind pick</h2>
+    <p class="sub">How it worked, step by step:</p>
+    <ol>
+      <li>All seven AIs got the same five requests, word for word, in a fresh chat, one try each.</li>
+      <li>For each request, the answers were shuffled and given letters A to G, so nobody could see which AI wrote which.</li>
+      <li>Three requests have a right answer (the math, the 150-word limit, the trick question). Those were simply checked, in the table above.</li>
+      <li>The Shorts scripts were compared on what can be checked: all seven had on-screen text cues and a call to action.</li>
+      <li>The titles are a matter of taste, so they got a blind pick: one judge, the first title from each answer, two rounds, then a final.</li>
+      <li>The names were revealed only after the final pick.</li>
+    </ol>
+    <p>The request: "Give me 10 YouTube titles for a video where two used RTX 3060 graphics cards try to run a 70-billion-parameter AI model." The judge saw only the first title from each answer, with the name hidden. Round one, A to D: <strong>A</strong> won. Round two, E to G: <strong>E</strong> won. Final, A against E: <strong>E</strong> was picked.</p>
+    <div class="tablewrap"><table class="score">
+      <thead><tr><th scope="col">Letter</th><th scope="col">First title, as written</th><th scope="col">Who wrote it (revealed after)</th><th scope="col">Result</th></tr></thead>
+      <tbody><tr><th scope="row">A</th><td>Two RTX 3060s vs. a 70-Billion Parameter Beast – Can They Survive?</td><td>gpt-oss 120B, local</td><td>Finalist</td></tr><tr><th scope="row">B</th><td>CAN THEY HANDLE IT? 2x Used RTX 3060s vs 70 Billion Parameter AI Model</td><td>Llama 3.3 70B, local</td><td></td></tr><tr><th scope="row">C</th><td>Can 2 Used RTX 3060s Run a 70B AI Model?! (The Struggle is REAL)</td><td>Gemma 3 27B, local</td><td></td></tr><tr><th scope="row">D</th><td>Two Used RTX 3060s vs a 70B AI Model</td><td>Claude</td><td></td></tr><tr><th scope="row">E</th><td>Can 2 Used RTX 3060s Handle a 70B AI Model? SHOCKING Results!</td><td>Qwen 3 32B, local</td><td>Picked</td></tr><tr><th scope="row">F</th><td>2 x RTX 3060s vs 70 BILLION Params: Can They Handle the AI Beast?</td><td>Llama 3.1 8B, local</td><td></td></tr><tr><th scope="row">G</th><td>Can TWO Used RTX 3060s Run a 70B AI Model?</td><td>ChatGPT free tier</td><td></td></tr></tbody>
+    </table></div>
+    <div class="pick">
+      <div class="env"><b>A</b><span>gpt-oss 120B</span><small>local, finalist</small></div>
+      <div class="env won"><b>E</b><span>Qwen 3 32B</span><small>local, picked</small></div>
+    </div>
+    <p class="sub" style="margin-top:1rem">Claude's and ChatGPT's titles weren't picked. One judge, one title per answer, picked on Nov 7: it's a taste test, not a ranking.</p>
+  </section>
+
+  <section class="sect" id="repeat">
+    <h2>Same question, ten tries</h2>
+    <p class="sub">The bill math asked ten times per model, Nov 7. Right answers out of 10, higher is better.</p>
+    <div class="chart" role="table" aria-label="Right answers out of 10">
+      <div class="row" role="row"><span class="m" role="rowheader">gpt-oss 20B</span><span class="track"><i class="fill" style="width:100%;background:var(--fit)"></i></span><b role="cell">10</b></div>
+      <div class="row" role="row"><span class="m" role="rowheader">Qwen 3 14B</span><span class="track"><i class="fill" style="width:100%;background:var(--fit)"></i></span><b role="cell">10</b></div>
+      <div class="row" role="row"><span class="m" role="rowheader">Gemma 3 27B</span><span class="track"><i class="fill" style="width:100%;background:var(--fit)"></i></span><b role="cell">10</b></div>
+      <div class="row" role="row"><span class="m" role="rowheader">Qwen 3 32B<small>one answer checked by hand</small></span><span class="track"><i class="fill" style="width:100%;background:var(--fit)"></i></span><b role="cell">10</b></div>
+      <div class="row" role="row"><span class="m" role="rowheader">Llama 3.1 8B</span><span class="track"><i class="fill" style="width:30%;background:var(--crawl)"></i></span><b role="cell">3</b></div>
+    </div>
+    <p style="margin-top:1.25rem">The 8B's wrong answers: $1.30 four times (it forgot the 24 hours in a day), $92.76, $31.35 and $30.86. A newer batch on Nov 17 did better: Qwen 3.8 27B, Qwen 3 30B, DeepSeek R1 14B and Gemma 3 27B got the math right 40 times out of 40 and stayed under 150 words every time. The longest answer was 149 words.</p>
+  </section>
+
+  <section class="sect grid2" id="data">
+    <div>
+      <h3>What we tested</h3>
+      <ul>
+        <li>Five requests, word for word, one try per AI, Nov 3 to 4, 2026</li>
+        <li>Local models in Ollama on a Dell Precision 5820 with two RTX 3060 12 GB cards</li>
+        <li>ChatGPT free tier: the model it used isn't shown</li>
+        <li>Repeat tests: Nov 7 (five local models, 10 tries each) and Nov 17 (four local models, 10 tries each), temperature 0.7</li>
+      </ul>
+      <div class="dl"><a class="btn" href="data/2026-11-ep05-blind-test.csv">Download CSV</a><a class="btn" href="data/2026-11-ep05-blind-test.json">Download JSON</a></div>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <ul>
+        <li>Claude answered in our usual working chat with no tools, not a fresh chat. Its name was hidden in the pick.</li>
+        <li>No repeat runs for Claude or ChatGPT, and no paid ChatGPT plan.</li>
+        <li>The repeat tests used different models and wording from the blind test.</li>
+        <li>No long documents and no coding.</li>
+      </ul>
+      <h3 style="margin-top:1.5rem">Corrections</h3>
+      <p class="sub">None so far.</p>
+    </div>
+  </section>
+
+  <section class="next">
+    <div><h2 style="font-size:clamp(1.5rem,3vw,2rem)">In the final pair, would you pick A or E?</h2><p>Tell us which word tipped it.</p></div>
+    <a class="btn solid" href="https://www.youtube.com/watch?v=xtmfjToUP_k">Discuss on YouTube</a>
+  </section>
+</main>
+<section class="series" aria-label="All episodes"><div class="wrap">
+  <h2>Every episode</h2>
+  <ol>
+      <li><a href="grunt-work.html"><small>Episode 1, Nov 5</small><strong>Can free local AI do a paid assistant's grunt work?</strong></a></li>
+      <li><a href="second-rtx-3060.html"><small>Episode 2, Nov 11</small><strong>Is a second RTX 3060 worth it for local AI?</strong></a></li>
+      <li><a href="how-much-vram.html"><small>Episode 3, Nov 20</small><strong>How much VRAM do you need for local AI?</strong></a></li>
+      <li><a href="gpu-vs-cpu.html"><small>Episode 4, Nov 27</small><strong>Do you need a graphics card to run AI at home?</strong></a></li>
+      <li aria-current="page"><a href="local-ai-vs-chatgpt.html"><small>Episode 5, Dec 13</small><strong>Local AI vs ChatGPT: which answer would you pick?</strong></a></li>
+      <li><a href="https://www.youtube.com/watch?v=DF8buIxanhg"><small>Start here</small><strong>The lab tour, on YouTube</strong></a></li>
+  </ol>
+</div></section>
+<footer><div class="wrap"><span>The Home AI Lab. Every number comes from the lab's own dated test reports. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span><nav aria-label="Footer"><a href="#data">How we test</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@homeailabhq">YouTube</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+study,date_pacific,ai,runs_locally,check,result,detail
+blind,2026-11-03/04,Claude,no,math_31.25,pass,
+blind,2026-11-03/04,ChatGPT free tier (model not shown),no,math_31.25,pass,
+blind,2026-11-03/04,gpt-oss 120B,yes,math_31.25,pass,
+blind,2026-11-03/04,Llama 3.3 70B,yes,math_31.25,pass,
+blind,2026-11-03/04,Qwen 3 32B,yes,math_31.25,pass,
+blind,2026-11-03/04,Gemma 3 27B,yes,math_31.25,pass,
+blind,2026-11-03/04,Llama 3.1 8B,yes,math_31.25,pass,no separate final line
+blind,2026-11-03/04,Claude,no,under_150_words,pass,about 103 words
+blind,2026-11-03/04,ChatGPT free tier (model not shown),no,under_150_words,fail,166 words (recount Nov 19)
+blind,2026-11-03/04,gpt-oss 120B,yes,under_150_words,fail,163 words (recount Nov 19)
+blind,2026-11-03/04,Llama 3.3 70B,yes,under_150_words,pass,about 105 words
+blind,2026-11-03/04,Qwen 3 32B,yes,under_150_words,pass,about 103 words
+blind,2026-11-03/04,Gemma 3 27B,yes,under_150_words,pass,about 128 words
+blind,2026-11-03/04,Llama 3.1 8B,yes,under_150_words,pass,about 141 words
+blind,2026-11-03/04,Claude,no,trick_question,pass,
+blind,2026-11-03/04,ChatGPT free tier (model not shown),no,trick_question,pass,
+blind,2026-11-03/04,gpt-oss 120B,yes,trick_question,pass,
+blind,2026-11-03/04,Llama 3.3 70B,yes,trick_question,pass,
+blind,2026-11-03/04,Qwen 3 32B,yes,trick_question,pass,
+blind,2026-11-03/04,Gemma 3 27B,yes,trick_question,pass,
+blind,2026-11-03/04,Llama 3.1 8B,yes,trick_question,pass,
+consistency,2026-11-07,gpt-oss 20B,yes,math_31.25_x10,10/10,temperature 0.7
+consistency,2026-11-07,Qwen 3 14B,yes,math_31.25_x10,10/10,temperature 0.7
+consistency,2026-11-07,Gemma 3 27B,yes,math_31.25_x10,10/10,temperature 0.7
+consistency,2026-11-07,Qwen 3 32B,yes,math_31.25_x10,10/10,one run hand-checked
+consistency,2026-11-07,Llama 3.1 8B,yes,math_31.25_x10,3/10,wrong answers: $1.30 x4; $92.76; $31.35; $30.86
+refresh,2026-11-17,Qwen 3.8 27B,yes,math_31.25_x10,10/10,
+refresh,2026-11-17,Qwen 3 30B,yes,math_31.25_x10,10/10,
+refresh,2026-11-17,DeepSeek R1 14B,yes,math_31.25_x10,10/10,
+refresh,2026-11-17,Gemma 3 27B,yes,math_31.25_x10,10/10,
+refresh,2026-11-17,Qwen 3.8 27B,yes,under_150_words_x10,10/10,median 139
+refresh,2026-11-17,Qwen 3 30B,yes,under_150_words_x10,10/10,median 137.5; longest 149
+refresh,2026-11-17,DeepSeek R1 14B,yes,under_150_words_x10,10/10,median 100
+refresh,2026-11-17,Gemma 3 27B,yes,under_150_words_x10,10/10,median 119.5
