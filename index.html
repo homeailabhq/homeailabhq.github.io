@@ -145,6 +145,7 @@ legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.
 .m dl{margin:0}.m dl div{padding-block:.45rem;border-bottom:1px solid var(--color-rule)}
 .m dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
 .m dd{margin:.1rem 0 0;font-size:.95rem}
+.m-land{grid-column:1/-1;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.m.m-land img{aspect-ratio:4/3}
 .m-cap{font-size:.85rem;color:var(--color-muted);margin-top:.7rem}
 @media (max-width:820px){.topo .tier{grid-template-columns:1fr;gap:.6rem}.m{grid-template-columns:1fr}.m img{max-width:320px}}
 
@@ -259,14 +260,14 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
       <div class="nodes"><div class="node core"><b>PowerEdge R640</b><span>The control room. Runs the dashboard, the schedules, the overnight test queue and the publishing steps, and sends each GPU job to the right machine.</span></div></div></li>
     <li class="tier"><span class="tier-label">Does the AI work</span>
       <div class="nodes">
-        <div class="node"><b>3090 rig</b><span>The big brain. Runs HAL, our home assistant, and every big-model test. 48 GB of VRAM.</span></div>
+        <div class="node"><b>The Krate</b><span>Two RTX 3090s. The big brain: runs HAL, our home assistant, and every big-model test. 48 GB of VRAM.</span></div>
         <div class="node"><b>Precision 5820</b><span>The workhorse. Voice, images, cut checks and most episode tests. 24 GB of VRAM.</span></div>
         <div class="node"><b>Tesla T4</b><span>Inside the R640. Small, steady jobs at 70 W, day and night.</span></div>
       </div></li>
     <li class="tier"><span class="tier-label">Keeps the lab healthy</span>
       <div class="nodes">
         <div class="node"><b>Intel NUC</b><span>Nightly backups of every machine, health graphs and alerts, and private web search for HAL.</span></div>
-        <div class="node"><b>Mac mini (2010)</b><span>The watchman. A separate box that checks the others are up, so an outage can't hide itself.</span></div>
+        <div class="node"><b>The Sentinel</b><span>A 2010 Mac mini, the watchman. A separate box that checks the others are up, so an outage can't hide itself.</span></div>
       </div></li>
     <li class="tier"><span class="tier-label">Where results get checked</span>
       <div class="nodes"><div class="node"><b>MacBook Pro</b><span>The review desk. Every cut, chart and result is watched and approved here before it goes public.</span></div></div></li>
@@ -274,10 +275,10 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
 
   <h3 class="topo-head" id="machines">The machines</h3>
   <div class="mach">
-    <article class="m">
-      <img src="assets/3090-rig.webp" width="900" height="1200" alt="The 3090 rig on an open test frame: an EVGA RTX 3090 FTW3 below a white tower cooler, with a 1200 W power supply behind it" loading="lazy">
+    <article class="m m-land">
+      <img src="assets/3090-rig.webp" width="1200" height="900" alt="The Krate: an open test frame holding one RTX 3090 with a lit light bar, and in front of it an external GPU dock with its own power supply and the second RTX 3090" loading="lazy">
       <div class="m-body">
-        <h4>3090 rig <span class="gb fig">48 GB</span></h4>
+        <h4>The Krate <span class="gb fig">48 GB</span></h4>
         <p class="m-job">Job: HAL's brain and big-model tests.</p>
         <dl>
           <div><dt>GPUs</dt><dd>Zotac RTX 3090 Trinity OC (PCIe 4.0 x16) and EVGA RTX 3090 FTW3 Ultra (external dock, PCIe 4.0 x4), 24 GB each, capped at 280 W</dd></div>
@@ -288,11 +289,11 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
           <div><dt>Power</dt><dd>1200 W power supply</dd></div>
           <div><dt>OS</dt><dd>Ubuntu Desktop</dd></div>
         </dl>
-        <p class="m-cap">Photo from Dec 2, with one card in. The second 3090 now sits on an external dock beside it.</p>
+        <p class="m-cap">Both 3090s: one in the open frame, one in the external dock in front, linked by an OCuLink cable.</p>
       </div>
     </article>
     <article class="m">
-      <img src="assets/5820-inside.webp" width="900" height="1200" alt="Inside the Dell Precision 5820: a PNY RTX 3060 above a ZOTAC RTX 3060, with two Noctua fans on the rear vent" loading="lazy">
+      <img src="assets/5820-inside.webp" width="900" height="1200" alt="Inside the Dell Precision 5820, side panel off: two RTX 3060 cards on the left, two Noctua fans at the top, the Dell CPU shroud and the drive cage" loading="lazy">
       <div class="m-body">
         <h4>Dell Precision 5820 <span class="gb fig">24 GB</span></h4>
         <p class="m-job">Job: voice, images, cut checks and episode tests.</p>
@@ -336,9 +337,10 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
     </article>
     <article class="m m-noimg">
       <div class="m-body">
-        <h4>Mac mini (2010) <span class="gb fig">no GPU</span></h4>
+        <h4>The Sentinel <span class="gb fig">no GPU</span></h4>
         <p class="m-job">Job: the watchman.</p>
         <dl>
+          <div><dt>Model</dt><dd>Apple Mac mini (2010)</dd></div>
           <div><dt>CPU</dt><dd>Intel Core 2 Duo</dd></div>
           <div><dt>Memory</dt><dd>6 GB</dd></div>
           <div><dt>Storage</dt><dd>750 GB hard drive</dd></div>
