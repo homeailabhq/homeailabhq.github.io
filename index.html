@@ -150,6 +150,7 @@ legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.
 .topo-map figcaption{font-size:.85rem;color:var(--color-muted);margin-top:.8rem;max-width:70ch}
 .topo-sub{font-size:1.2rem}
 @media (max-width:700px){.topo-wide{display:none}.topo-tall{display:block;max-width:520px;margin-inline:auto}}
+.m-tech{font-size:.9rem;margin-top:.9rem;padding:.7rem .9rem;background:var(--color-paper-2);border-left:2px solid var(--color-accent)}
 .m-cap{font-size:.85rem;color:var(--color-muted);margin-top:.7rem}
 @media (max-width:820px){.topo .tier{grid-template-columns:1fr;gap:.6rem}.m{grid-template-columns:1fr}.m img{max-width:320px}}
 
@@ -332,6 +333,7 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
           <div><dt>Power</dt><dd>1200 W power supply</dd></div>
           <div><dt>OS</dt><dd>Ubuntu Desktop</dd></div>
         </dl>
+        <p class="m-tech"><b>Tech note:</b> the board has only one full-size graphics slot, so the second 3090 borrows the CPU's own M.2 slot. An M.2-to-OCuLink adapter runs a cable to the external dock at PCIe 4.0 x4. That freed M.2 slot's job went to the system SSD, which now sits on an adapter in the small PCIe x1 slot.</p>
         <p class="m-cap">Both 3090s: the Zotac in the open frame, the EVGA in the external dock behind it, linked by an OCuLink cable.</p>
       </div>
     </article>
