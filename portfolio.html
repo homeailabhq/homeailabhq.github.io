@@ -180,5 +180,6 @@ document.querySelectorAll('.tile video').forEach(v=>{
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.4}).observe(v);
 });})();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "821fe5ba22234f81bbbdf90b9a57ef52"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
