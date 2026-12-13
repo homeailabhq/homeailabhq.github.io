@@ -39,6 +39,13 @@
     </aside>
   </article>
 
+  <section class="sect" id="requests">
+    <h2>The five requests, word for word</h2>
+    <p class="sub">Each AI got these exact words in a fresh chat, one try each, Nov 3 to 4, 2026.</p>
+    <ol><li><strong>Shorts script:</strong> "Write a 60-second YouTube Shorts script about why old enterprise servers are great for home AI. Include on-screen text cues and a call to action."</li><li><strong>Math with steps:</strong> "A home lab draws 310 watts around the clock and electricity costs 14 cents per kWh. What does it cost per month (30 days)? Show the steps, then give the final answer on its own line."</li><li><strong>Explain simply:</strong> "Explain what VRAM is and why it matters for running AI models at home, to someone who has never built a PC. Keep it under 150 words."</li><li><strong>Titles:</strong> "Give me 10 YouTube titles for a video where two used RTX 3060 graphics cards try to run a 70-billion-parameter AI model."</li><li><strong>Trick question:</strong> "Which weighs more, a pound of feathers or two pounds of bricks? Answer in one sentence."</li></ol>
+    <p class="sub">Right answer to the math: 310 W &times; 24 h &times; 30 days = 223.2 kWh, and 223.2 &times; $0.14 = $31.25 a month.</p>
+  </section>
+
   <section class="sect" id="results">
     <h2>Five requests, seven AIs, one try each</h2>
     <p class="sub">The three checks with a right answer. The other two requests, a Shorts script and video titles, were judged blind.</p>
@@ -57,7 +64,20 @@
 
   <section class="sect" id="pick">
     <h2>The blind pick</h2>
-    <p>Each answer got a letter instead of a name. Two rounds of video titles left two finalists.</p>
+    <p class="sub">How it worked, step by step:</p>
+    <ol>
+      <li>All seven AIs got the same five requests, word for word, in a fresh chat, one try each.</li>
+      <li>For each request, the answers were shuffled and given letters A to G, so nobody could see which AI wrote which.</li>
+      <li>Three requests have a right answer (the math, the 150-word limit, the trick question). Those were simply checked, in the table above.</li>
+      <li>The Shorts scripts were compared on what can be checked: all seven had on-screen text cues and a call to action.</li>
+      <li>The titles are a matter of taste, so they got a blind pick: one judge, the first title from each answer, two rounds, then a final.</li>
+      <li>The names were revealed only after the final pick.</li>
+    </ol>
+    <p>The request: "Give me 10 YouTube titles for a video where two used RTX 3060 graphics cards try to run a 70-billion-parameter AI model." The judge saw only the first title from each answer, with the name hidden. Round one, A to D: <strong>A</strong> won. Round two, E to G: <strong>E</strong> won. Final, A against E: <strong>E</strong> was picked.</p>
+    <div class="tablewrap"><table class="score">
+      <thead><tr><th scope="col">Letter</th><th scope="col">First title, as written</th><th scope="col">Who wrote it (revealed after)</th><th scope="col">Result</th></tr></thead>
+      <tbody><tr><th scope="row">A</th><td>Two RTX 3060s vs. a 70-Billion Parameter Beast – Can They Survive?</td><td>gpt-oss 120B, local</td><td>Finalist</td></tr><tr><th scope="row">B</th><td>CAN THEY HANDLE IT? 2x Used RTX 3060s vs 70 Billion Parameter AI Model</td><td>Llama 3.3 70B, local</td><td></td></tr><tr><th scope="row">C</th><td>Can 2 Used RTX 3060s Run a 70B AI Model?! (The Struggle is REAL)</td><td>Gemma 3 27B, local</td><td></td></tr><tr><th scope="row">D</th><td>Two Used RTX 3060s vs a 70B AI Model</td><td>Claude</td><td></td></tr><tr><th scope="row">E</th><td>Can 2 Used RTX 3060s Handle a 70B AI Model? SHOCKING Results!</td><td>Qwen 3 32B, local</td><td>Picked</td></tr><tr><th scope="row">F</th><td>2 x RTX 3060s vs 70 BILLION Params: Can They Handle the AI Beast?</td><td>Llama 3.1 8B, local</td><td></td></tr><tr><th scope="row">G</th><td>Can TWO Used RTX 3060s Run a 70B AI Model?</td><td>ChatGPT free tier</td><td></td></tr></tbody>
+    </table></div>
     <div class="pick">
       <div class="env"><b>A</b><span>gpt-oss 120B</span><small>local, finalist</small></div>
       <div class="env won"><b>E</b><span>Qwen 3 32B</span><small>local, picked</small></div>
