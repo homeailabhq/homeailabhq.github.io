@@ -124,6 +124,29 @@ legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.
 .rows dd{margin:0;grid-column:1/-1;color:var(--color-muted)}
 .rows .gb{font-weight:300;font-stretch:125%;font-size:1.4rem;color:var(--color-ink-2)}
 @media (max-width:820px){.lab{grid-template-columns:1fr}.lab > figure{max-width:280px}}
+.lab-lede{max-width:62ch;color:var(--color-muted);margin-bottom:2.5rem}
+.topo-head{font-weight:300;font-stretch:125%;font-size:1.6rem;margin:0 0 1rem}
+.topo{list-style:none;margin:0 0 3.5rem;padding:0;display:grid;gap:0}
+.topo .tier{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.5rem;padding-block:1.1rem;border-top:1px solid var(--color-rule);position:relative}
+.topo .tier+.tier::before{content:"\2193";position:absolute;top:-.85rem;left:5rem;background:var(--color-paper);padding-inline:.4rem;color:var(--color-muted)}
+.tier-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);font-weight:500;padding-top:.3rem}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.node{background:var(--color-paper-2);padding:1rem 1.1rem;outline:1px solid oklch(95% 0.016 250 / .08)}
+.node.core{outline-color:var(--color-accent,oklch(70% 0.12 195))}
+.node b{display:block;font-weight:500;margin-bottom:.35rem}
+.node span{color:var(--color-muted);font-size:.95rem}
+.mach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:2rem}
+.m{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.25rem;align-items:start;border-top:1px solid var(--color-rule);padding-top:1.25rem}
+.m-noimg{grid-template-columns:1fr}
+.m img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:saturate(.8) contrast(1.05);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
+.m h4{font-weight:300;font-stretch:125%;font-size:1.35rem;margin:0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.m h4 .gb{font-size:1.1rem;color:var(--color-ink-2);white-space:nowrap}
+.m-job{margin:.35rem 0 .9rem;font-weight:500}
+.m dl{margin:0}.m dl div{padding-block:.45rem;border-bottom:1px solid var(--color-rule)}
+.m dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
+.m dd{margin:.1rem 0 0;font-size:.95rem}
+.m-cap{font-size:.85rem;color:var(--color-muted);margin-top:.7rem}
+@media (max-width:820px){.topo .tier{grid-template-columns:1fr;gap:.6rem}.m{grid-template-columns:1fr}.m img{max-width:320px}}
 
 .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding-block:clamp(3rem,7vw,5rem);border-top:1px solid var(--color-rule)}
 .ask h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
@@ -226,21 +249,113 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
   </ol>
 </section>
 
-<section class="w sec lab" id="lab">
-  <figure>
-    <img src="assets/5820-inside.webp" width="900" height="1200" alt="Inside the Dell Precision 5820: a PNY RTX 3060 above a ZOTAC RTX 3060, with two Noctua fans on the rear vent" loading="lazy">
-    <figcaption>Inside the workstation: a PNY and a ZOTAC RTX 3060, stacked.</figcaption>
-  </figure>
-  <div>
-    <h2 style="font-size:clamp(2rem,4.2vw,3.2rem)">Two machines run every test.</h2>
-    <dl class="rows">
-      <div><dt>Dell Precision 5820</dt><span class="gb fig">24 GB</span><dd>Two RTX 3060 12 GB cards, 128 GB system memory.</dd></div>
-      <div><dt>Dell PowerEdge R640</dt><span class="gb fig">16 GB</span><dd>One Tesla T4, a data center card capped at 70 W, 256 GB system memory.</dd></div>
-    </dl>
-    <figure class="wide">
-      <img src="assets/r640-inside.webp" width="1200" height="675" alt="Inside the Dell PowerEdge R640: the Tesla T4 seated in riser 2, next to the second CPU heatsink" loading="lazy">
-      <figcaption>Inside the server: the Tesla T4 in riser 2.</figcaption>
-    </figure>
+<section class="w sec" id="lab">
+  <h2>The lab: six machines, one job each.</h2>
+  <p class="lab-lede">Everything on this channel runs on used and repurposed hardware at home. Here is how the machines fit together, then what is inside each one. Specs as of December 13, 2026.</p>
+
+  <h3 class="topo-head" id="topography">Lab topography</h3>
+  <ol class="topo" aria-label="Lab topography, from the machine that hands out work to the machine where results are reviewed">
+    <li class="tier"><span class="tier-label">Hands out the work</span>
+      <div class="nodes"><div class="node core"><b>PowerEdge R640</b><span>The control room. Runs the dashboard, the schedules, the overnight test queue and the publishing steps, and sends each GPU job to the right machine.</span></div></div></li>
+    <li class="tier"><span class="tier-label">Does the AI work</span>
+      <div class="nodes">
+        <div class="node"><b>3090 rig</b><span>The big brain. Runs HAL, our home assistant, and every big-model test. 48 GB of VRAM.</span></div>
+        <div class="node"><b>Precision 5820</b><span>The workhorse. Voice, images, cut checks and most episode tests. 24 GB of VRAM.</span></div>
+        <div class="node"><b>Tesla T4</b><span>Inside the R640. Small, steady jobs at 70 W, day and night.</span></div>
+      </div></li>
+    <li class="tier"><span class="tier-label">Keeps the lab healthy</span>
+      <div class="nodes">
+        <div class="node"><b>Intel NUC</b><span>Nightly backups of every machine, health graphs and alerts, and private web search for HAL.</span></div>
+        <div class="node"><b>Mac mini (2010)</b><span>The watchman. A separate box that checks the others are up, so an outage can't hide itself.</span></div>
+      </div></li>
+    <li class="tier"><span class="tier-label">Where results get checked</span>
+      <div class="nodes"><div class="node"><b>MacBook Pro</b><span>The review desk. Every cut, chart and result is watched and approved here before it goes public.</span></div></div></li>
+  </ol>
+
+  <h3 class="topo-head" id="machines">The machines</h3>
+  <div class="mach">
+    <article class="m">
+      <img src="assets/3090-rig.webp" width="900" height="1200" alt="The 3090 rig on an open test frame: an EVGA RTX 3090 FTW3 below a white tower cooler, with a 1200 W power supply behind it" loading="lazy">
+      <div class="m-body">
+        <h4>3090 rig <span class="gb fig">48 GB</span></h4>
+        <p class="m-job">Job: HAL's brain and big-model tests.</p>
+        <dl>
+          <div><dt>GPUs</dt><dd>Zotac RTX 3090 Trinity OC (PCIe 4.0 x16) and EVGA RTX 3090 FTW3 Ultra (external dock, PCIe 4.0 x4), 24 GB each, capped at 280 W</dd></div>
+          <div><dt>CPU</dt><dd>Intel Core i5-14600K</dd></div>
+          <div><dt>Board</dt><dd>Gigabyte B760M Gaming Plus WiFi DDR4</dd></div>
+          <div><dt>Memory</dt><dd>64 GB DDR4</dd></div>
+          <div><dt>Storage</dt><dd>2x 1 TB NVMe (system, models), 4 TB hard drive (model archive), 500 GB USB backup</dd></div>
+          <div><dt>Power</dt><dd>1200 W power supply</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Desktop</dd></div>
+        </dl>
+        <p class="m-cap">Photo from Dec 2, with one card in. The second 3090 now sits on an external dock beside it.</p>
+      </div>
+    </article>
+    <article class="m">
+      <img src="assets/5820-inside.webp" width="900" height="1200" alt="Inside the Dell Precision 5820: a PNY RTX 3060 above a ZOTAC RTX 3060, with two Noctua fans on the rear vent" loading="lazy">
+      <div class="m-body">
+        <h4>Dell Precision 5820 <span class="gb fig">24 GB</span></h4>
+        <p class="m-job">Job: voice, images, cut checks and episode tests.</p>
+        <dl>
+          <div><dt>GPUs</dt><dd>PNY and ZOTAC RTX 3060, 12 GB each, capped at 130 W</dd></div>
+          <div><dt>CPU</dt><dd>Intel Xeon W-2123 (4 cores, 8 threads)</dd></div>
+          <div><dt>Memory</dt><dd>128 GB DDR4 ECC (8x 16 GB)</dd></div>
+          <div><dt>Storage</dt><dd>System SSD, 1 TB SSD for models, data and archive drives</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
+        </dl>
+        <p class="m-cap">Two Noctua fans on the rear vent keep both cards cool.</p>
+      </div>
+    </article>
+    <article class="m">
+      <img src="assets/r640-top.webp" width="900" height="1200" alt="Top view inside the Dell PowerEdge R640: eight fans, two CPU heatsinks between banks of memory, and the Tesla T4 in a riser" loading="lazy">
+      <div class="m-body">
+        <h4>Dell PowerEdge R640 <span class="gb fig">16 GB</span></h4>
+        <p class="m-job">Job: the control room, plus small jobs on its T4.</p>
+        <dl>
+          <div><dt>GPU</dt><dd>NVIDIA Tesla T4, 16 GB, a data center card that runs at 70 W</dd></div>
+          <div><dt>CPUs</dt><dd>2x Intel Xeon Silver 4214 (24 cores, 48 threads)</dd></div>
+          <div><dt>Memory</dt><dd>256 GB DDR4 ECC (16x 16 GB)</dd></div>
+          <div><dt>Storage</dt><dd>5x 480 GB data center SSDs: system, a three-drive RAID 5 for data, and scratch</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
+        </dl>
+        <p class="m-cap">Lid off: eight fans, two CPUs, and the T4 in the riser at the bottom.</p>
+      </div>
+    </article>
+    <article class="m">
+      <img src="assets/nuc-top.webp" width="900" height="1200" alt="The Intel Skull Canyon NUC from the top, showing the skull logo on its lid" loading="lazy">
+      <div class="m-body">
+        <h4>Intel NUC <span class="gb fig">no GPU</span></h4>
+        <p class="m-job">Job: backups, monitoring and private web search.</p>
+        <dl>
+          <div><dt>Model</dt><dd>Intel Skull Canyon NUC</dd></div>
+          <div><dt>Storage</dt><dd>2x 2 TB NVMe (system, data) and a 5 TB USB drive</dd></div>
+          <div><dt>Runs</dt><dd>Nightly backups with a weekly second copy, health graphs and alerts, a private search engine for HAL, ad blocking</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="m m-noimg">
+      <div class="m-body">
+        <h4>Mac mini (2010) <span class="gb fig">no GPU</span></h4>
+        <p class="m-job">Job: the watchman.</p>
+        <dl>
+          <div><dt>CPU</dt><dd>Intel Core 2 Duo</dd></div>
+          <div><dt>Memory</dt><dd>6 GB</dd></div>
+          <div><dt>Storage</dt><dd>750 GB hard drive</dd></div>
+          <div><dt>OS</dt><dd>Debian 13, headless</dd></div>
+          <div><dt>Cost</dt><dd>$0. A gift, restored for the lab.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="m m-noimg">
+      <div class="m-body">
+        <h4>MacBook Pro <span class="gb fig">review</span></h4>
+        <p class="m-job">Job: the review desk.</p>
+        <dl>
+          <div><dt>Used for</dt><dd>Watching every cut, checking charts and approving what goes public. No AI runs here.</dd></div>
+        </dl>
+      </div>
+    </article>
   </div>
 </section>
 
