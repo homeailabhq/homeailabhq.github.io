@@ -64,18 +64,18 @@ def page(ep):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,700;125,300;125,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/report.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="./index.html">The Home AI Lab</a>
-  <nav aria-label="Main"><a href="./index.html#tests">Experiments</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">The lab</a></nav>
+  <nav aria-label="Main"><a href="./index.html#tests">Videos</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">Lab</a></nav>
 </div></header>
 
 <main class="wrap">
-  <p class="crumb"><a href="./index.html#tests">Experiments</a> / Episode {ep["ep"]}, {ep["date_long"]}</p>
+  <p class="crumb"><a href="./index.html#tests">Videos</a> / Episode {ep["ep"]}, {ep["date_long"]}</p>
   <article class="lead">
     <div>
       <h1>{ep["h1"]}</h1>

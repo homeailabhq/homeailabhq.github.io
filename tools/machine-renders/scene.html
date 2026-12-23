@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><!-- Renders the placeholder pictures for machines without a photo: scene.html?sentinel and scene.html?macbook. Serve the repo root and screenshot at 1000x1000. -->
+<style>body{margin:0;background:#03100f}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from '../../assets/vendor/GLTFLoader.js';
+import {RoomEnvironment} from '../../assets/vendor/RoomEnvironment.js';
+import {loadBenji} from '../../assets/benji.js';
+import {buildSentinel, buildLaptop} from './models.js';
+const mac = location.search === '?macbook', r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setPixelRatio(2); r.setSize(1000, 1000); document.body.append(r.domElement);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+const s = new THREE.Scene(); s.background = new THREE.Color(0x061a19); s.fog = new THREE.Fog(0x061a19, 24, 52); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .5;
+const key = new THREE.SpotLight(0xe8fff8, 640, 60, .6, .7, 1.7); key.position.set(-7, 15, 11); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; s.add(key);
+for (const [c, p, x, y, z] of [[0x2ff0d0, 160, 9, 7, -7], [0xffb23e, 70, -9, 3, 1], [0x2ff0d0, 60, 0, 9, -10]]) { const l = new THREE.PointLight(c, p, 40, 1.8); l.position.set(x, y, z); s.add(l); }
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshStandardMaterial({color: 0x051c1a, roughness: .5, metalness: .4})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+const b = await loadBenji(THREE, GLTFLoader, s, {height: mac ? 6.4 : 5.6, url: '../../assets/models/RobotExpressive.glb'}), m = mac ? buildLaptop(THREE) : buildSentinel(THREE); s.add(m);
+if (mac) { m.position.set(1.1, 0, 1); m.rotation.y = -.3; b.root.position.set(-4.7, 0, -.4); b.root.rotation.y = .5; b.pose({ThumbsUp: [1, 1.1]}); }
+else { m.position.set(1, 0, 1.6); m.rotation.y = -.42; b.root.position.set(-3.1, 0, -.8); b.root.rotation.y = .35; b.pose({Idle: [1, .8]}); }
+b.setStatus(1 / 6); b.tick(.1);
+const cam = new THREE.PerspectiveCamera(30, 1, .1, 200); if (mac) { cam.position.set(1.2, 8.4, 27); cam.lookAt(-.2, 2.8, 0); } else { cam.position.set(1.2, 7.6, 21.5); cam.lookAt(-.3, 2.5, 0); }
+r.render(s, cam); document.title = 'ready';
+</script>
