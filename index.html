@@ -8,322 +8,126 @@
 <link rel="canonical" href="https://homeailabhq.github.io/">
 <meta property="og:title" content="The Home AI Lab">
 <meta property="og:description" content="AI tested overnight, on graphics cards you can buy.">
-<meta name="description" content="Independent tests of local AI on RTX 3060s and a Tesla T4. Every number comes from our own overnight runs, with the method and data attached.">
+<meta name="description" content="Independent tests of local AI on RTX 3090s, RTX 3060s and a Tesla T4. Every number comes from our own runs, with the method and data attached.">
+<meta name="theme-color" content="#050a1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
-<style>
-/* Hallmark v2.0.0 · theme: midnight (dealt 3/3, seed independent-home-lab-real-cb9d·906e045c·2026-11-27·r0, run on the 5820) · idea: "the lab works the night shift: every result carries the hour it ran" · signature: the fit checker, Benji live, answer in the display cut */
-/* critique: one family at two widths, square surfaces in lightness steps, one cool signal under 5%; Benji's own chest light is the only warm colour and it lives on the model, not the page */
-/* answered: accent moved from azure 230 to Benji teal-cyan 195 so the mascot and the page share one signal; still cool, per theme */
-:root{
-  --color-paper: oklch(14% 0.048 264); --color-paper-2: oklch(18.5% 0.052 264); --color-paper-3: oklch(23% 0.055 264);
-  --color-ink: oklch(95% 0.016 250); --color-ink-2: oklch(88% 0.05 245); --color-muted: oklch(73% 0.04 256);
-  --color-rule: oklch(29% 0.058 264); --color-rule-2: oklch(40% 0.06 262); --color-control: oklch(56% 0.06 258);
-  --color-accent: oklch(82% 0.11 195); --color-accent-2: oklch(60% 0.1 200); --color-accent-ink: oklch(16% 0.05 264); --color-focus: oklch(86% 0.12 195);
-  --font: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 24px 48px -24px oklch(6% 0.04 264 / 0.7);
-  --text-display: clamp(2.6rem, 5.6vw, 4.6rem);
-  --gut: clamp(1rem, 3vw, 2.5rem); --max: 78rem;
-}
-*{box-sizing:border-box}
-html,body{overflow-x:clip}
-html{background:var(--color-paper)}
-body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 1.0625rem/1.6 var(--font);font-stretch:100%;font-variant-numeric:tabular-nums}
-::selection{background:var(--color-accent);color:var(--color-accent-ink)}
-a{color:inherit;text-underline-offset:.22em;text-decoration-color:var(--color-rule-2)}
-a:hover{text-decoration-color:var(--color-accent)}
-:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
-h1,h2{font-weight:300;font-stretch:125%;line-height:1.04;letter-spacing:-0.015em;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-h3{font-weight:500;margin:0;line-height:1.25}
-p{margin:0;max-width:62ch}
-.w{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
-.fig{font-weight:300;font-stretch:125%;letter-spacing:-0.03em;line-height:.9}
-.muted{color:var(--color-muted)}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--color-ink);color:var(--color-paper);padding:.5rem 1rem;z-index:9}
-
-.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;padding-block:1.1rem}
-.mark{font-weight:500;font-stretch:125%;text-decoration:none;white-space:nowrap;letter-spacing:-0.01em}
-.nav ul{display:flex;flex-wrap:wrap;gap:0 1.6rem;list-style:none;margin:0;padding:0}
-.nav ul a{text-decoration:none;color:var(--color-muted);display:inline-block;padding-block:.65rem}
-.nav ul a:hover{color:var(--color-ink)}
-@media (max-width:440px){.nav ul{gap:0 1rem}.nav ul a{font-size:.95rem}}
-
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.3rem;font-weight:500;text-decoration:none;border:1px solid var(--color-control);color:var(--color-ink);background:none;transition:background-color .15s ease-out,transform .12s ease-out}
-.btn:active{transform:translateY(1px) scale(.985)}
-.btn:hover{background:var(--color-paper-2)}
-.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
-.btn.primary:hover{background:var(--color-focus)}
-
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(2.5rem,8vw,6.5rem) clamp(3rem,8vw,6rem)}
-.hero h1{font-size:var(--text-display);max-width:13ch;animation:settle .9s ease-out both}
-.hero .lede{margin-top:1.4rem;font-size:1.2rem;color:var(--color-ink-2);max-width:36ch}
-.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-@keyframes settle{from{opacity:.6}}
-.log{background:var(--color-paper-2);box-shadow:var(--shadow-card);padding:clamp(1.1rem,2.5vw,1.6rem)}
-.log-head{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;color:var(--color-muted);font-weight:500;padding-bottom:.9rem;border-bottom:1px solid var(--color-rule)}
-.log-head b{color:var(--color-ink);font-weight:500}
-.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1rem;padding-block:.8rem;border-bottom:1px solid var(--color-rule)}
-.lrow h3{font-size:.98rem}
-.lrow small{display:block;color:var(--color-muted);font-size:.85rem;font-weight:400}
-.lrow .v{font-size:1.5rem;text-align:right;align-self:center}
-.lrow .v span{font-size:.8rem;font-stretch:100%;font-weight:400;color:var(--color-ink-2);letter-spacing:0;margin-left:.25rem}
-.meter{grid-column:1/-1;height:2px;background:var(--color-rule-2)}
-.meter>span{display:block;height:100%;background:var(--color-ink-2)}
-.meter>span.top{background:var(--color-accent)}
-.log-foot{font-size:.85rem;color:var(--color-muted);padding-top:.9rem}
-@media (max-width:880px){.hero{grid-template-columns:1fr}}
-
-.statement{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:end;padding-block:clamp(3rem,8vw,6rem);border-top:1px solid var(--color-rule)}
-.statement{align-items:center}.statement .pair{min-width:min(100%,24rem);border-top:1px solid var(--color-rule)}.statement .pair .v{font-size:2.2rem}
-.statement h2{font-size:clamp(1.7rem,3.4vw,2.6rem);max-width:18ch}
-.statement p{margin-top:1rem;color:var(--color-muted)}
-@media (max-width:700px){.statement{grid-template-columns:1fr}}
-
-.band{background:var(--color-paper-2)}
-.checker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(3rem,8vw,6rem)}
-.checker h2{font-size:clamp(2rem,4.2vw,3.2rem)}
-.checker .intro{margin:1rem 0 1.75rem;color:var(--color-muted)}
-fieldset{border:0;margin:0 0 1.3rem;padding:0;min-width:0}
-legend{font-weight:500;font-size:.95rem;color:var(--color-muted);margin-bottom:.55rem;padding:0}
-.seg{display:flex;flex-wrap:wrap;gap:.4rem}
-.seg button{font:inherit;font-size:.96rem;min-height:44px;padding:.5rem .95rem;border:1px solid var(--color-control);background:transparent;color:var(--color-ink);cursor:pointer;border-radius:0;transition:background-color .15s ease-out}
-.seg button:hover{background:var(--color-paper-3)}
-.seg button[aria-pressed="true"]{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
-.ck-stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem;align-items:center;background:var(--color-paper-3);box-shadow:var(--shadow-card);padding:clamp(1rem,3vw,2rem)}
-.ck-benji{aspect-ratio:3/4;position:relative}
-.ck-benji img,.ck-benji canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
-.ck-state{font-weight:500;color:var(--color-ink-2)}
-.ck-speed{margin-top:.6rem}
-.ck-speed b{display:block;font-size:clamp(3.2rem,8vw,5.4rem)}
-.ck-speed span{color:var(--color-ink-2);font-size:.95rem}
-.ck-note{margin-top:1rem;color:var(--color-muted);font-size:.95rem}
-.sw{display:none}
-@media (max-width:880px){.checker{grid-template-columns:1fr}}
-@media (max-width:460px){.ck-stage{grid-template-columns:40% minmax(0,1fr)}}
-
-.sec{padding-block:clamp(3rem,8vw,6rem)}
-.sec>h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:2rem}
-.nightlog{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-rule)}
-.nightlog li{display:grid;grid-template-columns:12rem minmax(0,1fr) minmax(0,.9fr);gap:.5rem 2rem;padding-block:1.4rem;border-bottom:1px solid var(--color-rule)}
-.nightlog .when{color:var(--color-muted);font-weight:500;font-size:.95rem}
-.nightlog h3{font-weight:300;font-stretch:125%;font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.15;letter-spacing:-0.01em}
-.nightlog li{transition:background-color .15s ease-out}.nightlog li:hover{background:var(--color-paper-2)}
-.nightlog h3 a{text-decoration:none}.nightlog h3 a:hover{text-decoration:underline;text-decoration-color:var(--color-accent)}
-.nightlog p{color:var(--color-muted)}
-@media (max-width:820px){.nightlog li{grid-template-columns:1fr}}
-
-.lab{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.lab figure{margin:0}
-.lab img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;filter:saturate(.75) contrast(1.05);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
-.lab .wide{margin-top:2rem}.lab .wide img{aspect-ratio:16/9;object-position:50% 50%}
-.lab figcaption{font-size:.85rem;color:var(--color-muted);font-weight:500;margin-top:.6rem}
-.rows{border-top:1px solid var(--color-rule);margin-top:1.5rem}
-.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.5rem;padding-block:1.2rem;border-bottom:1px solid var(--color-rule)}
-.rows dt{font-weight:300;font-stretch:125%;font-size:1.4rem}
-.rows dd{margin:0;grid-column:1/-1;color:var(--color-muted)}
-.rows .gb{font-weight:300;font-stretch:125%;font-size:1.4rem;color:var(--color-ink-2)}
-@media (max-width:820px){.lab{grid-template-columns:1fr}.lab > figure{max-width:280px}}
-.lab-lede{max-width:62ch;color:var(--color-muted);margin-bottom:2.5rem}
-.topo-head{font-weight:300;font-stretch:125%;font-size:1.6rem;margin:0 0 1rem}
-.topo{list-style:none;margin:0 0 3.5rem;padding:0;display:grid;gap:0}
-.topo .tier{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.5rem;padding-block:1.1rem;border-top:1px solid var(--color-rule);position:relative}
-.topo .tier+.tier::before{content:"\2193";position:absolute;top:-.85rem;left:5rem;background:var(--color-paper);padding-inline:.4rem;color:var(--color-muted)}
-.tier-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);font-weight:500;padding-top:.3rem}
-.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
-.node{background:var(--color-paper-2);padding:1rem 1.1rem;outline:1px solid oklch(95% 0.016 250 / .08)}
-.node.core{outline-color:var(--color-accent,oklch(70% 0.12 195))}
-.node b{display:block;font-weight:500;margin-bottom:.35rem}
-.node span{color:var(--color-muted);font-size:.95rem}
-.mach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:2rem}
-.m{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.25rem;align-items:start;border-top:1px solid var(--color-rule);padding-top:1.25rem}
-.m-noimg{grid-template-columns:1fr}
-.m img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:saturate(.8) contrast(1.05);outline:1px solid oklch(95% 0.016 250 / .08);outline-offset:-1px}
-.m h4{font-weight:300;font-stretch:125%;font-size:1.35rem;margin:0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-.m h4 .gb{font-size:1.1rem;color:var(--color-ink-2);white-space:nowrap}
-.m-job{margin:.35rem 0 .9rem;font-weight:500}
-.m dl{margin:0}.m dl div{padding-block:.45rem;border-bottom:1px solid var(--color-rule)}
-.m dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted)}
-.m dd{margin:.1rem 0 0;font-size:.95rem}
-.m-land{grid-column:1/-1;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.m.m-land img{aspect-ratio:4/3}
-.topo-map{margin:0 0 2.5rem}.topo-svg{display:block;width:100%;height:auto}.topo-tall{display:none}
-.topo-map figcaption{font-size:.85rem;color:var(--color-muted);margin-top:.8rem;max-width:70ch}
-.topo-sub{font-size:1.2rem}
-@media (max-width:700px){.topo-wide{display:none}.topo-tall{display:block;max-width:520px;margin-inline:auto}}
-.m-tech{font-size:.9rem;margin-top:.9rem;padding:.7rem .9rem;background:var(--color-paper-2);border-left:2px solid var(--color-accent)}
-.m-cap{font-size:.85rem;color:var(--color-muted);margin-top:.7rem}
-@media (max-width:820px){.topo .tier{grid-template-columns:1fr;gap:.6rem}.m{grid-template-columns:1fr}.m img{max-width:320px}}
-
-.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding-block:clamp(3rem,7vw,5rem);border-top:1px solid var(--color-rule)}
-.ask h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
-.ask p{margin-top:.8rem;color:var(--color-muted)}
-@media (max-width:700px){.ask{grid-template-columns:1fr}}
-footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(--color-muted);font-size:.92rem}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
-.foot ul{display:flex;flex-wrap:wrap;gap:0 1.4rem;list-style:none;margin:0;padding:0}
-.foot a{display:inline-block;padding-block:.55rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300;125,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/home.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="moon" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.25 0.5 0.1 0 0.02  0.27 0.52 0.11 0 0.03  0.33 0.6 0.14 0 0.09  0 0 0 1 0"/></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="w nav">
+<header class="bar"><div class="w">
   <a class="mark" href="./">The Home AI Lab</a>
   <nav aria-label="Main"><ul>
-    <li><a href="#tests">Experiments</a></li>
+    <li><a href="#tests">Videos</a></li>
     <li><a href="#fit">Benchmarks</a></li>
     <li><a href="portfolio.html">Portfolio</a></li>
     <li><a href="#lab">Lab</a></li>
   </ul></nav>
-</header>
+</div></header>
 
 <main id="main">
-<section class="w hero">
-  <div>
-    <h1>AI tested overnight, on cards you can buy.</h1>
-    <p class="lede">Every number here comes from our own RTX 3060s and Tesla T4.</p>
+<section class="hero">
+  <div class="stage" id="stage"></div>
+  <div class="w">
+    <h1 aria-label="AI tested overnight, on cards you can buy."><span aria-hidden="true"><i>AI tested</i></span><span aria-hidden="true"><i>overnight, on</i></span><span aria-hidden="true"><i>cards you</i></span><span aria-hidden="true"><i>can buy.</i></span></h1>
+    <p class="lede">Real jobs on our own RTX 3090s, RTX 3060s and Tesla T4. Every number is one we measured.</p>
     <div class="acts">
-      <a class="btn primary" href="#fit">Check what fits</a>
-      <a class="btn" href="gpu-vs-cpu.html">Read the latest test</a>
+      <a class="btn main" href="#fit">Check what fits <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <a class="btn" href="#tests">Watch the tests</a>
     </div>
-  </div>
-  <div class="log" aria-label="Latest test log">
-    <div class="log-head"><b>Nov 5, 12:55 AM</b><span>llama3.1 8B, five machines</span></div>
-    <div class="lrow"><h3>RTX 3060 12 GB<small>Precision 5820</small></h3><span class="v fig">63.6<span>tok/s</span></span><div class="meter"><span class="top" style="width:100%"></span></div></div>
-    <div class="lrow"><h3>Tesla T4 16 GB<small>PowerEdge R640</small></h3><span class="v fig">36.3<span>tok/s</span></span><div class="meter"><span style="width:57.1%"></span></div></div>
-    <div class="lrow"><h3>M1 MacBook Pro<small>Oct 27 run</small></h3><span class="v fig">12.6<span>tok/s</span></span><div class="meter"><span style="width:19.8%"></span></div></div>
-    <div class="lrow"><h3>Two Xeon Silver 4214<small>Processor only</small></h3><span class="v fig">12.1<span>tok/s</span></span><div class="meter"><span style="width:19%"></span></div></div>
-    <div class="lrow"><h3>Xeon W-2123<small>Processor only, 4 cores</small></h3><span class="v fig">7.1<span>tok/s</span></span><div class="meter"><span style="width:11.2%"></span></div></div>
-    <p class="log-foot">Median of 3 runs, 300 tokens, temperature 0. <a href="gpu-vs-cpu.html">Full report</a></p>
+    <button class="poke" id="poke" type="button">Say hi to Benji</button>
   </div>
 </section>
 
-<section class="w statement">
-  <div class="pair" aria-label="Gemma 3 27B, tokens per second">
-    <div class="lrow"><h3>Two RTX 3060s<small>24 GB, Gemma 3 27B</small></h3><span class="v fig">18.9<span>tok/s</span></span><div class="meter"><span class="top" style="width:100%"></span></div></div>
-    <div class="lrow"><h3>Tesla T4<small>16 GB, Gemma 3 27B</small></h3><span class="v fig">4.8<span>tok/s</span></span><div class="meter"><span style="width:25.4%"></span></div></div>
+<section class="next" id="next" aria-label="Coming up" hidden><div class="w">
+  <div>
+    <h2>Coming up</h2>
+    <div class="count" role="timer" aria-label="Time until the next video"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hours</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
   </div>
   <div>
-    <h2>About four times faster when the model fits in 24 GB instead of 16.</h2>
-    <p>Two RTX 3060s against one Tesla T4, on 27 and 32 billion parameter models: 18.9 vs 4.8 and 16.1 vs 4.0 tokens a second. Measured the night of Nov 7 to 8. <a href="data/2026-11-08-r640-vs-5820.csv">Download the data</a>.</p>
+    <ol class="up"></ol>
+    <p class="note">Shown in your local time. New videos land on <a href="https://www.youtube.com/@homeailabhq">our YouTube channel</a>.</p>
   </div>
+</div></section>
+
+<section class="w sec" id="speed">
+  <div class="speed-head">
+    <div><h2>What does 125 tokens a second feel like?</h2><p class="lead">Watch each machine write the same text at the speed we measured.</p></div>
+    <div class="seg" id="runs" role="group" aria-label="Model"><button type="button" data-run="qwen" aria-pressed="true">Qwen 4 35B</button><button type="button" data-run="llama" aria-pressed="false">llama3.1 8B</button></div>
+  </div>
+  <div class="lanes" id="lanes"></div>
+  <div class="speed-foot">
+    <p class="note">A replay at measured speed, using sample text we wrote. <span id="speed-note"></span> <a id="speed-link" href="qwen-4.html">Read the test</a></p>
+    <button class="btn" id="again" type="button">Run it again</button>
+  </div>
+  <noscript><p>Qwen 4 35B-A3B, tokens a second: two RTX 3090s 125, one RTX 3090 117, two RTX 3060s about 66, one RTX 3060 36.</p></noscript>
 </section>
 
 <div class="band" id="fit">
-<section class="w checker">
-  <div>
+<section class="w sec fit">
+  <div class="ease">
     <h2>Will the model fit on your card?</h2>
-    <p class="intro">That one question decides how fast AI runs at home. Pick a card and a model to see what we measured, and how Benji took it.</p>
-    <fieldset>
-      <legend>Graphics card</legend>
-      <div class="seg" id="ck-card">
-        <button type="button" data-card="t4" aria-pressed="true">Tesla T4, 16 GB</button>
-        <button type="button" data-card="3060" aria-pressed="false">Two RTX 3060s, 24 GB</button>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Model</legend>
-      <div class="seg" id="ck-model">
-        <button type="button" data-model="l8" aria-pressed="false">llama3.1 8B</button>
-        <button type="button" data-model="q30" aria-pressed="false">qwen3 30B</button>
-        <button type="button" data-model="g27" aria-pressed="false">gemma3 27B</button>
-        <button type="button" data-model="q32" aria-pressed="true">qwen3 32B</button>
-        <button type="button" data-model="l70" aria-pressed="false">llama3.3 70B</button>
-      </div>
-    </fieldset>
+    <p class="lead">That one question decides how fast AI runs at home. Pick a card and a model to see what we measured, and how Benji took it.</p>
+    <fieldset><legend>Graphics card</legend><div class="seg" id="ck-card"><button type="button" data-card="3060" aria-pressed="true">Two RTX 3060s, 24 GB</button><button type="button" data-card="t4" aria-pressed="false">Tesla T4, 16 GB</button></div></fieldset>
+    <fieldset><legend>Model</legend><div class="seg" id="ck-model"><button type="button" data-model="l8" aria-pressed="false">llama3.1 8B</button><button type="button" data-model="q30" aria-pressed="false">qwen3 30B</button><button type="button" data-model="g27" aria-pressed="false">gemma3 27B</button><button type="button" data-model="q32" aria-pressed="true">qwen3 32B</button><button type="button" data-model="l70" aria-pressed="false">llama3.3 70B</button></div></fieldset>
   </div>
-  <div class="ck-stage">
-    <div class="ck-benji" id="ck-benji"><img id="ck-still" src="assets/benji-idle.webp" width="520" height="900" alt=""></div>
-    <div aria-live="polite">
-      <p class="ck-state" id="ck-state"><i class="sw"></i><span>Part of it spills to system memory</span></p>
-      <p class="ck-speed"><b class="fig" id="ck-speed">4.0</b><span>tokens a second</span></p>
-      <p class="ck-note" id="ck-note">67% of the model fit on the T4. The rest ran from system memory.</p>
+  <div class="verdict" data-fit="fit">
+    <div class="vtop">
+      <div class="ck-benji" id="ck-benji"><img id="ck-still" src="assets/benji-thumbs.webp" width="520" height="900" alt=""></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="ck-state">Fits in graphics memory</p>
+        <p class="ck-speed"><b class="big" id="ck-speed">16.1</b><span>tokens a second</span></p>
+      </div>
     </div>
+    <div class="tank" id="tank" aria-hidden="true"></div>
+    <p class="tank-key"><span id="in-card">100% on the card</span><span id="in-ram"></span></p>
+    <p id="ck-note">Fits in 24 GB, 4 times faster than on the T4.</p>
+    <p class="note">Measured the night of Nov 7 to 8. <a href="data/2026-11-08-r640-vs-5820.csv">Download the data</a></p>
   </div>
 </section>
 </div>
 
 <section class="w sec" id="tests">
-  <h2>From the night log</h2>
-  <ol class="nightlog">
-    <li><span class="when">Bonus, Dec 20</span><h3><a href="qwen-4.html">Can you run Qwen 4 at home?</a></h3><p>One RTX 3090 wrote 117 tokens a second, two RTX 3060s about 66, plus the 14 sensitive questions we asked.</p></li>
-    <li><span class="when">Episode 5, Dec 13</span><h3><a href="local-ai-vs-chatgpt.html">Local AI vs ChatGPT: which answer would you pick?</a></h3><p>Seven AIs, names hidden. All seven got the math right, and both blind finalists ran at home on two used RTX 3060s.</p></li>
-    <li><span class="when">Episode 4, Nov 27</span><h3><a href="gpu-vs-cpu.html">Do you need a graphics card to run AI at home?</a></h3><p>A summary job took 5.7 seconds on a used RTX 3060 and 71.3 on a 4-core processor.</p></li>
-    <li><span class="when">Episode 3, Nov 20</span><h3><a href="how-much-vram.html">How much VRAM do you need for local AI?</a></h3><p>12, 16 and 24 GB tested, and a 70B model squeezed from 1.5 to 11 tokens a second.</p></li>
-    <li><span class="when">Episode 2, Nov 11</span><h3><a href="second-rtx-3060.html">Is a second RTX 3060 worth it for local AI?</a></h3><p>Health tests for a used card, a 130 W power cap, and the BIOS setting that fixed the heat.</p></li>
-    <li><span class="when">Episode 1, Nov 5</span><h3><a href="grunt-work.html">Can free local AI do a paid assistant's grunt work?</a></h3><p>Three free models, 10 real jobs, and the number mistakes the checks caught and missed.</p></li>
-  </ol>
+  <h2>Fresh from the lab</h2>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=-LH7ww2tTuw"><figure><img src="assets/thumbs/glim.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Meta's Muse Glimmer 1.5 vs Qwen 4 on RTX 3090s: faster or more careful?</h3><p>Dec 21. Six coding bugs, two models, two RTX 3090s.</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=sv1zTwnxng0"><figure><img src="assets/thumbs/qwen.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Qwen 4 at Home</h3><p>Dec 20</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=zLDHorYPrpY"><figure><img src="assets/thumbs/tour.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>The six-machine lab tour</h3><p>Dec 18</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=xtmfjToUP_k"><figure><img src="assets/thumbs/ep5.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Local AI vs ChatGPT: which answer would you pick?</h3><p>Dec 13</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=twW6NUzAflM"><figure><img src="assets/thumbs/ep6.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Tesla T4 cooling: why faster fans stop helping</h3><p>Dec 11</p></a>
+  </div>
+  <div class="log">
+    <h3>The write-ups, with every number</h3>
+    <ol>
+      <li><a href="qwen-4.html"><span>Bonus, Dec 20</span><b>Can you run Qwen 4 at home?</b><p>One RTX 3090 wrote 117 tokens a second, two RTX 3060s about 66, plus the 14 sensitive questions we asked.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="local-ai-vs-chatgpt.html"><span>Episode 5, Dec 13</span><b>Local AI vs ChatGPT: which answer would you pick?</b><p>Seven AIs, names hidden. All seven got the math right, and both blind finalists ran at home on two RTX 3060s.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="gpu-vs-cpu.html"><span>Episode 4, Nov 27</span><b>Do you need a graphics card to run AI at home?</b><p>A summary job took 5.7 seconds on an RTX 3060 and 71.3 on a 4-core processor.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="how-much-vram.html"><span>Episode 3, Nov 20</span><b>How much VRAM do you need for local AI?</b><p>12, 16 and 24 GB tested, and a 70B model squeezed from 1.5 to 11 tokens a second.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="second-rtx-3060.html"><span>Episode 2, Nov 11</span><b>Is a second RTX 3060 worth it for local AI?</b><p>Health tests for a used card, a 130 W power cap, and the BIOS setting that fixed the heat.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="grunt-work.html"><span>Episode 1, Nov 5</span><b>Can free local AI do a paid assistant's grunt work?</b><p>Three free models, 10 real jobs, and the number mistakes the checks caught and missed.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+    </ol>
+  </div>
 </section>
 
-<section class="w sec" id="lab">
-  <h2>The lab: six machines, one job each.</h2>
-  <p class="lab-lede">Everything on this channel runs on used and repurposed hardware at home. Here is how the machines fit together, then what is inside each one. Specs as of December 13, 2026.</p>
-
-  <h3 class="topo-head" id="topography">Lab topography</h3>
-<figure class="topo-map" aria-label="Lab topology map">
-<svg class="topo-svg topo-wide" viewBox="0 0 1120 700" role="img" aria-labelledby="tt1 td1"><title id="tt1">Home AI Lab network topology</title><desc id="td1">The PowerEdge R640 sits in the middle as the control room, with a Tesla T4 inside it. It sends GPU jobs to The Krate with two RTX 3090s and to the Precision 5820 with two RTX 3060s, and gets results back. The Intel NUC backs up the machines and runs web search. The Sentinel, a 2010 Mac mini, checks that the R640 and the NUC are up. The MacBook Pro reviews and approves through the dashboard on the R640.</desc><style>
-.tn rect{fill:var(--color-paper-2);stroke:var(--color-rule-2);stroke-width:1.5}
-.tn.core>rect{stroke:var(--color-accent);stroke-width:2.5}
-.tn-name{fill:var(--color-ink);font-weight:500}
-.tn-line{fill:var(--color-muted)}
-.ic rect,.ic circle,.ic path,.ic line{fill:none;stroke:var(--color-accent);stroke-width:2}
-.ic .led{fill:var(--color-accent);stroke:none}
-.ln{fill:none;stroke-width:2.5}
-.ln.job{stroke:var(--color-accent)}
-.ln.bak{stroke:var(--color-ink-2);stroke-dasharray:9 7}
-.ln.chk{stroke:var(--color-muted);stroke-dasharray:2 6;stroke-linecap:round}
-.ln.rev{stroke:var(--color-ink);}
-.ln-label{fill:var(--color-ink-2)}
-.chip rect{fill:var(--color-paper-3);stroke:var(--color-accent);stroke-width:1.5}
-.chip text{fill:var(--color-ink)}
-.lg text{fill:var(--color-muted)}
-</style><path d="M395 380 C 320 380 260 410 200 470" class="ln job"/><text x="290" y="400" class="ln-label" font-size="15" text-anchor="middle">GPU jobs</text><path d="M725 380 C 800 380 860 410 920 470" class="ln job"/><text x="830" y="400" class="ln-label" font-size="15" text-anchor="middle">GPU jobs</text><path d="M560 150 L560 255" class="ln rev"/><text x="572" y="210" class="ln-label" font-size="15" text-anchor="start">dashboard</text><path d="M330 130 C 400 140 420 200 450 255" class="ln bak"/><text x="420" y="190" class="ln-label" font-size="15" text-anchor="end">backups, web search</text><path d="M180 170 C 180 300 150 380 150 470" class="ln bak"/><text x="166" y="330" class="ln-label" font-size="15" text-anchor="end">backups</text><path d="M790 130 C 720 140 700 200 670 255" class="ln chk"/><text x="700" y="190" class="ln-label" font-size="15" text-anchor="start">health checks</text><g class="tn core" id="tn-r640"><rect x="395" y="255" width="330" height="175" rx="8"/><g class="ic" transform="translate(411,273) scale(1.0)"><rect x="0" y="6" width="56" height="40" rx="3"/><line x1="7" y1="14" x2="38" y2="14"/><circle cx="47" cy="14" r="2" class="led"/><line x1="7" y1="24" x2="38" y2="24"/><circle cx="47" cy="24" r="2" class="led"/><line x1="7" y1="34" x2="38" y2="34"/><circle cx="47" cy="34" r="2" class="led"/></g><text x="481" y="289" class="tn-name" font-size="21">PowerEdge R640</text><text x="481" y="312" class="tn-line" font-size="17">Control room: dashboard,</text><text x="481" y="335" class="tn-line" font-size="17">schedules, night queue</text></g><g class="chip"><rect x="481" y="374" width="170" height="36" rx="5"/><text x="566" y="398" font-size="16" text-anchor="middle">Tesla T4 · 16 GB</text></g><g class="tn" id="tn-krate"><rect x="20" y="470" width="355" height="130" rx="8"/><g class="ic" transform="translate(36,488) scale(1.0)"><rect x="0" y="0" width="56" height="22" rx="3"/><circle cx="11" cy="11" r="6"/><circle cx="28" cy="11" r="6"/><circle cx="45" cy="11" r="6"/><rect x="0" y="26" width="56" height="22" rx="3"/><circle cx="11" cy="37" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="45" cy="37" r="6"/></g><text x="106" y="504" class="tn-name" font-size="21">The Krate</text><text x="106" y="527" class="tn-line" font-size="17">2x RTX 3090 · 48 GB VRAM</text><text x="106" y="550" class="tn-line" font-size="17">HAL and big-model tests</text></g><g class="tn" id="tn-w5820"><rect x="745" y="470" width="355" height="130" rx="8"/><g class="ic" transform="translate(761,488) scale(1.0)"><rect x="12" y="0" width="32" height="52" rx="3"/><circle cx="28" cy="13" r="5"/><line x1="18" y1="28" x2="38" y2="28"/><line x1="18" y1="35" x2="38" y2="35"/><circle cx="28" cy="45" r="2" class="led"/></g><text x="831" y="504" class="tn-name" font-size="21">Precision 5820</text><text x="831" y="527" class="tn-line" font-size="17">2x RTX 3060 · 24 GB VRAM</text><text x="831" y="550" class="tn-line" font-size="17">Voice, images, cut checks</text></g><g class="tn" id="tn-nuc"><rect x="30" y="60" width="300" height="110" rx="8"/><g class="ic" transform="translate(46,78) scale(1.0)"><rect x="6" y="10" width="44" height="34" rx="4"/><path d="M20 30 q8 -12 16 0"/><circle cx="24" cy="24" r="2"/><circle cx="32" cy="24" r="2"/></g><text x="116" y="94" class="tn-name" font-size="21">Intel NUC</text><text x="116" y="117" class="tn-line" font-size="17">Backups, monitoring,</text><text x="116" y="140" class="tn-line" font-size="17">private web search</text></g><g class="tn" id="tn-sent"><rect x="790" y="60" width="300" height="110" rx="8"/><g class="ic" transform="translate(806,78) scale(1.0)"><rect x="2" y="18" width="52" height="18" rx="6"/><circle cx="28" cy="27" r="2" class="led"/></g><text x="876" y="94" class="tn-name" font-size="21">The Sentinel</text><text x="876" y="117" class="tn-line" font-size="17">Mac mini (2010)</text><text x="876" y="140" class="tn-line" font-size="17">Watches the watchers</text></g><g class="tn" id="tn-mbp"><rect x="405" y="40" width="310" height="110" rx="8"/><g class="ic" transform="translate(421,58) scale(1.0)"><rect x="8" y="6" width="40" height="28" rx="2"/><path d="M0 40 L56 40 L50 46 L6 46 Z"/></g><text x="491" y="74" class="tn-name" font-size="21">MacBook Pro</text><text x="491" y="97" class="tn-line" font-size="17">Apple M1 · review desk</text></g><g class="lg"><path d="M60 665 h40" class="ln job"/><text x="110" y="670" font-size="15">GPU jobs and results</text><path d="M315 665 h40" class="ln bak"/><text x="365" y="670" font-size="15">Backups and web search</text><path d="M570 665 h40" class="ln chk"/><text x="620" y="670" font-size="15">Health checks</text><path d="M825 665 h40" class="ln rev"/><text x="875" y="670" font-size="15">Review and approvals</text></g></svg>
-<svg class="topo-svg topo-tall" viewBox="0 0 600 1180" role="img" aria-labelledby="tt2 td2"><title id="tt2">Home AI Lab network topology</title><desc id="td2">Same map as above, stacked for phones: MacBook Pro on top, the R640 control room with its Tesla T4 in the middle, The Krate and the Precision 5820 below it, and the NUC and The Sentinel at the bottom.</desc><style>
-.tn rect{fill:var(--color-paper-2);stroke:var(--color-rule-2);stroke-width:1.5}
-.tn.core>rect{stroke:var(--color-accent);stroke-width:2.5}
-.tn-name{fill:var(--color-ink);font-weight:500}
-.tn-line{fill:var(--color-muted)}
-.ic rect,.ic circle,.ic path,.ic line{fill:none;stroke:var(--color-accent);stroke-width:2}
-.ic .led{fill:var(--color-accent);stroke:none}
-.ln{fill:none;stroke-width:2.5}
-.ln.job{stroke:var(--color-accent)}
-.ln.bak{stroke:var(--color-ink-2);stroke-dasharray:9 7}
-.ln.chk{stroke:var(--color-muted);stroke-dasharray:2 6;stroke-linecap:round}
-.ln.rev{stroke:var(--color-ink);}
-.ln-label{fill:var(--color-ink-2)}
-.chip rect{fill:var(--color-paper-3);stroke:var(--color-accent);stroke-width:1.5}
-.chip text{fill:var(--color-ink)}
-.lg text{fill:var(--color-muted)}
-</style><path d="M300 150 L300 250" class="ln rev"/><text x="315" y="205" class="ln-label" font-size="20" text-anchor="start">dashboard</text><path d="M200 460 C 160 500 150 520 150 560" class="ln job"/><text x="120" y="515" class="ln-label" font-size="20" text-anchor="end">GPU jobs</text><path d="M400 460 C 440 500 450 520 450 560" class="ln job"/><text x="480" y="515" class="ln-label" font-size="20" text-anchor="start">GPU jobs</text><path d="M150 880 L150 800" class="ln bak"/><path d="M60 930 C 0 900 0 420 40 380" class="ln bak"/><text x="22" y="660" class="ln-label" font-size="20" text-anchor="start">backups, search</text><path d="M330 945 L270 945" class="ln chk"/><path d="M560 930 C 600 900 600 420 560 380" class="ln chk"/><text x="580" y="660" class="ln-label" font-size="20" text-anchor="end">health</text><g class="tn" id="tn-mbp"><rect x="140" y="20" width="320" height="135" rx="8"/><g class="ic" transform="translate(156,38) scale(1.0)"><rect x="8" y="6" width="40" height="28" rx="2"/><path d="M0 40 L56 40 L50 46 L6 46 Z"/></g><text x="226" y="54" class="tn-name" font-size="27">MacBook Pro</text><text x="226" y="82" class="tn-line" font-size="22">Apple M1</text><text x="226" y="110" class="tn-line" font-size="22">Review desk</text></g><g class="tn core" id="tn-r640"><rect x="40" y="250" width="520" height="210" rx="8"/><g class="ic" transform="translate(56,268) scale(1.0)"><rect x="0" y="6" width="56" height="40" rx="3"/><line x1="7" y1="14" x2="38" y2="14"/><circle cx="47" cy="14" r="2" class="led"/><line x1="7" y1="24" x2="38" y2="24"/><circle cx="47" cy="24" r="2" class="led"/><line x1="7" y1="34" x2="38" y2="34"/><circle cx="47" cy="34" r="2" class="led"/></g><text x="126" y="284" class="tn-name" font-size="27">PowerEdge R640</text><text x="126" y="312" class="tn-line" font-size="22">Control room: dashboard,</text><text x="126" y="340" class="tn-line" font-size="22">schedules, night queue</text></g><g class="chip"><rect x="126" y="395" width="260" height="46" rx="6"/><text x="256" y="426" font-size="22" text-anchor="middle">Tesla T4 · 16 GB</text></g><g class="tn" id="tn-krate"><rect x="10" y="560" width="285" height="240" rx="8"/><g class="ic" transform="translate(26,578) scale(1.0)"><rect x="0" y="0" width="56" height="22" rx="3"/><circle cx="11" cy="11" r="6"/><circle cx="28" cy="11" r="6"/><circle cx="45" cy="11" r="6"/><rect x="0" y="26" width="56" height="22" rx="3"/><circle cx="11" cy="37" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="45" cy="37" r="6"/></g><text x="96" y="594" class="tn-name" font-size="27">The Krate</text><text x="96" y="622" class="tn-line" font-size="22">2x RTX 3090</text><text x="96" y="650" class="tn-line" font-size="22">48 GB VRAM</text><text x="96" y="678" class="tn-line" font-size="22">HAL, big</text><text x="96" y="706" class="tn-line" font-size="22">models</text></g><g class="tn" id="tn-w5820"><rect x="305" y="560" width="285" height="240" rx="8"/><g class="ic" transform="translate(321,578) scale(1.0)"><rect x="12" y="0" width="32" height="52" rx="3"/><circle cx="28" cy="13" r="5"/><line x1="18" y1="28" x2="38" y2="28"/><line x1="18" y1="35" x2="38" y2="35"/><circle cx="28" cy="45" r="2" class="led"/></g><text x="391" y="594" class="tn-name" font-size="27">5820</text><text x="391" y="622" class="tn-line" font-size="22">2x RTX 3060</text><text x="391" y="650" class="tn-line" font-size="22">24 GB VRAM</text><text x="391" y="678" class="tn-line" font-size="22">Voice, images,</text><text x="391" y="706" class="tn-line" font-size="22">cut checks</text></g><g class="tn" id="tn-nuc"><rect x="10" y="880" width="260" height="140" rx="8"/><g class="ic" transform="translate(26,898) scale(1.0)"><rect x="6" y="10" width="44" height="34" rx="4"/><path d="M20 30 q8 -12 16 0"/><circle cx="24" cy="24" r="2"/><circle cx="32" cy="24" r="2"/></g><text x="96" y="914" class="tn-name" font-size="27">NUC</text><text x="96" y="942" class="tn-line" font-size="22">Backups,</text><text x="96" y="970" class="tn-line" font-size="22">web search</text></g><g class="tn" id="tn-sent"><rect x="330" y="880" width="260" height="140" rx="8"/><g class="ic" transform="translate(346,898) scale(1.0)"><rect x="2" y="18" width="52" height="18" rx="6"/><circle cx="28" cy="27" r="2" class="led"/></g><text x="416" y="914" class="tn-name" font-size="27">Sentinel</text><text x="416" y="942" class="tn-line" font-size="22">Mac mini</text><text x="416" y="970" class="tn-line" font-size="22">watchman</text></g><g class="lg"><path d="M30 1060 h40" class="ln job"/><text x="80" y="1065" font-size="20">GPU jobs and results</text><path d="M30 1090 h40" class="ln bak"/><text x="80" y="1095" font-size="20">Backups and web search</text><path d="M30 1120 h40" class="ln chk"/><text x="80" y="1125" font-size="20">Health checks</text><path d="M30 1150 h40" class="ln rev"/><text x="80" y="1155" font-size="20">Review and approvals</text></g></svg>
-<figcaption>How the lab connects. The R640 hands out GPU jobs and collects results, the NUC keeps backups, The Sentinel checks that everything is up, and every result is reviewed on the MacBook before it goes public.</figcaption>
-</figure>
-  <h3 class="topo-head topo-sub">Who does what</h3>
-  <ol class="topo" aria-label="Lab topography, from the machine that hands out work to the machine where results are reviewed">
-    <li class="tier"><span class="tier-label">Hands out the work</span>
-      <div class="nodes"><div class="node core"><b>PowerEdge R640</b><span>The control room. Runs the dashboard, the schedules, the overnight test queue and the publishing steps, and sends each GPU job to the right machine.</span></div></div></li>
-    <li class="tier"><span class="tier-label">Does the AI work</span>
-      <div class="nodes">
-        <div class="node"><b>The Krate</b><span>Two RTX 3090s. The big brain: runs HAL, our home assistant, and every big-model test. 48 GB of VRAM.</span></div>
-        <div class="node"><b>Precision 5820</b><span>The workhorse. Voice, images, cut checks and most episode tests. 24 GB of VRAM.</span></div>
-        <div class="node"><b>Tesla T4</b><span>Inside the R640. Small, steady jobs at 70 W, day and night.</span></div>
-      </div></li>
-    <li class="tier"><span class="tier-label">Keeps the lab healthy</span>
-      <div class="nodes">
-        <div class="node"><b>Intel NUC</b><span>Nightly backups of every machine, health graphs and alerts, and private web search for HAL.</span></div>
-        <div class="node"><b>The Sentinel</b><span>A 2010 Mac mini, the watchman. A separate box that checks the others are up, so an outage can't hide itself.</span></div>
-      </div></li>
-    <li class="tier"><span class="tier-label">Where results get checked</span>
-      <div class="nodes"><div class="node"><b>MacBook Pro (M1)</b><span>The review desk. Every cut, chart and result is watched and approved here before it goes public.</span></div></div></li>
-  </ol>
-
-  <h3 class="topo-head" id="machines">The machines</h3>
+<div class="band" id="lab">
+<section class="w sec">
+  <h2>Six machines, one job each</h2>
+  <p class="lead">Everything here runs on used and repurposed hardware at home. Pick a machine to look inside.</p>
+  <figure class="map" id="topography">
+<svg class="topo-svg topo-wide" viewBox="0 0 1120 700" role="img" aria-labelledby="tt1 td1"><title id="tt1">Home AI Lab network topology</title><desc id="td1">The PowerEdge R640 sits in the middle as the control room, with a Tesla T4 inside it. It sends GPU jobs to The Krate with two RTX 3090s and to the Precision 5820 with two RTX 3060s, and gets results back. The Intel NUC backs up the machines and runs web search. The Sentinel, a 2010 Mac mini, checks that the R640 and the NUC are up. The MacBook Pro reviews and approves through the dashboard on the R640.</desc><path d="M395 380 C 320 380 260 410 200 470" class="ln job"/><text x="290" y="400" class="ln-label" font-size="15" text-anchor="middle">GPU jobs</text><path d="M725 380 C 800 380 860 410 920 470" class="ln job"/><text x="830" y="400" class="ln-label" font-size="15" text-anchor="middle">GPU jobs</text><path d="M560 150 L560 255" class="ln rev"/><text x="572" y="210" class="ln-label" font-size="15" text-anchor="start">dashboard</text><path d="M330 130 C 400 140 420 200 450 255" class="ln bak"/><text x="420" y="190" class="ln-label" font-size="15" text-anchor="end">backups, web search</text><path d="M180 170 C 180 300 150 380 150 470" class="ln bak"/><text x="166" y="330" class="ln-label" font-size="15" text-anchor="end">backups</text><path d="M790 130 C 720 140 700 200 670 255" class="ln chk"/><text x="700" y="190" class="ln-label" font-size="15" text-anchor="start">health checks</text><g class="tn core" data-m="r640"><rect x="395" y="255" width="330" height="175"/><g class="ic" transform="translate(411,273) scale(1.0)"><rect x="0" y="6" width="56" height="40" rx="3"/><line x1="7" y1="14" x2="38" y2="14"/><circle cx="47" cy="14" r="2" class="led"/><line x1="7" y1="24" x2="38" y2="24"/><circle cx="47" cy="24" r="2" class="led"/><line x1="7" y1="34" x2="38" y2="34"/><circle cx="47" cy="34" r="2" class="led"/></g><text x="481" y="289" class="tn-name" font-size="21">PowerEdge R640</text><text x="481" y="312" class="tn-line" font-size="17">Control room: dashboard,</text><text x="481" y="335" class="tn-line" font-size="17">schedules, night queue</text></g><g class="chip"><rect x="481" y="374" width="170" height="36" rx="5"/><text x="566" y="398" font-size="16" text-anchor="middle">Tesla T4 · 16 GB</text></g><g class="tn" data-m="krate"><rect x="20" y="470" width="355" height="130"/><g class="ic" transform="translate(36,488) scale(1.0)"><rect x="0" y="0" width="56" height="22" rx="3"/><circle cx="11" cy="11" r="6"/><circle cx="28" cy="11" r="6"/><circle cx="45" cy="11" r="6"/><rect x="0" y="26" width="56" height="22" rx="3"/><circle cx="11" cy="37" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="45" cy="37" r="6"/></g><text x="106" y="504" class="tn-name" font-size="21">The Krate</text><text x="106" y="527" class="tn-line" font-size="17">2x RTX 3090 · 48 GB VRAM</text><text x="106" y="550" class="tn-line" font-size="17">HAL and big-model tests</text></g><g class="tn" data-m="w5820"><rect x="745" y="470" width="355" height="130"/><g class="ic" transform="translate(761,488) scale(1.0)"><rect x="12" y="0" width="32" height="52" rx="3"/><circle cx="28" cy="13" r="5"/><line x1="18" y1="28" x2="38" y2="28"/><line x1="18" y1="35" x2="38" y2="35"/><circle cx="28" cy="45" r="2" class="led"/></g><text x="831" y="504" class="tn-name" font-size="21">Precision 5820</text><text x="831" y="527" class="tn-line" font-size="17">2x RTX 3060 · 24 GB VRAM</text><text x="831" y="550" class="tn-line" font-size="17">Voice, images, cut checks</text></g><g class="tn" data-m="nuc"><rect x="30" y="60" width="300" height="110"/><g class="ic" transform="translate(46,78) scale(1.0)"><rect x="6" y="10" width="44" height="34" rx="4"/><path d="M20 30 q8 -12 16 0"/><circle cx="24" cy="24" r="2"/><circle cx="32" cy="24" r="2"/></g><text x="116" y="94" class="tn-name" font-size="21">Intel NUC</text><text x="116" y="117" class="tn-line" font-size="17">Backups, monitoring,</text><text x="116" y="140" class="tn-line" font-size="17">private web search</text></g><g class="tn" data-m="sent"><rect x="790" y="60" width="300" height="110"/><g class="ic" transform="translate(806,78) scale(1.0)"><rect x="2" y="18" width="52" height="18" rx="6"/><circle cx="28" cy="27" r="2" class="led"/></g><text x="876" y="94" class="tn-name" font-size="21">The Sentinel</text><text x="876" y="117" class="tn-line" font-size="17">Mac mini (2010)</text><text x="876" y="140" class="tn-line" font-size="17">Watches the watchers</text></g><g class="tn" data-m="mbp"><rect x="405" y="40" width="310" height="110"/><g class="ic" transform="translate(421,58) scale(1.0)"><rect x="8" y="6" width="40" height="28" rx="2"/><path d="M0 40 L56 40 L50 46 L6 46 Z"/></g><text x="491" y="74" class="tn-name" font-size="21">MacBook Pro</text><text x="491" y="97" class="tn-line" font-size="17">Apple M1 · review desk</text></g><g class="lg"><path d="M60 665 h40" class="ln job"/><text x="110" y="670" font-size="15">GPU jobs and results</text><path d="M315 665 h40" class="ln bak"/><text x="365" y="670" font-size="15">Backups and web search</text><path d="M570 665 h40" class="ln chk"/><text x="620" y="670" font-size="15">Health checks</text><path d="M825 665 h40" class="ln rev"/><text x="875" y="670" font-size="15">Review and approvals</text></g></svg>
+<svg class="topo-svg topo-tall" viewBox="0 0 600 1180" role="img" aria-labelledby="tt2 td2"><title id="tt2">Home AI Lab network topology</title><desc id="td2">Same map as above, stacked for phones: MacBook Pro on top, the R640 control room with its Tesla T4 in the middle, The Krate and the Precision 5820 below it, and the NUC and The Sentinel at the bottom.</desc><path d="M300 150 L300 250" class="ln rev"/><text x="315" y="205" class="ln-label" font-size="20" text-anchor="start">dashboard</text><path d="M200 460 C 160 500 150 520 150 560" class="ln job"/><text x="120" y="515" class="ln-label" font-size="20" text-anchor="end">GPU jobs</text><path d="M400 460 C 440 500 450 520 450 560" class="ln job"/><text x="480" y="515" class="ln-label" font-size="20" text-anchor="start">GPU jobs</text><path d="M150 880 L150 800" class="ln bak"/><path d="M60 930 C 0 900 0 420 40 380" class="ln bak"/><text x="22" y="660" class="ln-label" font-size="20" text-anchor="start">backups, search</text><path d="M330 945 L270 945" class="ln chk"/><path d="M560 930 C 600 900 600 420 560 380" class="ln chk"/><text x="580" y="660" class="ln-label" font-size="20" text-anchor="end">health</text><g class="tn" data-m="mbp"><rect x="140" y="20" width="320" height="135"/><g class="ic" transform="translate(156,38) scale(1.0)"><rect x="8" y="6" width="40" height="28" rx="2"/><path d="M0 40 L56 40 L50 46 L6 46 Z"/></g><text x="226" y="54" class="tn-name" font-size="27">MacBook Pro</text><text x="226" y="82" class="tn-line" font-size="22">Apple M1</text><text x="226" y="110" class="tn-line" font-size="22">Review desk</text></g><g class="tn core" data-m="r640"><rect x="40" y="250" width="520" height="210"/><g class="ic" transform="translate(56,268) scale(1.0)"><rect x="0" y="6" width="56" height="40" rx="3"/><line x1="7" y1="14" x2="38" y2="14"/><circle cx="47" cy="14" r="2" class="led"/><line x1="7" y1="24" x2="38" y2="24"/><circle cx="47" cy="24" r="2" class="led"/><line x1="7" y1="34" x2="38" y2="34"/><circle cx="47" cy="34" r="2" class="led"/></g><text x="126" y="284" class="tn-name" font-size="27">PowerEdge R640</text><text x="126" y="312" class="tn-line" font-size="22">Control room: dashboard,</text><text x="126" y="340" class="tn-line" font-size="22">schedules, night queue</text></g><g class="chip"><rect x="126" y="395" width="260" height="46" rx="6"/><text x="256" y="426" font-size="22" text-anchor="middle">Tesla T4 · 16 GB</text></g><g class="tn" data-m="krate"><rect x="10" y="560" width="285" height="240"/><g class="ic" transform="translate(26,578) scale(1.0)"><rect x="0" y="0" width="56" height="22" rx="3"/><circle cx="11" cy="11" r="6"/><circle cx="28" cy="11" r="6"/><circle cx="45" cy="11" r="6"/><rect x="0" y="26" width="56" height="22" rx="3"/><circle cx="11" cy="37" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="45" cy="37" r="6"/></g><text x="96" y="594" class="tn-name" font-size="27">The Krate</text><text x="96" y="622" class="tn-line" font-size="22">2x RTX 3090</text><text x="96" y="650" class="tn-line" font-size="22">48 GB VRAM</text><text x="96" y="678" class="tn-line" font-size="22">HAL, big</text><text x="96" y="706" class="tn-line" font-size="22">models</text></g><g class="tn" data-m="w5820"><rect x="305" y="560" width="285" height="240"/><g class="ic" transform="translate(321,578) scale(1.0)"><rect x="12" y="0" width="32" height="52" rx="3"/><circle cx="28" cy="13" r="5"/><line x1="18" y1="28" x2="38" y2="28"/><line x1="18" y1="35" x2="38" y2="35"/><circle cx="28" cy="45" r="2" class="led"/></g><text x="391" y="594" class="tn-name" font-size="27">5820</text><text x="391" y="622" class="tn-line" font-size="22">2x RTX 3060</text><text x="391" y="650" class="tn-line" font-size="22">24 GB VRAM</text><text x="391" y="678" class="tn-line" font-size="22">Voice, images,</text><text x="391" y="706" class="tn-line" font-size="22">cut checks</text></g><g class="tn" data-m="nuc"><rect x="10" y="880" width="260" height="140"/><g class="ic" transform="translate(26,898) scale(1.0)"><rect x="6" y="10" width="44" height="34" rx="4"/><path d="M20 30 q8 -12 16 0"/><circle cx="24" cy="24" r="2"/><circle cx="32" cy="24" r="2"/></g><text x="96" y="914" class="tn-name" font-size="27">NUC</text><text x="96" y="942" class="tn-line" font-size="22">Backups,</text><text x="96" y="970" class="tn-line" font-size="22">web search</text></g><g class="tn" data-m="sent"><rect x="330" y="880" width="260" height="140"/><g class="ic" transform="translate(346,898) scale(1.0)"><rect x="2" y="18" width="52" height="18" rx="6"/><circle cx="28" cy="27" r="2" class="led"/></g><text x="416" y="914" class="tn-name" font-size="27">Sentinel</text><text x="416" y="942" class="tn-line" font-size="22">Mac mini</text><text x="416" y="970" class="tn-line" font-size="22">watchman</text></g><g class="lg"><path d="M30 1060 h40" class="ln job"/><text x="80" y="1065" font-size="20">GPU jobs and results</text><path d="M30 1090 h40" class="ln bak"/><text x="80" y="1095" font-size="20">Backups and web search</text><path d="M30 1120 h40" class="ln chk"/><text x="80" y="1125" font-size="20">Health checks</text><path d="M30 1150 h40" class="ln rev"/><text x="80" y="1155" font-size="20">Review and approvals</text></g></svg>
+  <figcaption class="note">The R640 hands out GPU jobs and collects results, the NUC keeps backups, The Sentinel checks that everything is up, and every result is reviewed on the MacBook before it goes public. Specs as of December 13, 2026.</figcaption>
+  </figure>
+  <div class="tabs" role="tablist" aria-label="Machines" id="machines"><button type="button" role="tab" id="t-krate" aria-controls="m-krate" aria-selected="false">The Krate</button><button type="button" role="tab" id="t-w5820" aria-controls="m-w5820" aria-selected="false">Precision 5820</button><button type="button" role="tab" id="t-r640" aria-controls="m-r640" aria-selected="false">PowerEdge R640</button><button type="button" role="tab" id="t-nuc" aria-controls="m-nuc" aria-selected="false">Intel NUC</button><button type="button" role="tab" id="t-sent" aria-controls="m-sent" aria-selected="false">The Sentinel</button><button type="button" role="tab" id="t-mbp" aria-controls="m-mbp" aria-selected="false">MacBook Pro</button></div>
   <div class="mach">
-    <article class="m">
-      <img src="assets/3090-rig.webp" width="900" height="1200" alt="The Krate: the Zotac RTX 3090 with a blue light bar in the open test frame under a white tower cooler, and behind it the EVGA RTX 3090 lit up in its external dock" loading="lazy">
+    <article class="m" id="m-krate" role="tabpanel" aria-labelledby="t-krate">
+      <figure><img src="assets/3090-rig.webp" width="900" height="1200" alt="The Krate: the Zotac RTX 3090 with a blue light bar in the open test frame under a white tower cooler, and behind it the EVGA RTX 3090 lit up in its external dock" loading="lazy"></figure>
       <div class="m-body">
-        <h4>The Krate</h4>
-        <p class="m-job">Job: HAL's brain and big-model tests.</p>
+        <h3>The Krate</h3>
+        <p class="m-job">The big brain. It runs HAL, our home assistant, and every big-model test.</p>
         <dl>
           <div><dt>Total VRAM</dt><dd>48 GB (graphics card memory, the main limit on how big an AI model can run)</dd></div>
           <div><dt>GPUs</dt><dd>Zotac RTX 3090 Trinity OC (PCIe 4.0 x16) and EVGA RTX 3090 FTW3 Ultra (external dock, PCIe 4.0 x4), 24 GB each, capped at 280 W</dd></div>
@@ -338,11 +142,11 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
         <p class="m-cap">Both 3090s: the Zotac in the open frame, the EVGA in the external dock behind it, linked by an OCuLink cable.</p>
       </div>
     </article>
-    <article class="m m-land">
-      <img src="assets/5820-inside.webp" width="1200" height="900" alt="Inside the Dell Precision 5820 standing upright, side panel off: two RTX 3060 cards near the bottom, two Noctua fans, the Dell CPU shroud and the drive cage" loading="lazy">
+    <article class="m" id="m-w5820" role="tabpanel" aria-labelledby="t-w5820">
+      <figure><img src="assets/5820-inside.webp" width="1200" height="900" alt="Inside the Dell Precision 5820 standing upright, side panel off: two RTX 3060 cards near the bottom, two Noctua fans, the Dell CPU shroud and the drive cage" loading="lazy"></figure>
       <div class="m-body">
-        <h4>Dell Precision 5820</h4>
-        <p class="m-job">Job: voice, images, cut checks and episode tests.</p>
+        <h3>Dell Precision 5820</h3>
+        <p class="m-job">The workhorse. Voice, images, cut checks and most episode tests.</p>
         <dl>
           <div><dt>Total VRAM</dt><dd>24 GB (graphics card memory)</dd></div>
           <div><dt>GPUs</dt><dd>PNY and ZOTAC RTX 3060, 12 GB each, capped at 130 W</dd></div>
@@ -354,11 +158,11 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
         <p class="m-cap">Two Noctua fans on the rear vent keep both cards cool.</p>
       </div>
     </article>
-    <article class="m">
-      <img src="assets/r640-top.webp" width="900" height="1200" alt="Top view inside the Dell PowerEdge R640: eight fans, two CPU heatsinks between banks of memory, and the Tesla T4 in a riser" loading="lazy">
+    <article class="m" id="m-r640" role="tabpanel" aria-labelledby="t-r640">
+      <figure><img src="assets/r640-top.webp" width="900" height="1200" alt="Top view inside the Dell PowerEdge R640: eight fans, two CPU heatsinks between banks of memory, and the Tesla T4 in a riser" loading="lazy"></figure>
       <div class="m-body">
-        <h4>Dell PowerEdge R640</h4>
-        <p class="m-job">Job: the control room, plus small jobs on its T4.</p>
+        <h3>Dell PowerEdge R640</h3>
+        <p class="m-job">The control room. It runs the dashboard, the schedules and the overnight test queue, and sends each GPU job to the right machine. Its own Tesla T4 handles small, steady jobs at 70 W.</p>
         <dl>
           <div><dt>Total VRAM</dt><dd>16 GB (graphics card memory)</dd></div>
           <div><dt>GPU</dt><dd>NVIDIA Tesla T4, 16 GB, a data center card that runs at 70 W</dd></div>
@@ -370,23 +174,22 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
         <p class="m-cap">Lid off: eight fans, two CPUs, and the T4 in the riser at the bottom.</p>
       </div>
     </article>
-    <article class="m">
-      <img src="assets/nuc-top.webp" width="900" height="1200" alt="The Intel Skull Canyon NUC from the top, showing the skull logo on its lid" loading="lazy">
+    <article class="m" id="m-nuc" role="tabpanel" aria-labelledby="t-nuc">
+      <figure><img src="assets/nuc-top.webp" width="900" height="1200" alt="The Intel Skull Canyon NUC from the top, showing the skull logo on its lid" loading="lazy"></figure>
       <div class="m-body">
-        <h4>Intel NUC</h4>
-        <p class="m-job">Job: backups, monitoring and private web search.</p>
+        <h3>Intel NUC</h3>
+        <p class="m-job">Nightly backups of every machine, health graphs and alerts, and private web search for HAL.</p>
         <dl>
           <div><dt>Model</dt><dd>Intel Skull Canyon NUC</dd></div>
           <div><dt>Storage</dt><dd>2x 2 TB NVMe (system, data) and a 5 TB USB drive</dd></div>
-          <div><dt>Runs</dt><dd>Nightly backups with a weekly second copy, health graphs and alerts, a private search engine for HAL, ad blocking</dd></div>
           <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
         </dl>
       </div>
     </article>
-    <article class="m m-noimg">
+    <article class="m m-noimg" id="m-sent" role="tabpanel" aria-labelledby="t-sent">
       <div class="m-body">
-        <h4>The Sentinel</h4>
-        <p class="m-job">Job: the watchman.</p>
+        <h3>The Sentinel</h3>
+        <p class="m-job">The watchman. A separate box that checks the others are up, so an outage can't hide itself.</p>
         <dl>
           <div><dt>Model</dt><dd>Apple Mac mini (2010)</dd></div>
           <div><dt>CPU</dt><dd>Intel Core 2 Duo</dd></div>
@@ -397,78 +200,31 @@ footer{border-top:1px solid var(--color-rule);padding-block:2rem 3rem;color:var(
         </dl>
       </div>
     </article>
-    <article class="m m-noimg">
+    <article class="m m-noimg" id="m-mbp" role="tabpanel" aria-labelledby="t-mbp">
       <div class="m-body">
-        <h4>MacBook Pro (M1)</h4>
-        <p class="m-job">Job: the review desk.</p>
+        <h3>MacBook Pro (M1)</h3>
+        <p class="m-job">The review desk. Every cut, chart and result is watched and approved here before it goes public.</p>
         <dl>
           <div><dt>Chip</dt><dd>Apple M1</dd></div>
           <div><dt>Memory</dt><dd>16 GB unified memory</dd></div>
-          <div><dt>Used for</dt><dd>Watching every cut, checking charts and approving what goes public. No AI runs here.</dd></div>
+          <div><dt>Used for</dt><dd>Review only. No AI jobs run here.</dd></div>
         </dl>
       </div>
     </article>
   </div>
 </section>
+</div>
 
-<section class="w ask">
+<section class="ask"><div class="w">
   <div><h2>What should we test tonight?</h2><p>Viewer questions become experiments. Leave yours under the latest video, and we'll credit you when the result is in.</p></div>
-  <a class="btn" href="https://www.youtube.com/@homeailabhq">Suggest a test on YouTube</a>
-</section>
+  <a class="btn" href="https://www.youtube.com/@homeailabhq">Suggest a test on YouTube <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+</div></section>
 </main>
 
-<footer class="w">
-  <div class="foot">
-    <span>The Home AI Lab. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span>
-    <ul><li><a href="gpu-vs-cpu.html#data">How we test</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://www.youtube.com/@homeailabhq">YouTube</a></li></ul>
-  </div>
-</footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script>
-// Measured results only: benchmarks/2026-11-08-r640-vs-5820/results.md. fit: 'fit' | 'spill' | 'crawl'
-window.LAB={
-  t4:{l8:{v:'37–38',fit:'fit',note:'All of the model fit on the T4.'},q30:{v:'42–45',fit:'fit',note:'99% of the model fit on the T4.'},g27:{v:'4.8',fit:'spill',note:'76% of the model fit on the T4. The rest ran from system memory.'},q32:{v:'4.0',fit:'spill',note:'67% of the model fit on the T4. The rest ran from system memory.'},l70:{v:'1.4',fit:'crawl',note:'Only 32% fit on the T4. Most of it ran from system memory.'}},
-  '3060':{l8:{v:'64.7',fit:'fit',note:'Fits easily in 24 GB.'},q30:{v:'112.1',fit:'fit',note:'Fits in 24 GB. A mixture of experts model only uses part of itself per word, so it runs fast.'},g27:{v:'18.9',fit:'fit',note:'Fits in 24 GB, about 4 times faster than on the T4.'},q32:{v:'16.1',fit:'fit',note:'Fits in 24 GB, 4 times faster than on the T4.'},l70:{v:'1.5',fit:'crawl',note:'Too big for 24 GB. Both machines crawl at about the same speed.'}}
-};
-(function(){
-  const lab=window.LAB;let card='t4',model='q32';
-  const label={fit:'Fits in graphics memory',spill:'Part of it spills to system memory',crawl:'Mostly runs from system memory'};
-  const still={fit:'assets/benji-thumbs.webp',spill:'assets/benji-idle.webp',crawl:'assets/benji-no.webp'};
-  function render(){const r=lab[card][model];
-    document.getElementById('ck-speed').textContent=r.v;
-    document.getElementById('ck-note').textContent=r.note;
-    const st=document.getElementById('ck-state');st.querySelector('i').className='sw '+r.fit;st.querySelector('span').textContent=label[r.fit];
-    const img=document.getElementById('ck-still');if(img)img.src=still[r.fit];
-    window.dispatchEvent(new CustomEvent('benji',{detail:r.fit}));}
-  function seg(id,key,set){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    for(const x of e.currentTarget.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b?'true':'false');set(b.dataset[key]);render();});}
-  seg('ck-card','card',v=>card=v);seg('ck-model','model',v=>model=v);render();
-})();
-</script>
-<script type="module">
-// Live 3D Benji. Falls back to the still image if WebGL or the model fails, and stays still for reduced motion.
-const host=document.getElementById('ck-benji');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{
-  const THREE=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
-  const {loadBenji}=await import('./assets/benji.js');
-  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
-  const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
-  sc.add(new THREE.HemisphereLight(0xdfeeea,0x202428,1.2));const k=new THREE.DirectionalLight(0xffffff,2.4);k.position.set(6,12,10);sc.add(k);const rim=new THREE.DirectionalLight(0x2FBF8F,2);rim.position.set(-8,6,-6);sc.add(rim);
-  const cam=new THREE.PerspectiveCamera(30,3/4,.1,200);
-  const b=await loadBenji(THREE,GLTFLoader,sc,{height:12,url:'assets/models/RobotExpressive.glb'});
-  const bb=new THREE.Box3().setFromObject(b.root);const c=bb.getCenter(new THREE.Vector3());
-  cam.position.set(c.x+4,c.y+2,c.z+27);cam.lookAt(c.x,c.y,c.z);
-  const map={fit:{clip:'ThumbsUp',status:1/6,mood:null},spill:{clip:'Idle',status:.5,mood:'Surprised'},crawl:{clip:'No',status:1,mood:'Sad'}};
-  let cur=map.spill,t0=performance.now();
-  addEventListener('benji',e=>{cur=map[e.detail];t0=performance.now();b.setStatus(cur.status);b.setMood(cur.mood,.7);if(still)draw(0.6);});
-  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);}
-  function draw(t){const clip=b.acts[cur.clip].getClip();b.pose({[cur.clip]:[1,(t%clip.duration)]});b.root.rotation.y=.35*Math.sin(t*.4)-.1;b.tick(t);r.render(sc,cam);}
-  size();addEventListener('resize',size);
-  host.querySelector('img')?.remove();host.appendChild(r.domElement);r.domElement.setAttribute('aria-hidden','true');
-  b.setStatus(cur.status);b.setMood(cur.mood,.7);
-  if(still)draw(0.6);else r.setAnimationLoop(()=>draw((performance.now()-t0)/1000));
-}catch(e){console.warn('Benji 3D fallback',e);}
-</script>
+<footer class="w"><div class="foot">
+  <span>The Home AI Lab. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span>
+  <ul><li><a href="gpu-vs-cpu.html#data">How we test</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://www.youtube.com/@homeailabhq">YouTube</a></li></ul>
+</div></footer>
+<script type="module" src="assets/home.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "821fe5ba22234f81bbbdf90b9a57ef52"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
