@@ -1,24 +1,25 @@
-/* Episode report: B's test-report layout in A's system. Dark masthead ties it to the homepage; a light reading page carries the report. */
+/* Write-ups in the "Control room" look, shared with assets/home.css. Teal = fits or measured, orange = spills, red = crawls, amber = press. */
+@view-transition{navigation:auto}
 :root{
-  --night: oklch(14% 0.048 264); --night-ink: oklch(95% 0.016 250); --night-muted: oklch(73% 0.04 256);
-  --paper: oklch(97.5% 0.008 250); --ink: oklch(18% 0.05 264); --muted: oklch(0.45 0.02 230);
-  --rule: oklch(0.22 0.02 230); --hair: oklch(0.87 0.01 220);
-  --fit: oklch(52% 0.1 200); --fit-wash: oklch(93% 0.035 200); --spill: oklch(0.66 0.14 65); --crawl: oklch(0.56 0.17 25); --other: oklch(0.72 0.02 230);
-  --focus: oklch(0.5 0.12 165);
-  --font-display: "Mona Sans", system-ui, sans-serif; --font-body: "Mona Sans", system-ui, sans-serif;
+  color-scheme:dark;
+  --night:#03100f; --night-ink:#e6fff9; --night-muted:#86b8b0;
+  --paper:#061a19; --ink:#e6fff9; --muted:#9cc9c1; --rule:#3f8f87; --hair:#174541;
+  --fit:#2ff0d0; --fit-wash:#0c332f; --spill:#ff8f3c; --crawl:#ff5a55; --other:#5f8b85; --act:#ffb23e; --act-ink:#1b0f00; --focus:#ffb23e;
+  --font-display:"Chakra Petch",system-ui,sans-serif; --font-body:"Chakra Petch",system-ui,sans-serif;
+  --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--font-body);font-variant-numeric:tabular-nums}
 ::selection{background:var(--fit);color:var(--paper)}
-a{color:inherit;text-decoration-color:var(--fit);text-underline-offset:.2em;text-decoration-thickness:2px}
+a{color:inherit;text-decoration-color:var(--act);text-underline-offset:.2em;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-h1,h2,h3{font-family:var(--font-display);font-weight:400;font-stretch:125%;line-height:1.05;letter-spacing:-0.015em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance;overflow-wrap:break-word}
 p{margin:0 0 1em;max-width:66ch}
 .wrap{max-width:72rem;margin-inline:auto;padding-inline:clamp(1rem,3vw,2rem)}
 .top{background:var(--night);color:var(--night-ink)}
 .top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem;padding-block:1rem}
-.mark{display:flex;align-items:center;gap:.6rem;font:500 1.05rem/1 var(--font-display);font-stretch:125%;text-decoration:none;white-space:nowrap}
+.mark{display:flex;align-items:center;gap:.6rem;font:500 1.05rem/1 var(--font-display);text-decoration:none;white-space:nowrap}
 .top nav{display:flex;flex-wrap:wrap;gap:0 1.4rem}
 .top nav a{color:var(--night-muted);text-decoration:none;display:inline-block;padding-block:.6rem}
 .top nav a:hover{color:var(--night-ink)}
@@ -26,13 +27,13 @@ p{margin:0 0 1em;max-width:66ch}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:clamp(1.5rem,4vw,3.5rem);padding-block:.75rem 2.5rem;border-bottom:4px solid var(--rule)}
 .lead h1{font-size:clamp(2.3rem,5.6vw,4.2rem);max-width:16ch}
 .dek{font-size:clamp(1.12rem,1.8vw,1.3rem);margin-top:1.1rem;max-width:46ch}
-.verdict{margin-top:1.5rem;border:2px solid var(--rule);border-radius:0;padding:1rem 1.2rem;max-width:42rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1rem;align-items:start}
+.verdict{margin-top:1.5rem;background:var(--fit-wash);clip-path:var(--cut);border-radius:0;padding:1rem 1.2rem;max-width:42rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1rem;align-items:start}
 .verdict .chip{display:inline-block;width:1.4rem;height:.55rem;border-radius:2px;background:var(--fit);margin-top:.55rem}
 .verdict p{margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.2rem;border-radius:0;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:background-color .15s ease,color .15s ease}
-.btn.solid{background:var(--ink);color:var(--paper)}
-.btn.solid:hover{background:var(--fit);border-color:var(--fit)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.2rem;border-radius:0;font-weight:700;text-decoration:none;border:2px solid var(--act);transition:background-color .15s ease,color .15s ease}
+.btn.solid{background:var(--act);border-color:var(--act);color:var(--act-ink);clip-path:var(--cut)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
 .btn:not(.solid):hover{background:var(--fit-wash)}
 .margin{border-left:1px solid var(--hair);padding-left:1.2rem;font-size:.95rem;color:var(--muted)}
 .margin img{width:8.5rem;height:auto;display:block;margin:0 0 .6rem}
@@ -79,7 +80,7 @@ footer a{display:inline-block;padding-block:.5rem}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem;max-width:42rem}
 .env{border:2px solid var(--rule);padding:1rem 1.2rem}
 .env.won{background:var(--fit-wash);border-color:var(--fit)}
-.env b{display:block;font:400 2.4rem/1 var(--font-display);font-stretch:125%}
+.env b{display:block;font:500 2.4rem/1 var(--font-display);}
 .env span{display:block;margin-top:.4rem;font-weight:700}
 .env small{color:var(--muted)}
 /* write-up additions: contents, figures, steps, numbers, series nav */
@@ -88,14 +89,14 @@ footer a{display:inline-block;padding-block:.5rem}
 .toc a:hover{color:var(--ink);text-decoration:underline}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0;margin-top:1.5rem;border-top:2px solid var(--rule)}
 .nums div{padding:1rem 1.2rem 1.1rem 0;border-bottom:1px solid var(--hair)}
-.nums b{display:block;font:300 clamp(2rem,4vw,2.8rem)/1 var(--font-display);font-stretch:125%;color:var(--ink)}
+.nums b{display:block;font:500 clamp(2rem,4vw,2.8rem)/1 var(--font-display);color:var(--ink)}
 .nums span{display:block;margin-top:.45rem;font-size:.93rem;color:var(--muted);max-width:28ch}
 .fig{margin:1.5rem 0 0}
 .fig img{display:block;width:100%;height:auto;max-width:56rem;border:1px solid var(--hair);background:#fff}
 .fig figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem;max-width:66ch}
 .steps{counter-reset:s;list-style:none;margin:1.25rem 0 0;padding:0;max-width:46rem}
 .steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.8rem;padding-block:.8rem;border-top:1px solid var(--hair)}
-.steps li::before{content:counter(s,decimal-leading-zero);font:300 1.4rem/1.2 var(--font-display);font-stretch:125%;color:var(--fit)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 1.4rem/1.2 var(--font-display);color:var(--fit)}
 .steps li p{margin:0}
 .story{max-width:46rem}
 .story p{font-size:1.08rem}
@@ -103,9 +104,15 @@ footer a{display:inline-block;padding-block:.5rem}
 .series .wrap{padding-block:2.5rem}
 .series h2{font-size:1.4rem;margin-bottom:1rem}
 .series ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 1.5rem}
-.series li{border-top:1px solid oklch(95% 0.016 250 / .14);padding-block:.8rem}
+.series li{border-top:1px solid var(--hair);padding-block:.8rem}
 .series li a{text-decoration:none;display:block}
 .series li a:hover strong{text-decoration:underline;text-decoration-color:var(--fit)}
 .series small{display:block;color:var(--night-muted);font-size:.85rem}
 .series strong{font-weight:500}
-.series li[aria-current] strong{color:oklch(80% 0.11 195)}
+.series li[aria-current] strong{color:var(--act)}
+/* plain tables in write-ups */
+table:not(.score){width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.95rem}
+table:not(.score) :is(th,td){padding:.65rem .8rem .65rem 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+table:not(.score) thead th{border-bottom:2px solid var(--rule);color:var(--muted);font-weight:500;font-size:.88rem}
+@media (max-width:600px){table:not(.score){font-size:.85rem}table:not(.score) :is(th,td){padding-right:.5rem}}
+.top{background:linear-gradient(rgb(47 240 208/.06) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,rgb(47 240 208/.06) 1px,transparent 1px) 0 0/28px 100%,var(--night)}

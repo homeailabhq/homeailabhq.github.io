@@ -25,6 +25,9 @@ if (fine && !calm) {
   for (const li of $$('.log li')) for (const ev of ['pointerenter', 'pointerleave']) li.addEventListener(ev, e => { const r = li.getBoundingClientRect(); li.style.setProperty('--from', e.clientY < r.top + r.height / 2 ? '0%' : '100%'); });
 }
 
+// Readouts over the scene count up once. The final numbers are already in the page.
+if (!calm) for (const b of $$('.hud b')) { const to = +b.textContent, t0 = performance.now() + 500; (function f(now) { const p = Math.min(1, Math.max(0, now - t0) / 1100); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); })(0); }
+
 // Coming up: finished, booked videos for the next 7 days, in the visitor's own time. A video leaves the list when its time passes.
 (async () => {
   const sec = $('#next'); let videos;
@@ -118,7 +121,7 @@ const LAB = {
 const url = p => new URL(p, import.meta.url).href;
 async function hero() {
   const stage = $('#stage');
-  try { const {startHero} = await import('./hero.js'), h = await startHero(stage, {still: calm}); if (h.play) { $('#poke').addEventListener('click', h.play); stage.addEventListener('click', h.play); } else $('#poke').hidden = true; }
+  try { const {startHero} = await import('./hero.js'), h = await startHero(stage, {still: calm}); if (h.play) { const hud = $('.hud'), play = () => { h.play(); hud.classList.add('busy'); setTimeout(() => hud.classList.remove('busy'), 1600); }; $('#poke').addEventListener('click', play); stage.addEventListener('click', play); } else $('#poke').hidden = true; }
   catch (e) { console.warn('Hero stays as a still image', e); }
 }
 async function benji() {
