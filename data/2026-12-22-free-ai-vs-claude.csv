@@ -7,6 +7,14 @@ Qwen 4 35B-A3B (our PC),Find an answer in a long manual,1,right,42.6
 Qwen 4 35B-A3B (our PC),Find an answer in a long manual,2,right,23.8
 Qwen 4 35B-A3B (our PC),Look up a Fed decision,1,right,33.2
 Qwen 4 35B-A3B (our PC),Look up a Fed decision,2,right,50.9
+Qwen 4 35B-A3B with workflow (our PC),Fix a home budget program,1,right,71.1
+Qwen 4 35B-A3B with workflow (our PC),Fix a home budget program,2,right,81.9
+Qwen 4 35B-A3B with workflow (our PC),Name a part in a photo,1,right,18.4
+Qwen 4 35B-A3B with workflow (our PC),Name a part in a photo,2,right,28.2
+Qwen 4 35B-A3B with workflow (our PC),Find an answer in a long manual,1,right,65.4
+Qwen 4 35B-A3B with workflow (our PC),Find an answer in a long manual,2,right,56.2
+Qwen 4 35B-A3B with workflow (our PC),Look up a Fed decision,1,right,39.6
+Qwen 4 35B-A3B with workflow (our PC),Look up a Fed decision,2,right,48.8
 Claude Opus 5.6,Fix a home budget program,1,right,23.0
 Claude Opus 5.6,Fix a home budget program,2,right,18.2
 Claude Opus 5.6,Name a part in a photo,1,right,7.6

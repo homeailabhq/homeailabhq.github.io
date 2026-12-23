@@ -34,16 +34,17 @@
       <div class="btns"><a class="btn solid" href="https://www.youtube.com/@homeailabhq">Watch on YouTube</a><a class="btn" href="#jobs">The four jobs</a><a class="btn" href="data/2026-12-22-free-ai-vs-claude.csv">Raw times (CSV)</a></div>
     </div>
   </article>
-  <nav class="toc" aria-label="On this page"><a href="#result">Results</a><a href="#jobs">The four jobs</a><a href="#setup">Our setup</a><a href="#data">Method and limits</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#result">Results</a><a href="#jobs">The four jobs</a><a href="#offline">No internet</a><a href="#setup">Our setup</a><a href="#data">Method and limits</a></nav>
 
   <section class="sect" id="result">
     <h2>Who got it right, and how fast?</h2>
-    <table><thead><tr><th>Model</th><th>Where it ran</th><th>Right</th><th>Time for all 8 tries</th></tr></thead><tbody>
-    <tr><td>Qwen 4 35B-A3B (free download)</td><td>our own PC</td><td>8 of 8</td><td>7 min 22 s</td></tr>
-    <tr><td>Claude Opus 5.6 (paid)</td><td>Anthropic's computers</td><td>8 of 8</td><td>1 min 29 s</td></tr>
-    <tr><td>Claude Sonnet 5.6 (paid)</td><td>Anthropic's computers</td><td>8 of 8</td><td>1 min 8 s</td></tr>
+    <table><thead><tr><th>Model</th><th>Where it ran</th><th style="white-space:nowrap">Score</th><th>Time for all 8 tries</th></tr></thead><tbody>
+    <tr><td>Qwen 4 35B-A3B (free download)</td><td>our own PC</td><td style="white-space:nowrap">8 of 8</td><td>7 min 22 s</td></tr>
+    <tr><td>Qwen 4 35B-A3B with our workflow</td><td>our own PC</td><td style="white-space:nowrap">8 of 8</td><td>6 min 50 s</td></tr>
+    <tr><td>Claude Opus 5.6 (paid)</td><td>Anthropic's computers</td><td style="white-space:nowrap">8 of 8</td><td>1 min 29 s</td></tr>
+    <tr><td>Claude Sonnet 5.6 (paid)</td><td>Anthropic's computers</td><td style="white-space:nowrap">8 of 8</td><td>1 min 8 s</td></tr>
     </tbody></table>
-    <p class="sub">Our lab, Dec 22, 2026. Four jobs, two tries each.</p>
+    <p class="sub">Our lab, Dec 22, 2026. Four jobs, two tries each. Small test: the jobs were too easy to tell the models apart. The workflow is a set of written steps and small helper scripts for Qwen 4. It didn't change the score, because plain Qwen 4 got everything right too.</p>
   </section>
 
   <section class="sect" id="jobs">
@@ -54,13 +55,22 @@
       <p><strong>Find one answer in a long manual.</strong> The Debian Linux installation manual, about 8,000 lines, with one question to answer from it.</p>
       <p><strong>Look up a Federal Reserve decision.</strong> What the Fed did with interest rates on Dec 9, 2026, found on the web.</p>
     </div>
-    <table><thead><tr><th>Job (first try, second try)</th><th>Qwen 4</th><th>Claude Opus 5.6</th><th>Claude Sonnet 5.6</th></tr></thead><tbody>
-    <tr><td>Fix a home budget program</td><td>81 s, 171 s</td><td>23 s, 18 s</td><td>15 s, 12 s</td></tr>
-    <tr><td>Name a part in a photo</td><td>25 s, 14 s</td><td>8 s, 7 s</td><td>5 s, 4 s</td></tr>
-    <tr><td>Find an answer in a long manual</td><td>43 s, 24 s</td><td>9 s, 9 s</td><td>8 s, 9 s</td></tr>
-    <tr><td>Look up a Fed decision</td><td>33 s, 51 s</td><td>8 s, 8 s</td><td>7 s, 8 s</td></tr>
+    <table><thead><tr><th>Seconds: first try, second try</th><th>Qwen&nbsp;4</th><th>Qwen 4 with workflow</th><th>Claude Opus 5.6</th><th>Claude Sonnet 5.6</th></tr></thead><tbody>
+    <tr><td>Fix a home budget program</td><td style="white-space:nowrap">81, 171</td><td style="white-space:nowrap">71, 82</td><td style="white-space:nowrap">23, 18</td><td style="white-space:nowrap">15, 13</td></tr>
+    <tr><td>Name a part in a photo</td><td style="white-space:nowrap">25, 14</td><td style="white-space:nowrap">18, 28</td><td style="white-space:nowrap">8, 7</td><td style="white-space:nowrap">5, 4</td></tr>
+    <tr><td>Find an answer in a long manual</td><td style="white-space:nowrap">43, 24</td><td style="white-space:nowrap">65, 56</td><td style="white-space:nowrap">9, 9</td><td style="white-space:nowrap">8, 9</td></tr>
+    <tr><td>Look up a Fed decision</td><td style="white-space:nowrap">33, 51</td><td style="white-space:nowrap">40, 49</td><td style="white-space:nowrap">9, 8</td><td style="white-space:nowrap">7, 8</td></tr>
     </tbody></table>
     <p class="sub">Every try gave a right answer. The job names here are short versions of the real prompts.</p>
+  </section>
+
+  <section class="sect" id="offline">
+    <h2>Does it work with no internet?</h2>
+    <div class="story">
+      <p>Yes. The same day we ran Qwen 4 with its workflow in a sealed box with no network, one try per job. It fixed the budget program in 73 seconds, named the part in the photo in 58 and found the answer in the manual in 60. All of those answers were right.</p>
+      <p>The Fed question asks for current news, so that one needs the internet.</p>
+    </div>
+    <p class="sub">We cut the network in software. The pulled plug in the video is an animation.</p>
   </section>
 
   <section class="sect" id="setup">
@@ -72,7 +82,7 @@
   </section>
 
   <section class="sect grid2" id="data">
-    <div><h2>How we tested</h2><p>Every model could read, write and search files in the job's folder, look at photos, search the web and open public pages. None had a command line. Each try was a fresh start with an 8-minute limit. Gemini wrote the jobs and the answer key before the runs, so no model wrote its own test. The key stayed on a different machine and a script checked every answer against it.</p></div>
+    <div><h2>How we tested</h2><p>Every model could read, write and search files in the job's folder, look at photos, search the web and open public pages. None had a command line, which Claude Code normally has. Each try was a fresh start with an 8-minute limit. Gemini wrote the jobs and the answer key before the runs, so no model wrote its own test. The key stayed on a different machine and a script checked every answer against it.</p></div>
     <div><h3>Limits</h3>
       <ul><li>This is a small test from one lab: four jobs, two tries each.</li><li>The jobs were too easy to tell the models apart.</li><li>We didn't test hard jobs or long projects.</li><li>We pay for Claude and use it in the lab too.</li></ul>
       <h3 style="margin-top:1.5rem">Corrections</h3>
