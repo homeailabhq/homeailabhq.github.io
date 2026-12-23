@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a Free AI at Home Do What Claude Does? | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/free-ai-vs-claude.html">
+<meta name="description" content="Qwen 4 on our own PC and Claude Opus 5.6 got the same four everyday jobs, two tries each. Both got every one right. Every time is on this page.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can a Free AI at Home Do What Claude Does?">
+<meta property="og:description" content="Qwen 4 on our own PC and Claude Opus 5.6 got the same four everyday jobs, two tries each. Both got every one right. Every time is on this page.">
+<meta property="og:url" content="https://homeailabhq.github.io/free-ai-vs-claude.html">
+<meta property="og:image" content="https://homeailabhq.github.io/assets/thumbs/qwen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/report.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can a Free AI at Home Do What Claude Does?", "description": "Qwen 4 on our own PC and Claude Opus 5.6 got the same four everyday jobs, two tries each. Both got every one right. Every time is on this page.", "datePublished": "2026-12-25", "author": {"@type": "Organization", "name": "The Home AI Lab"}, "mainEntityOfPage": "https://homeailabhq.github.io/free-ai-vs-claude.html"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./index.html">The Home AI Lab</a>
+  <nav aria-label="Main"><a href="./index.html#tests">Videos</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">Lab</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="./index.html#tests">Videos</a> / Test notes, Dec 22, 2026</p>
+  <article class="lead">
+    <div>
+      <h1>Can a free AI at home do what Claude does?</h1>
+      <p class="dek">We gave Qwen 4 on our own PC and Claude Opus 5.6 the same four everyday jobs, with the same files, tools and time limit.</p>
+      <div class="verdict" role="note"><i class="chip" aria-hidden="true"></i><p><strong>Bottom line:</strong> on these four jobs, yes. Both got every job right, two times in a row. Claude was about five times as fast. Qwen 4 is a free download that runs on a computer you own.</p></div>
+      <div class="btns"><a class="btn solid" href="https://www.youtube.com/@homeailabhq">Watch on YouTube</a><a class="btn" href="#jobs">The four jobs</a><a class="btn" href="data/2026-12-22-free-ai-vs-claude.csv">Raw times (CSV)</a></div>
+    </div>
+  </article>
+  <nav class="toc" aria-label="On this page"><a href="#result">Results</a><a href="#jobs">The four jobs</a><a href="#setup">Our setup</a><a href="#data">Method and limits</a></nav>
+
+  <section class="sect" id="result">
+    <h2>Who got it right, and how fast?</h2>
+    <table><thead><tr><th>Model</th><th>Where it ran</th><th>Right</th><th>Time for all 8 tries</th></tr></thead><tbody>
+    <tr><td>Qwen 4 35B-A3B (free download)</td><td>our own PC</td><td>8 of 8</td><td>7 min 22 s</td></tr>
+    <tr><td>Claude Opus 5.6 (paid)</td><td>Anthropic's computers</td><td>8 of 8</td><td>1 min 29 s</td></tr>
+    <tr><td>Claude Sonnet 5.6 (paid)</td><td>Anthropic's computers</td><td>8 of 8</td><td>1 min 8 s</td></tr>
+    </tbody></table>
+    <p class="sub">Our lab, Dec 22, 2026. Four jobs, two tries each.</p>
+  </section>
+
+  <section class="sect" id="jobs">
+    <h2>What were the four jobs?</h2>
+    <div class="story">
+      <p><strong>Fix a home budget program.</strong> The program added up the wrong totals. Qwen 4 found and fixed both bugs.</p>
+      <p><strong>Name a part from a photo.</strong> The photo showed a part inside a computer. The answer was the coin-cell CMOS battery.</p>
+      <p><strong>Find one answer in a long manual.</strong> The Debian Linux installation manual, about 8,000 lines, with one question to answer from it.</p>
+      <p><strong>Look up a Federal Reserve decision.</strong> What the Fed did with interest rates on Dec 9, 2026, found on the web.</p>
+    </div>
+    <table><thead><tr><th>Job (first try, second try)</th><th>Qwen 4</th><th>Claude Opus 5.6</th><th>Claude Sonnet 5.6</th></tr></thead><tbody>
+    <tr><td>Fix a home budget program</td><td>81 s, 171 s</td><td>23 s, 18 s</td><td>15 s, 12 s</td></tr>
+    <tr><td>Name a part in a photo</td><td>25 s, 14 s</td><td>8 s, 7 s</td><td>5 s, 4 s</td></tr>
+    <tr><td>Find an answer in a long manual</td><td>43 s, 24 s</td><td>9 s, 9 s</td><td>8 s, 9 s</td></tr>
+    <tr><td>Look up a Fed decision</td><td>33 s, 51 s</td><td>8 s, 8 s</td><td>7 s, 8 s</td></tr>
+    </tbody></table>
+    <p class="sub">Every try gave a right answer. The job names here are short versions of the real prompts.</p>
+  </section>
+
+  <section class="sect" id="setup">
+    <h2>What did we run it on?</h2>
+    <div class="story">
+      <p>Qwen 4 ran on The Krate, on one RTX 3090. Part of the model sat in system memory and ran on the processor, because we gave it room for 131,072 tokens and kept our other RTX 3090 free for the lab's own assistant. With the whole model on graphics cards it writes faster: see the <a href="qwen-4.html">Qwen 4 speed test</a>.</p>
+      <p>File: stock Qwen 4 35B-A3B, UD-Q4_K_XL, Apache 2.0 license. Thinking was on, with the maker's own settings. The agent app was Qwen Code 0.31.0. Claude ran in the normal Claude Code app.</p>
+    </div>
+  </section>
+
+  <section class="sect grid2" id="data">
+    <div><h2>How we tested</h2><p>Every model could read, write and search files in the job's folder, look at photos, search the web and open public pages. None had a command line. Each try was a fresh start with an 8-minute limit. Gemini wrote the jobs and the answer key before the runs, so no model wrote its own test. The key stayed on a different machine and a script checked every answer against it.</p></div>
+    <div><h3>Limits</h3>
+      <ul><li>This is a small test from one lab: four jobs, two tries each.</li><li>The jobs were too easy to tell the models apart.</li><li>We didn't test hard jobs or long projects.</li><li>We pay for Claude and use it in the lab too.</li></ul>
+      <h3 style="margin-top:1.5rem">Corrections</h3>
+      <p class="sub">None so far.</p>
+    </div>
+  </section>
+  <section class="next">
+    <div><h2 style="font-size:clamp(1.5rem,3vw,2rem)">What job would you give an AI on your own PC?</h2><p>Tell us in the comments.</p></div>
+    <a class="btn solid" href="https://www.youtube.com/@homeailabhq">Comment on YouTube</a>
+  </section>
+</main>
+<section class="series" aria-label="All episodes"><div class="wrap">
+  <h2>Every episode</h2>
+  <ol>
+      <li><a href="grunt-work.html"><small>Episode 1, Nov 5</small><strong>Can free local AI do a paid assistant's grunt work?</strong></a></li>
+      <li><a href="second-rtx-3060.html"><small>Episode 2, Nov 11</small><strong>Is a second RTX 3060 worth it for local AI?</strong></a></li>
+      <li><a href="how-much-vram.html"><small>Episode 3, Nov 20</small><strong>How much VRAM do you need for local AI?</strong></a></li>
+      <li><a href="gpu-vs-cpu.html"><small>Episode 4, Nov 27</small><strong>Do you need a graphics card to run AI at home?</strong></a></li>
+      <li><a href="local-ai-vs-chatgpt.html"><small>Episode 5, Dec 13</small><strong>Local AI vs ChatGPT: which answer would you pick?</strong></a></li>
+      <li><a href="qwen-4.html"><small>Bonus, Dec 20</small><strong>Qwen 4 at home: one RTX 3090, two, or two RTX 3060s?</strong></a></li>
+      <li aria-current="page"><a href="free-ai-vs-claude.html"><small>Test notes, Dec 22</small><strong>Can a free AI at home do what Claude does?</strong></a></li>
+      <li><a href="https://www.youtube.com/watch?v=DF8buIxanhg"><small>Start here</small><strong>The lab tour, on YouTube</strong></a></li>
+  </ol>
+</div></section>
+<footer><div class="wrap"><span>The Home AI Lab. Every number comes from the lab's own dated test reports. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span><nav aria-label="Footer"><a href="#data">How we test</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@homeailabhq">YouTube</a></nav></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "821fe5ba22234f81bbbdf90b9a57ef52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
