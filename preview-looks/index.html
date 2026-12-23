@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home AI Lab website preview</title>
+<meta name="claude:search" content="A preview of a redesigned home page for a home AI lab website. It has a live 3D robot beside graphics cards, a list of upcoming videos with a countdown, a speed replay, a will-it-fit checker and a clickable map of lab machines on a night blue background.">
+<meta property="og:title" content="The Home AI Lab">
+<meta property="og:description" content="AI tested overnight, on graphics cards you can buy.">
+<meta name="description" content="Independent tests of local AI on RTX 3090s, RTX 3060s and a Tesla T4. Every number comes from our own runs, with the method and data attached.">
+<meta name="theme-color" content="#050a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300;125,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500&family=Schibsted+Grotesk:wght@400;500;800&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/looks.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="w">
+  <a class="mark" href="./">The Home AI Lab</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#tests">Videos</a></li>
+    <li><a href="#fit">Benchmarks</a></li>
+    <li><a href="https://homeailabhq.github.io/portfolio.html">Portfolio</a></li>
+    <li><a href="#lab">Lab</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="stage" id="stage"></div><div class="hud" aria-hidden="true"><svg viewBox="0 0 400 400"><g class="spin"><path d="M385.7 209.7L393.7 210.2M385.0 219.4L392.9 220.3M383.7 229.1L391.6 230.3M381.9 238.7L389.8 240.3M379.7 248.1L387.4 250.2M376.9 257.5L384.5 259.9M373.6 266.7L381.1 269.5M369.9 275.7L377.2 278.9M365.7 284.4L372.9 288.1M356.0 301.3L362.7 305.7M350.5 309.3L356.9 314.0M344.5 317.1L350.8 322.1M338.2 324.5L344.2 329.8M331.5 331.5L337.2 337.2M324.5 338.2L329.8 344.2M317.1 344.5L322.1 350.8M309.3 350.5L314.0 356.9M301.3 356.0L305.7 362.7M284.4 365.7L288.1 372.9M275.7 369.9L278.9 377.2M266.7 373.6L269.5 381.1M257.5 376.9L259.9 384.5M248.1 379.7L250.2 387.4M238.7 381.9L240.3 389.8M229.1 383.7L230.3 391.6M219.4 385.0L220.3 392.9M209.7 385.7L210.2 393.7M190.3 385.7L189.8 393.7M180.6 385.0L179.7 392.9M170.9 383.7L169.7 391.6M161.3 381.9L159.7 389.8M151.9 379.7L149.8 387.4M142.5 376.9L140.1 384.5M133.3 373.6L130.5 381.1M124.3 369.9L121.1 377.2M115.6 365.7L111.9 372.9M98.7 356.0L94.3 362.7M90.7 350.5L86.0 356.9M82.9 344.5L77.9 350.8M75.5 338.2L70.2 344.2M68.5 331.5L62.8 337.2M61.8 324.5L55.8 329.8M55.5 317.1L49.2 322.1M49.5 309.3L43.1 314.0M44.0 301.3L37.3 305.7M34.3 284.4L27.1 288.1M30.1 275.7L22.8 278.9M26.4 266.7L18.9 269.5M23.1 257.5L15.5 259.9M20.3 248.1L12.6 250.2M18.1 238.7L10.2 240.3M16.3 229.1L8.4 230.3M15.0 219.4L7.1 220.3M14.3 209.7L6.3 210.2M14.3 190.3L6.3 189.8M15.0 180.6L7.1 179.7M16.3 170.9L8.4 169.7M18.1 161.3L10.2 159.7M20.3 151.9L12.6 149.8M23.1 142.5L15.5 140.1M26.4 133.3L18.9 130.5M30.1 124.3L22.8 121.1M34.3 115.6L27.1 111.9M44.0 98.7L37.3 94.3M49.5 90.7L43.1 86.0M55.5 82.9L49.2 77.9M61.8 75.5L55.8 70.2M68.5 68.5L62.8 62.8M75.5 61.8L70.2 55.8M82.9 55.5L77.9 49.2M90.7 49.5L86.0 43.1M98.7 44.0L94.3 37.3M115.6 34.3L111.9 27.1M124.3 30.1L121.1 22.8M133.3 26.4L130.5 18.9M142.5 23.1L140.1 15.5M151.9 20.3L149.8 12.6M161.3 18.1L159.7 10.2M170.9 16.3L169.7 8.4M180.6 15.0L179.7 7.1M190.3 14.3L189.8 6.3M209.7 14.3L210.2 6.3M219.4 15.0L220.3 7.1M229.1 16.3L230.3 8.4M238.7 18.1L240.3 10.2M248.1 20.3L250.2 12.6M257.5 23.1L259.9 15.5M266.7 26.4L269.5 18.9M275.7 30.1L278.9 22.8M284.4 34.3L288.1 27.1M301.3 44.0L305.7 37.3M309.3 49.5L314.0 43.1M317.1 55.5L322.1 49.2M324.5 61.8L329.8 55.8M331.5 68.5L337.2 62.8M338.2 75.5L344.2 70.2M344.5 82.9L350.8 77.9M350.5 90.7L356.9 86.0M356.0 98.7L362.7 94.3M365.7 115.6L372.9 111.9M369.9 124.3L377.2 121.1M373.6 133.3L381.1 130.5M376.9 142.5L384.5 140.1M379.7 151.9L387.4 149.8M381.9 161.3L389.8 159.7M383.7 170.9L391.6 169.7M385.0 180.6L392.9 179.7M385.7 190.3L393.7 189.8" opacity=".55"/><path d="M200 4A196 196 0 0 1 396 200" class="hot" stroke-width="3"/></g><g class="spin b"><circle cx="200" cy="200" r="168" stroke-dasharray="60 14 6 14" opacity=".5"/><path d="M200 356A156 156 0 0 1 44 200" stroke-width="4" opacity=".7"/></g></svg>
+  <dl><dt>Qwen 4, two RTX 3090s</dt><dd>125 <small>tokens a second</small></dd></dl><dl><dt>The Krate, graphics memory</dt><dd>48 <small>GB</small></dd></dl><dl><dt>Power cap, each card</dt><dd>280 <small>watts</small></dd></dl></div>
+  <div class="w">
+    <h1 aria-label="AI tested overnight, on cards you can buy."><span aria-hidden="true"><i>AI tested</i></span><span aria-hidden="true"><i>overnight, on</i></span><span aria-hidden="true"><i>cards you</i></span><span aria-hidden="true"><i>can buy.</i></span></h1>
+    <p class="lede">Real jobs on our own RTX 3090s, RTX 3060s and Tesla T4. Every number is one we measured.</p>
+    <div class="acts">
+      <a class="btn main" href="#fit">Check what fits <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <a class="btn" href="#tests">Watch the tests</a>
+    </div>
+    <button class="poke" id="poke" type="button">Say hi to Benji</button>
+  </div>
+</section>
+
+<section class="next" id="next" aria-label="Coming up" hidden><div class="w">
+  <div>
+    <h2>Coming up</h2>
+    <div class="count" role="timer" aria-label="Time until the next video"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hours</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
+  </div>
+  <div>
+    <ol class="up"></ol>
+    <p class="note">Shown in your local time. New videos land on <a href="https://www.youtube.com/@homeailabhq">our YouTube channel</a>.</p>
+  </div>
+</div></section>
+
+<section class="w sec" id="speed">
+  <div class="speed-head">
+    <div><h2>What does 125 tokens a second feel like?</h2><p class="lead">Watch each machine write the same text at the speed we measured.</p></div>
+    <div class="seg" id="runs" role="group" aria-label="Model"><button type="button" data-run="qwen" aria-pressed="true">Qwen 4 35B</button><button type="button" data-run="llama" aria-pressed="false">llama3.1 8B</button></div>
+  </div>
+  <div class="lanes" id="lanes"></div>
+  <div class="speed-foot">
+    <p class="note">A replay at measured speed, using sample text we wrote. <span id="speed-note"></span> <a id="speed-link" href="https://homeailabhq.github.io/qwen-4.html">Read the test</a></p>
+    <button class="btn" id="again" type="button">Run it again</button>
+  </div>
+  <noscript><p>Qwen 4 35B-A3B, tokens a second: two RTX 3090s 125, one RTX 3090 117, two RTX 3060s about 66, one RTX 3060 36.</p></noscript>
+</section>
+
+<div class="band" id="fit">
+<section class="w sec fit">
+  <div class="ease">
+    <h2>Will the model fit on your card?</h2>
+    <p class="lead">That one question decides how fast AI runs at home. Pick a card and a model to see what we measured, and how Benji took it.</p>
+    <fieldset><legend>Graphics card</legend><div class="seg" id="ck-card"><button type="button" data-card="3060" aria-pressed="true">Two RTX 3060s, 24 GB</button><button type="button" data-card="t4" aria-pressed="false">Tesla T4, 16 GB</button></div></fieldset>
+    <fieldset><legend>Model</legend><div class="seg" id="ck-model"><button type="button" data-model="l8" aria-pressed="false">llama3.1 8B</button><button type="button" data-model="q30" aria-pressed="false">qwen3 30B</button><button type="button" data-model="g27" aria-pressed="false">gemma3 27B</button><button type="button" data-model="q32" aria-pressed="true">qwen3 32B</button><button type="button" data-model="l70" aria-pressed="false">llama3.3 70B</button></div></fieldset>
+  </div>
+  <div class="verdict" data-fit="fit">
+    <div class="vtop">
+      <div class="ck-benji" id="ck-benji"><img id="ck-still" src="assets/benji-thumbs.webp" width="520" height="900" alt=""></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="ck-state">Fits in graphics memory</p>
+        <p class="ck-speed"><b class="big" id="ck-speed">16.1</b><span>tokens a second</span></p>
+      </div>
+    </div>
+    <div class="tank" id="tank" aria-hidden="true"></div>
+    <p class="tank-key"><span id="in-card">100% on the card</span><span id="in-ram"></span></p>
+    <p id="ck-note">Fits in 24 GB, 4 times faster than on the T4.</p>
+    <p class="note">Measured the night of Nov 7 to 8. <a href="https://homeailabhq.github.io/data/2026-11-08-r640-vs-5820.csv">Download the data</a></p>
+  </div>
+</section>
+</div>
+
+<section class="w sec" id="tests">
+  <h2>Fresh from the lab</h2>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=-LH7ww2tTuw"><figure><img src="assets/thumbs/glim.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Meta's Muse Glimmer 1.5 vs Qwen 4 on RTX 3090s: faster or more careful?</h3><p>Dec 21. Six coding bugs, two models, two RTX 3090s.</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=sv1zTwnxng0"><figure><img src="assets/thumbs/qwen.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Qwen 4 at Home</h3><p>Dec 20</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=zLDHorYPrpY"><figure><img src="assets/thumbs/tour.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>The six-machine lab tour</h3><p>Dec 18</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=xtmfjToUP_k"><figure><img src="assets/thumbs/ep5.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Local AI vs ChatGPT: which answer would you pick?</h3><p>Dec 13</p></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=twW6NUzAflM"><figure><img src="assets/thumbs/ep6.webp" width="960" height="540" alt="" loading="lazy"></figure><h3>Tesla T4 cooling: why faster fans stop helping</h3><p>Dec 11</p></a>
+  </div>
+  <div class="log">
+    <h3>The write-ups, with every number</h3>
+    <ol>
+      <li><a href="https://homeailabhq.github.io/qwen-4.html"><span>Bonus, Dec 20</span><b>Can you run Qwen 4 at home?</b><p>One RTX 3090 wrote 117 tokens a second, two RTX 3060s about 66, plus the 14 sensitive questions we asked.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://homeailabhq.github.io/local-ai-vs-chatgpt.html"><span>Episode 5, Dec 13</span><b>Local AI vs ChatGPT: which answer would you pick?</b><p>Seven AIs, names hidden. All seven got the math right, and both blind finalists ran at home on two RTX 3060s.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://homeailabhq.github.io/gpu-vs-cpu.html"><span>Episode 4, Nov 27</span><b>Do you need a graphics card to run AI at home?</b><p>A summary job took 5.7 seconds on an RTX 3060 and 71.3 on a 4-core processor.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://homeailabhq.github.io/how-much-vram.html"><span>Episode 3, Nov 20</span><b>How much VRAM do you need for local AI?</b><p>12, 16 and 24 GB tested, and a 70B model squeezed from 1.5 to 11 tokens a second.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://homeailabhq.github.io/second-rtx-3060.html"><span>Episode 2, Nov 11</span><b>Is a second RTX 3060 worth it for local AI?</b><p>Health tests for a used card, a 130 W power cap, and the BIOS setting that fixed the heat.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://homeailabhq.github.io/grunt-work.html"><span>Episode 1, Nov 5</span><b>Can free local AI do a paid assistant's grunt work?</b><p>Three free models, 10 real jobs, and the number mistakes the checks caught and missed.</p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></li>
+    </ol>
+  </div>
+</section>
+
+<div class="band" id="lab">
+<section class="w sec">
+  <h2>Six machines, one job each</h2>
+  <p class="lead">Everything here runs on used and repurposed hardware at home. Pick a machine to look inside.</p>
+  <figure class="map" id="topography">
+<svg class="topo-svg topo-wide" viewBox="0 0 1120 700" role="img" aria-labelledby="tt1 td1"><title id="tt1">Home AI Lab network topology</title><desc id="td1">The PowerEdge R640 sits in the middle as the control room, with a Tesla T4 inside it. It sends GPU jobs to The Krate with two RTX 3090s and to the Precision 5820 with two RTX 3060s, and gets results back. The Intel NUC backs up the machines and runs web search. The Sentinel, a 2010 Mac mini, checks that the R640 and the NUC are up. The MacBook Pro reviews and approves through the dashboard on the R640.</desc><path d="M395 380 C 320 380 260 410 200 470" class="ln job"/><text x="290" y="400" class="ln-label" font-size="15" text-anchor="middle">GPU jobs</text><path d="M725 380 C 800 380 860 410 920 470" class="ln job"/><text x="830" y="400" class="ln-label" font-size="15" text-anchor="middle">GPU jobs</text><path d="M560 150 L560 255" class="ln rev"/><text x="572" y="210" class="ln-label" font-size="15" text-anchor="start">dashboard</text><path d="M330 130 C 400 140 420 200 450 255" class="ln bak"/><text x="420" y="190" class="ln-label" font-size="15" text-anchor="end">backups, web search</text><path d="M180 170 C 180 300 150 380 150 470" class="ln bak"/><text x="166" y="330" class="ln-label" font-size="15" text-anchor="end">backups</text><path d="M790 130 C 720 140 700 200 670 255" class="ln chk"/><text x="700" y="190" class="ln-label" font-size="15" text-anchor="start">health checks</text><g class="tn core" data-m="r640"><rect x="395" y="255" width="330" height="175"/><g class="ic" transform="translate(411,273) scale(1.0)"><rect x="0" y="6" width="56" height="40" rx="3"/><line x1="7" y1="14" x2="38" y2="14"/><circle cx="47" cy="14" r="2" class="led"/><line x1="7" y1="24" x2="38" y2="24"/><circle cx="47" cy="24" r="2" class="led"/><line x1="7" y1="34" x2="38" y2="34"/><circle cx="47" cy="34" r="2" class="led"/></g><text x="481" y="289" class="tn-name" font-size="21">PowerEdge R640</text><text x="481" y="312" class="tn-line" font-size="17">Control room: dashboard,</text><text x="481" y="335" class="tn-line" font-size="17">schedules, night queue</text></g><g class="chip"><rect x="481" y="374" width="170" height="36" rx="5"/><text x="566" y="398" font-size="16" text-anchor="middle">Tesla T4 · 16 GB</text></g><g class="tn" data-m="krate"><rect x="20" y="470" width="355" height="130"/><g class="ic" transform="translate(36,488) scale(1.0)"><rect x="0" y="0" width="56" height="22" rx="3"/><circle cx="11" cy="11" r="6"/><circle cx="28" cy="11" r="6"/><circle cx="45" cy="11" r="6"/><rect x="0" y="26" width="56" height="22" rx="3"/><circle cx="11" cy="37" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="45" cy="37" r="6"/></g><text x="106" y="504" class="tn-name" font-size="21">The Krate</text><text x="106" y="527" class="tn-line" font-size="17">2x RTX 3090 · 48 GB VRAM</text><text x="106" y="550" class="tn-line" font-size="17">HAL and big-model tests</text></g><g class="tn" data-m="w5820"><rect x="745" y="470" width="355" height="130"/><g class="ic" transform="translate(761,488) scale(1.0)"><rect x="12" y="0" width="32" height="52" rx="3"/><circle cx="28" cy="13" r="5"/><line x1="18" y1="28" x2="38" y2="28"/><line x1="18" y1="35" x2="38" y2="35"/><circle cx="28" cy="45" r="2" class="led"/></g><text x="831" y="504" class="tn-name" font-size="21">Precision 5820</text><text x="831" y="527" class="tn-line" font-size="17">2x RTX 3060 · 24 GB VRAM</text><text x="831" y="550" class="tn-line" font-size="17">Voice, images, cut checks</text></g><g class="tn" data-m="nuc"><rect x="30" y="60" width="300" height="110"/><g class="ic" transform="translate(46,78) scale(1.0)"><rect x="6" y="10" width="44" height="34" rx="4"/><path d="M20 30 q8 -12 16 0"/><circle cx="24" cy="24" r="2"/><circle cx="32" cy="24" r="2"/></g><text x="116" y="94" class="tn-name" font-size="21">Intel NUC</text><text x="116" y="117" class="tn-line" font-size="17">Backups, monitoring,</text><text x="116" y="140" class="tn-line" font-size="17">private web search</text></g><g class="tn" data-m="sent"><rect x="790" y="60" width="300" height="110"/><g class="ic" transform="translate(806,78) scale(1.0)"><rect x="2" y="18" width="52" height="18" rx="6"/><circle cx="28" cy="27" r="2" class="led"/></g><text x="876" y="94" class="tn-name" font-size="21">The Sentinel</text><text x="876" y="117" class="tn-line" font-size="17">Mac mini (2010)</text><text x="876" y="140" class="tn-line" font-size="17">Watches the watchers</text></g><g class="tn" data-m="mbp"><rect x="405" y="40" width="310" height="110"/><g class="ic" transform="translate(421,58) scale(1.0)"><rect x="8" y="6" width="40" height="28" rx="2"/><path d="M0 40 L56 40 L50 46 L6 46 Z"/></g><text x="491" y="74" class="tn-name" font-size="21">MacBook Pro</text><text x="491" y="97" class="tn-line" font-size="17">Apple M1 · review desk</text></g><g class="lg"><path d="M60 665 h40" class="ln job"/><text x="110" y="670" font-size="15">GPU jobs and results</text><path d="M315 665 h40" class="ln bak"/><text x="365" y="670" font-size="15">Backups and web search</text><path d="M570 665 h40" class="ln chk"/><text x="620" y="670" font-size="15">Health checks</text><path d="M825 665 h40" class="ln rev"/><text x="875" y="670" font-size="15">Review and approvals</text></g></svg>
+<svg class="topo-svg topo-tall" viewBox="0 0 600 1180" role="img" aria-labelledby="tt2 td2"><title id="tt2">Home AI Lab network topology</title><desc id="td2">Same map as above, stacked for phones: MacBook Pro on top, the R640 control room with its Tesla T4 in the middle, The Krate and the Precision 5820 below it, and the NUC and The Sentinel at the bottom.</desc><path d="M300 150 L300 250" class="ln rev"/><text x="315" y="205" class="ln-label" font-size="20" text-anchor="start">dashboard</text><path d="M200 460 C 160 500 150 520 150 560" class="ln job"/><text x="120" y="515" class="ln-label" font-size="20" text-anchor="end">GPU jobs</text><path d="M400 460 C 440 500 450 520 450 560" class="ln job"/><text x="480" y="515" class="ln-label" font-size="20" text-anchor="start">GPU jobs</text><path d="M150 880 L150 800" class="ln bak"/><path d="M60 930 C 0 900 0 420 40 380" class="ln bak"/><text x="22" y="660" class="ln-label" font-size="20" text-anchor="start">backups, search</text><path d="M330 945 L270 945" class="ln chk"/><path d="M560 930 C 600 900 600 420 560 380" class="ln chk"/><text x="580" y="660" class="ln-label" font-size="20" text-anchor="end">health</text><g class="tn" data-m="mbp"><rect x="140" y="20" width="320" height="135"/><g class="ic" transform="translate(156,38) scale(1.0)"><rect x="8" y="6" width="40" height="28" rx="2"/><path d="M0 40 L56 40 L50 46 L6 46 Z"/></g><text x="226" y="54" class="tn-name" font-size="27">MacBook Pro</text><text x="226" y="82" class="tn-line" font-size="22">Apple M1</text><text x="226" y="110" class="tn-line" font-size="22">Review desk</text></g><g class="tn core" data-m="r640"><rect x="40" y="250" width="520" height="210"/><g class="ic" transform="translate(56,268) scale(1.0)"><rect x="0" y="6" width="56" height="40" rx="3"/><line x1="7" y1="14" x2="38" y2="14"/><circle cx="47" cy="14" r="2" class="led"/><line x1="7" y1="24" x2="38" y2="24"/><circle cx="47" cy="24" r="2" class="led"/><line x1="7" y1="34" x2="38" y2="34"/><circle cx="47" cy="34" r="2" class="led"/></g><text x="126" y="284" class="tn-name" font-size="27">PowerEdge R640</text><text x="126" y="312" class="tn-line" font-size="22">Control room: dashboard,</text><text x="126" y="340" class="tn-line" font-size="22">schedules, night queue</text></g><g class="chip"><rect x="126" y="395" width="260" height="46" rx="6"/><text x="256" y="426" font-size="22" text-anchor="middle">Tesla T4 · 16 GB</text></g><g class="tn" data-m="krate"><rect x="10" y="560" width="285" height="240"/><g class="ic" transform="translate(26,578) scale(1.0)"><rect x="0" y="0" width="56" height="22" rx="3"/><circle cx="11" cy="11" r="6"/><circle cx="28" cy="11" r="6"/><circle cx="45" cy="11" r="6"/><rect x="0" y="26" width="56" height="22" rx="3"/><circle cx="11" cy="37" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="45" cy="37" r="6"/></g><text x="96" y="594" class="tn-name" font-size="27">The Krate</text><text x="96" y="622" class="tn-line" font-size="22">2x RTX 3090</text><text x="96" y="650" class="tn-line" font-size="22">48 GB VRAM</text><text x="96" y="678" class="tn-line" font-size="22">HAL, big</text><text x="96" y="706" class="tn-line" font-size="22">models</text></g><g class="tn" data-m="w5820"><rect x="305" y="560" width="285" height="240"/><g class="ic" transform="translate(321,578) scale(1.0)"><rect x="12" y="0" width="32" height="52" rx="3"/><circle cx="28" cy="13" r="5"/><line x1="18" y1="28" x2="38" y2="28"/><line x1="18" y1="35" x2="38" y2="35"/><circle cx="28" cy="45" r="2" class="led"/></g><text x="391" y="594" class="tn-name" font-size="27">5820</text><text x="391" y="622" class="tn-line" font-size="22">2x RTX 3060</text><text x="391" y="650" class="tn-line" font-size="22">24 GB VRAM</text><text x="391" y="678" class="tn-line" font-size="22">Voice, images,</text><text x="391" y="706" class="tn-line" font-size="22">cut checks</text></g><g class="tn" data-m="nuc"><rect x="10" y="880" width="260" height="140"/><g class="ic" transform="translate(26,898) scale(1.0)"><rect x="6" y="10" width="44" height="34" rx="4"/><path d="M20 30 q8 -12 16 0"/><circle cx="24" cy="24" r="2"/><circle cx="32" cy="24" r="2"/></g><text x="96" y="914" class="tn-name" font-size="27">NUC</text><text x="96" y="942" class="tn-line" font-size="22">Backups,</text><text x="96" y="970" class="tn-line" font-size="22">web search</text></g><g class="tn" data-m="sent"><rect x="330" y="880" width="260" height="140"/><g class="ic" transform="translate(346,898) scale(1.0)"><rect x="2" y="18" width="52" height="18" rx="6"/><circle cx="28" cy="27" r="2" class="led"/></g><text x="416" y="914" class="tn-name" font-size="27">Sentinel</text><text x="416" y="942" class="tn-line" font-size="22">Mac mini</text><text x="416" y="970" class="tn-line" font-size="22">watchman</text></g><g class="lg"><path d="M30 1060 h40" class="ln job"/><text x="80" y="1065" font-size="20">GPU jobs and results</text><path d="M30 1090 h40" class="ln bak"/><text x="80" y="1095" font-size="20">Backups and web search</text><path d="M30 1120 h40" class="ln chk"/><text x="80" y="1125" font-size="20">Health checks</text><path d="M30 1150 h40" class="ln rev"/><text x="80" y="1155" font-size="20">Review and approvals</text></g></svg>
+  <figcaption class="note">The R640 hands out GPU jobs and collects results, the NUC keeps backups, The Sentinel checks that everything is up, and every result is reviewed on the MacBook before it goes public. Specs as of December 13, 2026.</figcaption>
+  </figure>
+  <div class="tabs" role="tablist" aria-label="Machines" id="machines"><button type="button" role="tab" id="t-krate" aria-controls="m-krate" aria-selected="false">The Krate</button><button type="button" role="tab" id="t-w5820" aria-controls="m-w5820" aria-selected="false">Precision 5820</button><button type="button" role="tab" id="t-r640" aria-controls="m-r640" aria-selected="false">PowerEdge R640</button><button type="button" role="tab" id="t-nuc" aria-controls="m-nuc" aria-selected="false">Intel NUC</button><button type="button" role="tab" id="t-sent" aria-controls="m-sent" aria-selected="false">The Sentinel</button><button type="button" role="tab" id="t-mbp" aria-controls="m-mbp" aria-selected="false">MacBook Pro</button></div>
+  <div class="mach">
+    <article class="m" id="m-krate" role="tabpanel" aria-labelledby="t-krate">
+      <figure><img src="assets/3090-rig.webp" width="900" height="1200" alt="The Krate: the Zotac RTX 3090 with a blue light bar in the open test frame under a white tower cooler, and behind it the EVGA RTX 3090 lit up in its external dock" loading="lazy"></figure>
+      <div class="m-body">
+        <h3>The Krate</h3>
+        <p class="m-job">The big brain. It runs HAL, our home assistant, and every big-model test.</p>
+        <dl>
+          <div><dt>Total VRAM</dt><dd>48 GB (graphics card memory, the main limit on how big an AI model can run)</dd></div>
+          <div><dt>GPUs</dt><dd>Zotac RTX 3090 Trinity OC (PCIe 4.0 x16) and EVGA RTX 3090 FTW3 Ultra (external dock, PCIe 4.0 x4), 24 GB each, capped at 280 W</dd></div>
+          <div><dt>CPU</dt><dd>Intel Core i5-14600K</dd></div>
+          <div><dt>Board</dt><dd>Gigabyte B760M Gaming Plus WiFi DDR4</dd></div>
+          <div><dt>Memory</dt><dd>64 GB DDR4</dd></div>
+          <div><dt>Storage</dt><dd>2x 1 TB NVMe (system, models), 4 TB hard drive (model archive), 500 GB USB backup</dd></div>
+          <div><dt>Power</dt><dd>1200 W power supply</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Desktop</dd></div>
+        </dl>
+        <p class="m-tech"><b>Tech note:</b> the board has only one full-size graphics slot, so the second 3090 borrows the CPU's own M.2 slot. An M.2-to-OCuLink adapter runs a cable to the external dock at PCIe 4.0 x4. To free that slot, the system SSD moved to an M.2 adapter card in the small PCIe x1 slot. It works, but yes, I need a better board.</p>
+        <p class="m-cap">Both 3090s: the Zotac in the open frame, the EVGA in the external dock behind it, linked by an OCuLink cable.</p>
+      </div>
+    </article>
+    <article class="m" id="m-w5820" role="tabpanel" aria-labelledby="t-w5820">
+      <figure><img src="assets/5820-inside.webp" width="1200" height="900" alt="Inside the Dell Precision 5820 standing upright, side panel off: two RTX 3060 cards near the bottom, two Noctua fans, the Dell CPU shroud and the drive cage" loading="lazy"></figure>
+      <div class="m-body">
+        <h3>Dell Precision 5820</h3>
+        <p class="m-job">The workhorse. Voice, images, cut checks and most episode tests.</p>
+        <dl>
+          <div><dt>Total VRAM</dt><dd>24 GB (graphics card memory)</dd></div>
+          <div><dt>GPUs</dt><dd>PNY and ZOTAC RTX 3060, 12 GB each, capped at 130 W</dd></div>
+          <div><dt>CPU</dt><dd>Intel Xeon W-2123 (4 cores, 8 threads)</dd></div>
+          <div><dt>Memory</dt><dd>128 GB DDR4 ECC (8x 16 GB)</dd></div>
+          <div><dt>Storage</dt><dd>System SSD, 1 TB SSD for models, data and archive drives</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
+        </dl>
+        <p class="m-cap">Two Noctua fans on the rear vent keep both cards cool.</p>
+      </div>
+    </article>
+    <article class="m" id="m-r640" role="tabpanel" aria-labelledby="t-r640">
+      <figure><img src="assets/r640-top.webp" width="900" height="1200" alt="Top view inside the Dell PowerEdge R640: eight fans, two CPU heatsinks between banks of memory, and the Tesla T4 in a riser" loading="lazy"></figure>
+      <div class="m-body">
+        <h3>Dell PowerEdge R640</h3>
+        <p class="m-job">The control room. It runs the dashboard, the schedules and the overnight test queue, and sends each GPU job to the right machine. Its own Tesla T4 handles small, steady jobs at 70 W.</p>
+        <dl>
+          <div><dt>Total VRAM</dt><dd>16 GB (graphics card memory)</dd></div>
+          <div><dt>GPU</dt><dd>NVIDIA Tesla T4, 16 GB, a data center card that runs at 70 W</dd></div>
+          <div><dt>CPUs</dt><dd>2x Intel Xeon Silver 4214 (24 cores, 48 threads)</dd></div>
+          <div><dt>Memory</dt><dd>256 GB DDR4 ECC (16x 16 GB)</dd></div>
+          <div><dt>Storage</dt><dd>5x 480 GB data center SSDs: system, a three-drive RAID 5 for data, and scratch</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
+        </dl>
+        <p class="m-cap">Lid off: eight fans, two CPUs, and the T4 in the riser at the bottom.</p>
+      </div>
+    </article>
+    <article class="m" id="m-nuc" role="tabpanel" aria-labelledby="t-nuc">
+      <figure><img src="assets/nuc-top.webp" width="900" height="1200" alt="The Intel Skull Canyon NUC from the top, showing the skull logo on its lid" loading="lazy"></figure>
+      <div class="m-body">
+        <h3>Intel NUC</h3>
+        <p class="m-job">Nightly backups of every machine, health graphs and alerts, and private web search for HAL.</p>
+        <dl>
+          <div><dt>Model</dt><dd>Intel Skull Canyon NUC</dd></div>
+          <div><dt>Storage</dt><dd>2x 2 TB NVMe (system, data) and a 5 TB USB drive</dd></div>
+          <div><dt>OS</dt><dd>Ubuntu Server</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="m m-noimg" id="m-sent" role="tabpanel" aria-labelledby="t-sent">
+      <div class="m-body">
+        <h3>The Sentinel</h3>
+        <p class="m-job">The watchman. A separate box that checks the others are up, so an outage can't hide itself.</p>
+        <dl>
+          <div><dt>Model</dt><dd>Apple Mac mini (2010)</dd></div>
+          <div><dt>CPU</dt><dd>Intel Core 2 Duo</dd></div>
+          <div><dt>Memory</dt><dd>6 GB</dd></div>
+          <div><dt>Storage</dt><dd>750 GB hard drive</dd></div>
+          <div><dt>OS</dt><dd>Debian 13, headless</dd></div>
+          <div><dt>Cost</dt><dd>$0. A gift, restored for the lab.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="m m-noimg" id="m-mbp" role="tabpanel" aria-labelledby="t-mbp">
+      <div class="m-body">
+        <h3>MacBook Pro (M1)</h3>
+        <p class="m-job">The review desk. Every cut, chart and result is watched and approved here before it goes public.</p>
+        <dl>
+          <div><dt>Chip</dt><dd>Apple M1</dd></div>
+          <div><dt>Memory</dt><dd>16 GB unified memory</dd></div>
+          <div><dt>Used for</dt><dd>Review only. No AI jobs run here.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+</div>
+
+<section class="ask"><div class="w">
+  <div><h2>What should we test tonight?</h2><p>Viewer questions become experiments. Leave yours under the latest video, and we'll credit you when the result is in.</p></div>
+  <a class="btn" href="https://www.youtube.com/@homeailabhq">Suggest a test on YouTube <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+</div></section>
+</main>
+
+<footer class="w"><div class="foot">
+  <span>The Home AI Lab. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span>
+  <ul><li><a href="https://homeailabhq.github.io/gpu-vs-cpu.html#data">How we test</a></li><li><a href="https://homeailabhq.github.io/privacy.html">Privacy</a></li><li><a href="https://www.youtube.com/@homeailabhq">YouTube</a></li></ul>
+</div></footer>
+<div class="looks" role="group" aria-label="Pick a look"><button type="button" data-k="a">A: Control room</button><button type="button" data-k="b">B: Daylight</button><button type="button" data-k="c">C: Bold</button><button type="button" data-k="first">First</button></div>
+<script src="assets/benji-model.js"></script>
+<script type="module" src="assets/looks.js"></script>
+<script type="module" src="assets/home.js"></script>
+
+</body></html>
