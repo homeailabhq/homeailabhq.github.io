@@ -1,0 +1,37 @@
+setup,test,task,try,result,seconds,prompt_tokens,read_tokens_per_s,write_tokens_per_s,card1_peak_mib,card2_peak_mib
+first setup: --n-cpu-moe 24,coding test,T1-pagination,1,pass,36.37,,,37.7,4043,21915
+first setup: --n-cpu-moe 24,coding test,T1-pagination,2,pass,22.42,,,38.3,4043,21915
+first setup: --n-cpu-moe 24,coding test,T2-config-merge,1,pass,36.57,,,37.6,4043,21915
+first setup: --n-cpu-moe 24,coding test,T2-config-merge,2,pass,43.55,,,37.2,4043,21915
+first setup: --n-cpu-moe 24,coding test,T3-durations,1,pass,48.98,,,37.3,4043,21915
+first setup: --n-cpu-moe 24,coding test,T3-durations,2,pass,44.50,,,37.6,4043,21915
+first setup: --n-cpu-moe 24,coding test,T4-lru-cache,1,pass,48.43,,,37.5,4043,21915
+first setup: --n-cpu-moe 24,coding test,T4-lru-cache,2,pass,36.71,,,37.5,4043,21915
+first setup: --n-cpu-moe 24,coding test,T5-json-flag,1,pass,34.77,,,37.8,4043,21915
+first setup: --n-cpu-moe 24,coding test,T5-json-flag,2,pass,30.60,,,37.7,4043,21915
+first setup: --n-cpu-moe 24,coding test,T6-retry-backoff,1,pass,58.03,,,37.3,4047,21921
+first setup: --n-cpu-moe 24,coding test,T6-retry-backoff,2,pass,44.16,,,37.5,4047,21921
+first setup: --n-cpu-moe 24,long prompt,8k,1,pass,27.60,7976,307.5,36.1,4047,21921
+first setup: --n-cpu-moe 24,long prompt,8k,2,pass,27.46,7976,307.8,36.2,4047,21921
+first setup: --n-cpu-moe 24,long prompt,30k,1,pass,96.44,29801,314.2,36.8,4047,21921
+first setup: --n-cpu-moe 24,long prompt,30k,2,pass,97.77,29801,314.1,35.8,4047,21921
+first setup: --n-cpu-moe 24,long prompt,90k,1,pass,294.14,90173,308.8,35.2,4057,21931
+first setup: --n-cpu-moe 24,long prompt,90k,2,pass,294.45,90173,309.0,35.0,4057,21931
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T1-pagination,1,pass,11.12,,,67.3,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T1-pagination,2,pass,10.75,,,68.0,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T2-config-merge,1,pass,29.89,,,66.7,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T2-config-merge,2,pass,18.37,,,66.1,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T3-durations,1,pass,32.48,,,66.2,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T3-durations,2,pass,17.42,,,66.0,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T4-lru-cache,1,pass,28.55,,,66.5,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T4-lru-cache,2,pass,16.41,,,66.2,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T5-json-flag,1,pass,21.64,,,66.0,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T5-json-flag,2,pass,15.43,,,66.3,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T6-retry-backoff,1,pass,21.57,,,66.1,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",coding test,T6-retry-backoff,2,pass,23.05,,,65.8,23917,23255
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",long prompt,8k,1,pass,10.93,7976,798.8,64.5,23927,23261
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",long prompt,8k,2,pass,11.13,7976,799.2,64.7,23927,23261
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",long prompt,30k,1,pass,38.47,29801,796.7,62.3,23927,23261
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",long prompt,30k,2,pass,38.82,29801,796.5,63.2,23927,23261
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",long prompt,90k,1,pass,123.88,90173,737.1,59.6,23937,23271
+"second setup: --n-cpu-moe 8 --tensor-split 22.5,18.5",long prompt,90k,2,pass,123.49,90173,737.9,58.7,23937,23271

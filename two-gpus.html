@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Graphics Cards, One Nearly Empty? How to Fill Both in llama.cpp | The Home AI Lab</title>
+<link rel="canonical" href="https://homeailabhq.github.io/two-gpus.html">
+<meta name="description" content="A big model left one of our two RTX 3090s nearly empty. Two llama.cpp settings filled both cards and took it from 38 to 66 tokens a second. The steps, the numbers and the limits.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two Graphics Cards, One Nearly Empty? How to Fill Both in llama.cpp">
+<meta property="og:description" content="A big model left one of our two RTX 3090s nearly empty. Two llama.cpp settings filled both cards and took it from 38 to 66 tokens a second. The steps, the numbers and the limits.">
+<meta property="og:url" content="https://homeailabhq.github.io/two-gpus.html">
+<meta property="og:image" content="https://homeailabhq.github.io/assets/thumbs/qwen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/report.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Two Graphics Cards, One Nearly Empty? How to Fill Both in llama.cpp", "description": "A big model left one of our two RTX 3090s nearly empty. Two llama.cpp settings filled both cards and took it from 38 to 66 tokens a second. The steps, the numbers and the limits.", "datePublished": "2026-12-26", "author": {"@type": "Organization", "name": "The Home AI Lab"}, "mainEntityOfPage": "https://homeailabhq.github.io/two-gpus.html"}</script>
+<style>
+pre{margin:1rem 0;padding:1rem 1.1rem;background:var(--night);border:1px solid var(--hair);overflow-x:auto;font:400 .95rem/1.55 ui-monospace,Menlo,Consolas,monospace;max-width:46rem}
+code{font:400 .92em ui-monospace,Menlo,Consolas,monospace;color:var(--fit)}
+pre code{color:inherit;font-size:1em}
+.steps pre{margin:.7rem 0 0}.steps li p+p{margin-top:.6rem}.steps li>div{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem);margin-top:1.5rem}
+.cards h3{font-size:1.25rem}.cards .chart{margin-top:.9rem}
+.cards .row{grid-template-columns:4.2rem minmax(0,1fr) 3.4rem}.cards .track{background:var(--fit-wash);grid-column:auto;grid-row:auto}
+.cards .big{font:500 clamp(2rem,4vw,2.8rem)/1 var(--font-display);margin:1rem 0 0}.cards .big small{font:400 .95rem var(--font-body);color:var(--muted)}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./index.html">The Home AI Lab</a>
+  <nav aria-label="Main"><a href="./index.html#tests">Videos</a><a href="./index.html#fit">Benchmarks</a><a href="./portfolio.html">Portfolio</a><a href="./index.html#lab">Lab</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="./index.html#tests">Videos</a> / How-to, Dec 26, 2026</p>
+  <article class="lead">
+    <div>
+      <h1>Two graphics cards, one nearly empty?</h1>
+      <p class="dek">You add a second card to run a bigger model, and it still runs slowly. Look at how full each card is. One of ours was 84% empty.</p>
+      <div class="verdict" role="note"><i class="chip" aria-hidden="true"></i><p><strong>The fix:</strong> two llama.cpp settings, <code>--n-cpu-moe</code> and <code>--tensor-split</code>. They filled both of our RTX 3090s and took Mistral 5 Nano from 38 to 66 tokens a second. Same cards, same model file.</p></div>
+      <div class="btns"><a class="btn solid" href="#fix">Show me the steps</a><a class="btn" href="data/2026-12-23-two-gpus.csv">Every run (CSV)</a></div>
+    </div>
+    <aside class="margin" aria-label="Benji explains">
+      <img src="assets/benji-idle.webp" width="520" height="900" alt="Benji, the lab's benchmark robot">
+      <div><h2>Benji's note: why it's slow</h2><p>Whatever doesn't fit on your cards sits in system memory, and your processor runs that part. It is much slower than a graphics card, so every piece you move onto a card helps.</p></div>
+    </aside>
+  </article>
+  <nav class="toc" aria-label="On this page"><a href="#result">Before and after</a><a href="#check">Check your cards</a><a href="#fix">The fix</a><a href="#why">Why it works</a><a href="#data">Method and limits</a></nav>
+
+  <section class="sect" id="result">
+    <h2>What changed when both cards were full?</h2>
+    <div class="cards">
+      <div><h3>Before</h3><p class="big">38 <small>tokens per second</small></p>
+        <div class="chart" role="table" aria-label="Memory in use before"><div class="row" role="row"><span class="m" role="rowheader">Card 1</span><span class="track"><i class="fill" style="width:16.4%;background:var(--spill)"></i></span><b role="cell">16%</b></div><div class="row" role="row"><span class="m" role="rowheader">Card 2</span><span class="track"><i class="fill" style="width:89.1%;background:var(--fit)"></i></span><b role="cell">89%</b></div></div>
+        <p class="sub" style="margin-top:.9rem">Memory in use on each card. A question about 90,000 tokens of code took 294 seconds.</p></div>
+      <div><h3>After</h3><p class="big">66 <small>tokens per second</small></p>
+        <div class="chart" role="table" aria-label="Memory in use after"><div class="row" role="row"><span class="m" role="rowheader">Card 1</span><span class="track"><i class="fill" style="width:97.2%;background:var(--fit)"></i></span><b role="cell">97%</b></div><div class="row" role="row"><span class="m" role="rowheader">Card 2</span><span class="track"><i class="fill" style="width:94.5%;background:var(--fit)"></i></span><b role="cell">95%</b></div></div>
+        <p class="sub" style="margin-top:.9rem">The same question took 124 seconds. The answer was right both times.</p></div>
+    </div>
+  </section>
+
+  <section class="sect" id="check">
+    <h2>How do I tell if my cards are full?</h2>
+    <div class="story"><p>Load your model, then run this in a second terminal:</p></div>
+    <pre><code>nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv</code></pre>
+    <div class="story"><p>Ours showed this before the fix. Card 0 is the first card and card 1 is the second.</p></div>
+    <pre><code>0, 4019 MiB, 24576 MiB
+1, 21891 MiB, 24576 MiB</code></pre>
+    <div class="story"><p>If one card has several gigabytes free and part of the model is still in system memory, you have speed to gain.</p></div>
+  </section>
+
+  <section class="sect" id="fix">
+    <h2>How do I fill both cards?</h2>
+    <div class="story"><p>These steps are for llama.cpp and for mixture of experts models. Those are the ones with names like 95B-A7B or 35B-A3B. Set the context length you really use first, because it takes card memory too.</p></div>
+    <ol class="steps">
+      <li><div><p><strong>Lower <code>--n-cpu-moe</code>.</strong> This number says how many layers keep their biggest part in system memory. Lower means more on your cards. We started at 24 and went down.</p></div></li>
+      <li><div><p><strong>When it runs out of memory, see which card it was.</strong> The error names it. Device 0 is the first card and device 1 is the second. Ours was the second card every time from 20 down to 6, while the first still had room.</p></div></li>
+      <li><div><p><strong>Use <code>--tensor-split</code> to move layers to the card with room.</strong> The two numbers are each card's share of the layers. Ours are 22.5 and 18.5, which put 23 of the 40 layers on the first card.</p></div></li>
+      <li><div><p><strong>Go back and forth until both cards are nearly full.</strong> We stopped at 8. At 6 the first card ran out.</p></div></li>
+      <li><div><p><strong>Test it with a long prompt.</strong> Leave a little room on each card. Our fuller card still had about 640 MiB free with a prompt of 90,000 tokens.</p></div></li>
+    </ol>
+    <h3 style="font-size:1.25rem;margin-top:1.75rem">The command we ended up with</h3>
+    <pre><code>llama-server -m YOUR-MODEL.gguf \
+  -ngl 99 --split-mode layer \
+  --n-cpu-moe 8 --tensor-split 22.5,18.5 \
+  -fit off -fa on -np 1 --jinja -c 131072</code></pre>
+    <p class="sub">8 and 22.5,18.5 fit this model on two 24 GB cards. Yours will be different, so use the steps to find them. <code>-fit off</code> stops llama.cpp from adjusting the sizes by itself.</p>
+    <div class="story"><p><strong>Only one card?</strong> You only need the first setting. Lower <code>--n-cpu-moe</code> until the card is nearly full.</p></div>
+  </section>
+
+  <section class="sect" id="why">
+    <h2>Why was one card nearly empty?</h2>
+    <div class="story">
+      <p>llama.cpp gives the first layers to the first card and the rest to the second. <code>--n-cpu-moe 24</code> also counts from the first layer, and it sends the heavy part of each one to system memory. So the first card got the layers that had been emptied out, and the second card got the full ones.</p>
+      <p>Lowering the number alone didn't fix it for us. It filled the second card until it ran out of memory. Moving a few layers over to the first card is what made room.</p>
+    </div>
+  </section>
+
+  <section class="sect" id="numbers">
+    <h2>All the numbers</h2>
+    <table><thead><tr><th>Measured on two RTX 3090s</th><th>Before</th><th>After</th></tr></thead><tbody>
+    <tr><td>Settings</td><td>--n-cpu-moe 24</td><td>--n-cpu-moe 8, --tensor-split 22.5,18.5</td></tr>
+    <tr><td>Memory in use, card 1 and card 2</td><td>4,019 and 21,891 MiB</td><td>23,897 and 23,235 MiB</td></tr>
+    <tr><td>Writing speed on coding tests</td><td>37 to 38 tokens per second</td><td>66 to 68 tokens per second</td></tr>
+    <tr><td>Reading speed, 90,000-token prompt</td><td>309 tokens per second</td><td>737 tokens per second</td></tr>
+    <tr><td>Time for that question</td><td>294 seconds</td><td>124 seconds</td></tr>
+    <tr><td>Coding tests passed</td><td>12 of 12</td><td>12 of 12</td></tr>
+    </tbody></table>
+    <p class="sub">Want more speed than this? A smaller model that fits fully on the cards is faster: <a href="qwen-4.html">Qwen 4 35B-A3B</a> wrote 118 to 122 tokens per second on the same two cards.</p>
+  </section>
+
+  <section class="sect grid2" id="data">
+    <div><h3>What we tested</h3>
+      <ul><li>Mistral 5 Nano 95B-A7B preview, the UD-Q4_K_XL file, 53.4 GB. Our two cards have 48 GB together.</li><li>Two RTX 3090s with 24 GB each, and nothing else running on them.</li><li>llama.cpp build cd2112d with a context of 131,072 tokens.</li><li>Six coding tests and three long prompts, two tries each, with the same file and build both times.</li><li>First setup Dec 20 to 21, second setup Dec 22 to 23, 2026.</li></ul>
+      <div class="dl"><a class="btn" href="data/2026-12-23-two-gpus.csv">Every run (CSV)</a></div>
+    </div>
+    <div><h3>Limits</h3>
+      <ul><li>This is one model on one pair of cards in one lab.</li><li>Your numbers depend on your cards, your model and your context length.</li><li>The biggest part of 4 layers still sits in system memory, because the model is larger than our cards.</li></ul>
+      <h3 style="margin-top:1.5rem">Corrections</h3>
+      <p class="sub">None so far. If you spot a mistake or get a better split, tell us in the comments and we'll test it.</p>
+    </div>
+  </section>
+  <section class="next">
+    <div><h2 style="font-size:clamp(1.5rem,3vw,2rem)">What's the biggest model you've run on your PC?</h2><p>Tell us your cards and we may test it next.</p></div>
+    <a class="btn solid" href="https://www.youtube.com/@homeailabhq">Comment on YouTube</a>
+  </section>
+</main>
+<section class="series" aria-label="All episodes"><div class="wrap">
+  <h2>Every episode</h2>
+  <ol>
+      <li><a href="grunt-work.html"><small>Episode 1, Nov 5</small><strong>Can free local AI do a paid assistant's grunt work?</strong></a></li>
+      <li><a href="second-rtx-3060.html"><small>Episode 2, Nov 11</small><strong>Is a second RTX 3060 worth it for local AI?</strong></a></li>
+      <li><a href="how-much-vram.html"><small>Episode 3, Nov 20</small><strong>How much VRAM do you need for local AI?</strong></a></li>
+      <li><a href="gpu-vs-cpu.html"><small>Episode 4, Nov 27</small><strong>Do you need a graphics card to run AI at home?</strong></a></li>
+      <li><a href="local-ai-vs-chatgpt.html"><small>Episode 5, Dec 13</small><strong>Local AI vs ChatGPT: which answer would you pick?</strong></a></li>
+      <li><a href="qwen-4.html"><small>Bonus, Dec 20</small><strong>Qwen 4 at home: one RTX 3090, two, or two RTX 3060s?</strong></a></li>
+      <li><a href="free-ai-vs-claude.html"><small>Test notes, Dec 22</small><strong>Can a free AI at home do what Claude does?</strong></a></li>
+      <li aria-current="page"><a href="two-gpus.html"><small>How-to, Dec 26</small><strong>Two graphics cards, one nearly empty?</strong></a></li>
+      <li><a href="https://www.youtube.com/watch?v=DF8buIxanhg"><small>Start here</small><strong>The lab tour, on YouTube</strong></a></li>
+  </ol>
+</div></section>
+<footer><div class="wrap"><span>The Home AI Lab. Every number comes from the lab's own dated test reports. Benji is built on RobotExpressive by Tomás Laulhé (Quaternius), CC0.</span><nav aria-label="Footer"><a href="#data">How we test</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@homeailabhq">YouTube</a></nav></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "821fe5ba22234f81bbbdf90b9a57ef52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
