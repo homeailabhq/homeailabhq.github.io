@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-25T18:15:00Z",
+  "updated": "2026-12-26T02:30:00Z",
   "videos": [
-    {"at": "2026-12-26T02:00:00Z", "kind": "Short", "title": "Can a Free AI at Home Do What Claude Does?"},
     {"at": "2026-12-26T20:00:00Z", "kind": "Short", "title": "This AI Is Too Big for My Graphics Cards"},
-    {"at": "2027-01-10T20:00:00Z", "kind": "Short", "title": "The Day They Took AI Away"}
+    {"at": "2026-12-27T02:00:00Z", "kind": "Short", "title": "Claude Sabotaged My Test"},
+    {"at": "2026-12-27T20:00:00Z", "kind": "Short", "title": "The Day They Took AI Away"}
   ]
 }
