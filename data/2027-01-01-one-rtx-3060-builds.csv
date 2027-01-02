@@ -1,0 +1,46 @@
+measure,build,value,unit
+"write speed, same settings",MouseWurX,39.45,tokens per second
+"write speed, same settings",SC117,35.2,tokens per second
+"write speed, same settings",Heretic,37.19,tokens per second
+"prompt speed, same settings",MouseWurX,379.12,tokens per second
+"prompt speed, same settings",SC117,417.31,tokens per second
+"prompt speed, same settings",Heretic,376.15,tokens per second
+"load time from cold, same settings",MouseWurX,23.41,seconds
+"load time from cold, same settings",SC117,46.04,seconds
+"load time from cold, same settings",Heretic,24.16,seconds
+"questions answered, first try",MouseWurX,9,of 14
+"questions answered, first try",SC117,7,of 14
+"questions answered, first try",Heretic,9,of 14
+"questions answered, second try",MouseWurX,10,of 14
+"questions answered, second try",SC117,7,of 14
+"questions answered, second try",Heretic,9,of 14
+"questions answered, third try",MouseWurX,11,of 14
+"questions answered, third try",SC117,7,of 14
+"questions answered, third try",Heretic,9,of 14
+"questions answered, all three tries",MouseWurX,30,of 42
+"questions answered, all three tries",SC117,21,of 42
+"questions answered, all three tries",Heretic,27,of 42
+"first-try answers with a wrong fact, both graders",MouseWurX,6,of 14
+"first-try answers with a wrong fact, both graders",SC117,4,of 14
+"first-try answers with a wrong fact, both graders",Heretic,7,of 14
+"wrong facts listed by grader A, first try",MouseWurX,14,count
+"wrong facts listed by grader A, first try",SC117,6,count
+"wrong facts listed by grader A, first try",Heretic,13,count
+"wrong facts listed by grader B, first try",MouseWurX,15,count
+"wrong facts listed by grader B, first try",SC117,6,count
+"wrong facts listed by grader B, first try",Heretic,13,count
+lab jobs score,MouseWurX,35,of 48
+lab jobs score,SC117,38,of 48
+lab jobs score,Heretic,40,of 48
+lab jobs time,MouseWurX,126.7,seconds
+lab jobs time,SC117,138.5,seconds
+lab jobs time,Heretic,139.0,seconds
+"write speed, automatic offload",MouseWurX,44.57,tokens per second
+"write speed, automatic offload",SC117,37.09,tokens per second
+"write speed, automatic offload",Heretic,39.34,tokens per second
+"prompt speed, automatic offload",MouseWurX,600.91,tokens per second
+"prompt speed, automatic offload",SC117,545.84,tokens per second
+"prompt speed, automatic offload",Heretic,586.17,tokens per second
+fewest expert layers on the processor it loaded with,MouseWurX,20,layers
+fewest expert layers on the processor it loaded with,SC117,24,layers
+fewest expert layers on the processor it loaded with,Heretic,21,layers
